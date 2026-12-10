@@ -1,0 +1,273 @@
+/*! Bokey 營造工具箱：設計系統（最後載入，只覆寫不改原站 CSS；拿掉 index.html 的 <link> 即可退回）
+ * 規格：reports/DESIGN-SPEC.md、契約：reports/DESIGN-CONTRACT.md
+ * 強光限制：洗白 0.40 後文字對底色 ≥3.0:1（tools/sunlight.py）。--muted、--accent 是下限，不可調淺。
+ * 列印紙張（.sk-paper／.pp-*／#skPrintRoot／日誌與進度表列印區）不在這份的範圍：只用 class 選擇器，不寫全域元素規則。
+ */
+
+/* ========== 1. token ========== */
+:root {
+  --ink: #171b15; --ink-2: #2b3328; --muted: #3c4339; --faint: #7a8374;
+  --page: #f4f3ee; --surface: #fdfdfb; --rule: #d6d9cc; --rule-strong: #7d8577;
+  --accent: #1a242f; --accent-hover: #0f161d; --accent-wash: #eceff2;
+  --ochre: #8f3505; --ochre-line: #c85010;
+  --ok: #134e29; --danger: #991b1b; --warn: #6e3b00;
+  --ok-wash: #eaf0e6; --danger-wash: #fbeceb; --warn-wash: #fbf1dc;
+  --focus: #094a8a;
+  --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --fs-1: 12px; --fs-2: 14px; --fs-3: 16px; --fs-4: 18px; --fs-5: 22px; --fs-6: 28px;
+  --lh-1: 16px; --lh-2: 20px; --lh-3: 24px; --lh-4: 26px; --lh-5: 28px; --lh-6: 34px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r1: 6px; --r2: 10px; --r-pill: 999px;
+  --shadow: 0 12px 32px rgba(23, 27, 21, .20);
+
+  /* 原站變數轉接：紫（--sk-accent）、藍（--primary）、橘（--accent）全部收斂到同一套 */
+  --primary: var(--accent); --accent-dark: var(--accent-hover);
+  --sk-accent: var(--accent); --sk-accent-bg: var(--accent-wash);
+  --sk-line: var(--rule); --sk-pass: var(--ok); --sk-fail: var(--danger); --sk-na: var(--muted); --sk-doing: var(--accent);
+  --s-done: var(--ok); --s-doing: var(--accent); --s-late: var(--danger);
+  --page-bg: var(--page); --text: var(--ink);
+  --danger-bg: var(--danger-wash); --warning: var(--ochre-line); --warning-bg: var(--warn-wash);
+  --info: var(--ochre-line); --info-bg: var(--warn-wash); --success: var(--ok);
+  --panel-bg: var(--surface); --panel-border: var(--rule); --panel-head: var(--accent-wash);
+  --radius: var(--r2);
+}
+
+/* 原站把同名變數又寫在 .self-check／.schedule 上，:root 蓋不到，這裡同步轉接 */
+.self-check { --sk-accent: var(--accent); --sk-accent-bg: var(--accent-wash); --sk-pass: var(--ok); --sk-fail: var(--danger); --sk-na: var(--muted); --sk-doing: var(--accent); --sk-line: var(--rule); }
+.schedule { --s-done: var(--ok); --s-doing: var(--accent); --s-late: var(--danger); }
+
+/* 紙張預覽不吃全域底色與字型；只改畫面外框 */
+body { background: var(--page); color: var(--ink); }
+.cv, .ol-bar, .ol-remind, .ol-content, dialog { font-family: var(--font); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ========== 2. 圖示、數字 ========== */
+.bk-i { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.14em; }
+.bk-num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+
+/* ========== 3. 按鈕 ========== */
+.bk-btn, .bk-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-height: 44px; min-width: 44px; padding: 0 var(--s4);
+  font: 600 var(--fs-2)/var(--lh-2) var(--font); color: var(--ink); text-decoration: none; white-space: nowrap;
+  background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--r1); cursor: pointer;
+  transition: background-color .1s;
+}
+.bk-btn:hover, .bk-icon-btn:hover { background: var(--accent-wash); }
+.bk-btn:active, .bk-icon-btn:active { background: var(--rule); }
+.bk-btn:disabled, .bk-icon-btn:disabled { color: var(--faint); background: var(--page); border-color: var(--rule); cursor: not-allowed; }
+.bk-btn--primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+.bk-btn--primary:hover, .bk-btn--primary:active { color: #fff; background: var(--accent-hover); border-color: var(--accent-hover); }
+.bk-btn--primary:disabled { color: var(--faint); background: var(--rule); border-color: var(--rule); }
+.bk-btn--ghost { background: transparent; border-color: transparent; }
+.bk-btn--danger { color: var(--danger); background: var(--danger-wash); border-color: transparent; }
+.bk-btn--danger:hover { background: var(--danger-wash); border-color: var(--danger); }
+.bk-icon-btn { padding: 0; font-size: 18px; }
+.bk-btn-group { display: inline-flex; flex-wrap: wrap; gap: var(--s2); }
+.bk-btn-group + .bk-btn-group { margin-left: var(--s4); }
+
+/* 施工日誌與進度表共用的排程編輯器 */
+#content .dl-plan-editor :is(input, button) { font-size: 16px !important; }
+.dl-plan-editor input:not([type=checkbox]) { min-height: 44px; }
+.dl-plan-editor [data-plan] > label { display: flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; }
+
+/* ========== 4. 面板、頁首、統計 ========== */
+.bk-panel { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r2); overflow: hidden; }
+.bk-panel__head { padding: var(--s3) var(--s4); font: 600 var(--fs-3)/var(--lh-3) var(--font); background: var(--accent-wash); border-bottom: 1px solid var(--rule); }
+.bk-panel__body { padding: var(--s4); }
+.bk-rule { height: 0; margin: var(--s4) 0; border: 0; border-top: 1px solid var(--rule); }
+
+.bk-pagehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s3) var(--s4); margin: 0 0 var(--s4); padding-bottom: var(--s3); border-bottom: 1px solid var(--rule); }
+.bk-pagehead__title { margin: 0; font: 600 var(--fs-5)/var(--lh-5) var(--font); color: var(--ink); }
+.bk-pagehead__meta { margin: var(--s1) 0 0; font: 400 var(--fs-2)/var(--lh-2) var(--font); color: var(--muted); }
+.bk-pagehead__actions { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
+
+.bk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); margin: 0 0 var(--s4); border: 1px solid var(--rule); border-radius: var(--r2); background: var(--surface); overflow: hidden; }
+.bk-stat { display: flex; flex-direction: column; gap: 2px; padding: var(--s3) var(--s4); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 -1px -1px 0; }
+.bk-stat__label { font: 500 var(--fs-1)/var(--lh-1) var(--font); color: var(--muted); }
+.bk-stat__value { font: 600 var(--fs-5)/var(--lh-5) var(--font); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.bk-stat__value:empty::before { content: "—"; color: var(--faint); font-weight: 400; }
+.bk-stat__unit { font: 400 var(--fs-1)/var(--lh-1) var(--font); color: var(--muted); }
+.bk-stat--pair { grid-column: span 2; }
+
+/* ========== 5. 表格、空狀態、徽章、chip ========== */
+.bk-table { width: 100%; border-collapse: collapse; background: var(--surface); font: 400 var(--fs-2)/var(--lh-2) var(--font); color: var(--ink); }
+.bk-table th { padding: var(--s2) var(--s3); text-align: left; font: 500 var(--fs-1)/var(--lh-1) var(--font); color: var(--muted); background: var(--page); border-bottom: 1px solid var(--rule-strong); white-space: nowrap; }
+.bk-table td { height: 48px; padding: 0 var(--s3); border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.bk-table td.bk-num, .bk-table th.bk-num { text-align: right; }
+.bk-table--dense td { height: 40px; }
+
+.bk-empty { max-width: 34em; padding: var(--s5) var(--s4); text-align: left; }
+.bk-empty__title { margin: 0 0 var(--s2); font: 600 var(--fs-4)/var(--lh-4) var(--font); color: var(--ink); }
+.bk-empty__hint { margin: 0; font: 400 var(--fs-2)/22px var(--font); color: var(--ink-2); }
+.bk-empty__action { margin-top: var(--s4); }
+
+.bk-badge { display: inline-flex; align-items: center; padding: 0 var(--s2); font: 500 var(--fs-1)/20px var(--font); color: var(--ink-2); background: var(--page); border: 1px solid var(--rule-strong); border-radius: var(--r1); white-space: nowrap; }
+.bk-badge--ok { color: var(--ok); background: var(--ok-wash); border-color: var(--ok); }
+.bk-badge--danger { color: var(--danger); background: var(--danger-wash); border-color: var(--danger); }
+.bk-badge--warn { color: var(--warn); background: var(--warn-wash); border-color: var(--warn); }
+.bk-badge--info { color: var(--focus); background: var(--accent-wash); border-color: var(--focus); }
+
+.bk-chip { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; padding: 0 var(--s3); font: 500 var(--fs-2)/var(--lh-2) var(--font); color: var(--ink-2); background: transparent; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+.bk-chip:hover { background: var(--accent-wash); }
+.bk-chip[aria-pressed="true"], .bk-chip.is-on { color: var(--accent); font-weight: 600; background: var(--accent-wash); border-bottom-color: var(--accent); }
+
+/* ========== 6. 外框：頂列、對話框、提醒 ========== */
+.ol-bar { background: var(--surface); border-bottom: 1px solid var(--rule); }
+.ol-brand:hover .ol-title { color: var(--accent); }
+.ol-btn { color: var(--ink) !important; background: var(--surface); border: 1px solid var(--rule-strong) !important; border-radius: var(--r1); }
+.ol-btn:hover { color: var(--accent) !important; background: var(--accent-wash); border-color: var(--accent) !important; }
+.ol-status { color: var(--ok) !important; background: var(--surface); border: 1px solid var(--ok); border-radius: var(--r1); }
+.ol-backup-actions .ol-btn-cloud { background: var(--accent); border-color: var(--accent) !important; color: #fff !important; }
+.ol-backup-actions .ol-btn-cloud:hover { background: var(--accent-hover); }
+.ol-btn.ol-btn-alert { border-color: var(--ochre-line) !important; }
+.ol-btn.ol-btn-alert::after { background: var(--ochre-line); }
+.ol-remind { background: var(--warn-wash); border-color: var(--ochre-line); }
+.ol-remind .ol-btn { color: var(--warn) !important; border-color: var(--warn) !important; }
+.ol-setup-go, .ol-btn-primary { background: var(--accent); border-radius: var(--r1); }
+.ac-del[data-sure] { background: var(--danger); border-color: var(--danger); }
+.ol-setup-restore { border-top-style: solid; border-top-color: var(--rule); }
+.cv-restore { min-height: 44px; color: var(--accent); border-color: var(--rule-strong); border-radius: var(--r1); }
+dialog.sk-dialog { border-radius: var(--r2); box-shadow: var(--shadow); }
+dialog.sk-dialog::backdrop { background: rgba(23, 27, 21, .45); }
+
+/* ========== 6b. 頂列 #olBar：單排 ≤56px ========== */
+#olBar { position: sticky; top: 0; z-index: 5; box-sizing: border-box; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px;
+  height: auto; min-height: 56px; padding: env(safe-area-inset-top, 0px) 12px 0; background: var(--surface); border-bottom: 0; }
+#olBar[hidden] { display: none; }
+/* 刻度線：左 44px 銹橘零點，其後 --ink 底＋每 8px 一道上緣 2px 刻度 */
+#olBar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 8px) 44px 0 / calc(100% - 44px) 2px no-repeat,
+    linear-gradient(var(--ochre-line), var(--ochre-line)) 0 0 / 44px 100% no-repeat, var(--ink); pointer-events: none; }
+#olBar .ol-brand { flex: 1 1 0; min-width: 0; min-height: 44px; gap: 8px; margin: 0; }
+#olBar .ol-brand img { width: 32px; height: 32px; flex: none; }
+#olBar .ol-brand > div { min-width: 0; }
+#olBar .ol-title { font: 600 17px/24px var(--font); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#olBar .ol-sub { display: none; }
+#olBar .ol-project { flex: none; display: block; margin: 0; }
+#olBar #olProject { box-sizing: border-box; width: clamp(96px, 29vw, 180px); max-width: none; height: 44px; padding: 0 8px; font-size: 16px; color: var(--ink); background-color: var(--surface); border: 1px solid var(--rule-strong); border-radius: 0; }
+#olBar .ol-btn { box-sizing: border-box; flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 18px; color: var(--ink) !important; background: var(--surface); border: 1px solid var(--rule-strong) !important; border-radius: 0; }
+#olBar .ol-btn-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* 手機只留圖示；aria 由 title／文字提供 */
+#olBar .ol-btn.ol-btn-alert::after { top: -4px; right: -4px; border-radius: 0; }
+/* 離線狀態：手機縮成 B 標記右上角的 ✓ 小徽章（文字仍在 DOM 內給讀屏），桌機顯示全文 */
+/* <900：離線狀態＝工具名下方一行小字（已就緒／有新版本／未就緒），不疊在標記上 */
+@media (max-width: 899px) {
+  #olBar .ol-brand > div { padding-bottom: 16px; }
+  #olBar .ol-status { position: absolute; left: 52px; top: calc(env(safe-area-inset-top, 0px) + 32px); margin: 0; padding: 0; font: 400 12px/16px var(--font) !important; background: none; border: 0; }
+}
+#olBar .ol-status[hidden] { display: none; }
+@media (min-width: 900px) {
+  #olBar { padding-left: max(12px, calc((100% - 1200px) / 2 + 12px)); padding-right: max(12px, calc((100% - 1200px) / 2 + 12px)); }
+  #olBar .ol-brand { gap: 10px; }
+  #olBar .ol-sub { display: block; font: 400 12px/16px var(--font) !important; color: var(--muted) !important; }
+  #olBar .ol-btn { width: auto; min-width: 44px; padding: 0 12px; font-size: 14px; }
+  #olBar .ol-btn .ol-btn-t { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  #olBar .ol-status { position: static; width: auto; height: auto; padding: 0 8px; overflow: visible; font-size: 12px !important; line-height: 20px; background: none; }
+}
+
+/* ========== 7. 原站頁面：紫／藍硬色收斂 ========== */
+.sk-btn-primary, .sk-fill, .sk-lang button.on, .df-status button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sk-btn-primary:hover, .sk-fill:hover { background: var(--accent-hover); }
+.sk-chip-all { --c: var(--accent); --b: var(--rule-strong); --bg: var(--accent-wash); }
+.sk-extra-fields input:focus, .sk-extra-foot input:focus,
+.pj-input:focus, .pj-add input:focus, .cm-form input:focus, .login-card input:focus { outline: 2px solid var(--focus); border-color: var(--accent); }
+.sk-std-edit, .cm-link, .ac-me, .chip-blue, .c-blue, .ps-blue { color: var(--accent); }
+.chip-blue, .ac-me { background: var(--accent-wash); border-color: var(--rule-strong); }
+.df-hint { color: var(--ink-2); background: var(--accent-wash); }
+.df-msg { color: var(--danger); background: var(--danger-wash); }
+.sk-table td { border-top-color: var(--rule); }
+.ps-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.c-orange, .ps-orange { color: var(--ochre) !important; }
+
+/* #/defects：390px 時 .df-bar-btns 右緣超出視窗 → 允許換行，手機改成整列並均分 */
+.df-bar { max-width: 100%; }
+.df-bar-btns { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+@media (max-width: 600px) {
+  .df-bar-btns { width: 100%; margin-left: 0; }
+  .df-bar-btns > button { flex: 1 1 140px; }
+}
+
+/* 下拉與搜尋框：iOS 16px、觸控 44px（原站 rebar 的下拉只有 14px、頂列／缺失頁欄位 <44） */
+#content select, .ol-project select, .df-bar select, .df-bar input { min-height: 44px; font-size: 16px; }
+
+/* ========== 8. 封面：刊頭＋刻度腰帶＋三組目錄（規格 reports/COVER-SPEC.md；編號用 counter，加工具不用改） ========== */
+.cv { --muted: #353b36; --ochre-deep: #723005; --line-in: #b5b9ac; max-width: 440px; gap: 0; padding: 16px 16px 32px; }
+.cv-masthead { display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; align-items: center; padding: 0; text-align: left; background: none; border: 0; border-radius: 0; }
+.cv-masthead .cv-mark { grid-row: span 2; width: 32px; height: 32px; display: block; margin: 0; }
+.cv-name { margin: 0; font: 700 26px/32px var(--font); letter-spacing: 0; color: var(--ink); }
+.cv-tag { margin: 0; font: 400 13px/18px var(--font); color: var(--muted); }
+/* 刻度腰帶：左端 56px 銹橘零點，其後每 8px 一道 1px 刻度（只到上緣 3px） */
+.cv-masthead::after { content: ""; grid-column: 1 / -1; height: 6px; margin-top: 34px;
+  background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 8px) 56px 0 / calc(100% - 56px) 3px no-repeat,
+    linear-gradient(var(--ochre-line), var(--ochre-line)) 0 0 / 56px 100% no-repeat, var(--ink); }
+.cv-tools { display: block; counter-reset: cvn; margin: 8px 0 0; }
+.cv-group { margin-top: 24px; }
+.cv-group:first-child { margin-top: 0; }
+.cv-gh { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0 0 6px; font: 700 12px/16px var(--font); letter-spacing: .08em; color: var(--ink-2); border-bottom: 1px solid var(--ink); }
+.cv-gh::before { content: ""; width: 2px; height: 12px; background: var(--ochre-line); }
+.cv-tool { counter-increment: cvn; display: grid; grid-template-columns: 20px 22px 1fr 16px; column-gap: 12px; align-items: center; min-height: 60px; padding: 8px 0; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line-in); border-radius: 0; box-shadow: none; text-decoration: none; }
+.cv-group .cv-tool:last-child { border-bottom: 0; }
+.cv-tool::before { content: counter(cvn, decimal-leading-zero); font: 700 13px/18px var(--font); font-variant-numeric: tabular-nums; color: var(--muted); }
+.cv-tool:hover, .cv-tool:active { background: var(--accent-wash); box-shadow: none; border-bottom-color: var(--line-in); }
+.cv-i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
+.cv-tool > .cv-i { color: var(--accent); }
+.cv-arrow { width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
+.cv-tool span { display: flex; flex-direction: column; min-width: 0; }
+.cv-tool b { font: 600 17px/24px var(--font); color: var(--ink); }
+.cv-tool small { font: 400 13px/18px var(--font); color: var(--muted); }
+.cv-soon { background: var(--page); color: var(--faint); }
+.cv-restore { margin: 24px 0 0; min-height: 44px; color: var(--accent); border-color: var(--rule-strong); border-radius: 0; }
+.cv-news { margin-top: 24px; padding: 0; background: none; border: 0; border-radius: 0; }
+.cv-news h2 { margin: 0; padding-bottom: 6px; font: 700 14px/20px var(--font); color: var(--ink-2); border-bottom: 1px solid var(--ink); }
+.cv-news-date { font: 700 13px/18px var(--font); color: var(--ink); }
+.cv-news-day { padding-top: 12px; }
+.cv-news-day + .cv-news-day { border-top: 1px solid var(--line-in); margin-top: 12px; }
+.cv-news ul { margin: 6px 0 0; padding-left: 20px; font-size: 16px; line-height: 26px; color: var(--ink-2); }
+.cv-news li + li { margin-top: 4px; }
+/* 沒展開時只露最新一筆的前 3 條（is-clamp 由 index.html 的小段 script 加上） */
+.cv-news.is-clamp li:nth-child(n+4) { display: none; }
+.cv-new { margin-left: 8px; padding: 0 6px; font: 700 13px/18px var(--font); color: var(--ochre-deep); background: transparent; border: 1px solid var(--ochre-deep); border-radius: 0; vertical-align: 1px; }
+.cv-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; min-height: 44px; padding: 0 12px; font: 600 14px/20px var(--font); color: var(--accent); background: transparent; border: 1px solid var(--rule-strong); border-radius: 0; }
+.cv-more .cv-i { width: 16px; height: 16px; }
+.cv-foot { margin: 24px 0 0; text-align: left; font: 400 13px/18px var(--font); color: var(--muted); }
+.cv-copy { margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.cv-beta { color: var(--ochre-deep) !important; background: transparent; border: 1px solid var(--ochre-deep); border-radius: 0; }
+@media (min-width: 900px) {
+  .cv { max-width: 1080px; padding: 24px 0 32px; }
+  .cv-masthead { grid-template-columns: 48px 1fr; column-gap: 16px; }
+  .cv-masthead .cv-mark { width: 48px; height: 48px; }
+  .cv-name { font-size: 34px; line-height: 40px; }
+  .cv-tag { font-size: 15px; line-height: 22px; }
+  .cv-masthead::after { height: 8px; margin-top: 20px; }
+  .cv-tools { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 48px; margin-top: 24px; }
+  .cv-group { margin-top: 0; }
+  .cv-gh { font-size: 13px; line-height: 18px; }
+  .cv-tool { min-height: 56px; grid-template-columns: 24px 24px 1fr 16px; }
+  .cv-tool > .cv-i { width: 24px; height: 24px; }
+}
+
+/* ========== 9. 小螢幕保險 ========== */
+@media (max-width: 480px) {
+  .bk-pagehead__actions, .bk-btn-group { width: 100%; }
+  .bk-btn-group + .bk-btn-group { margin-left: 0; }
+  .bk-stat--pair { grid-column: 1 / -1; }
+}
+
+
+
+/* ========== 10. TOOLBOX-20261210（reports/TOOLBOX-SPEC.md） ========== */
+/* 不需要工地的工具（鋼筋快查）：藏起工地選單與工地鍵。app.css 的同一條規則被上面 #olBar 的寫法蓋掉了 */
+#olBar.ol-bar-page .ol-project, #olBar.ol-bar-page #olManage { display: none; }
+
+/* 離線狀態三態：已就緒（綠）／有新版本（褐）／未就緒（紅） */
+#olBar .ol-status[data-state="update"] { color: var(--warn) !important; border-color: var(--warn); }
+#olBar .ol-status[data-state="fail"] { color: var(--danger) !important; border-color: var(--danger); }
+
+/* 視窗內的圖示鍵與帶圖示的文字鍵 */
+.sk-dlg-x .bk-i, .tp-item-btns .bk-i { width: 18px; height: 18px; vertical-align: middle; }
+.ol-backup-actions .ol-btn .bk-i { width: 18px; height: 18px; margin-right: 8px; }
+/* 封面：桌機的「用備份檔還原」不要撐成整排（手機維持滿寬好按） */
+@media (min-width: 900px) { .cv-restore { align-self: flex-start; width: auto; padding: 0 16px; } }
+/* 備份提醒列：方角；「今天不再提醒」加深到讀得到、好按 */
+.ol-remind, #olUpdate { border-radius: 0; }
+.ol-remind .ol-remind-later { min-height: 44px; padding: 0 8px; font-size: 14px; color: var(--warn); text-decoration: underline; }

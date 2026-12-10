@@ -1,0 +1,250 @@
+/*! 子頁面統一（最後載入，只覆寫不改 class 名與 JS；規格 reports/PAGES-SPEC.md）
+ * 範圍：#content（頂列 #olBar 在 bokey.css §6b） 與頂層 dialog。不碰封面 #cover；列印紙張（.sk-paper／.pp-doc／#skPrintRoot／#pnPrint／@media print）一律不動。
+ * 拿掉 index.html 的 <link> 即可退回上一版。
+ */
+
+/* ========== 0. token：圓角全部歸零（bokey.css 的 --r1／--r2 被 .bk-* 共用） ========== */
+:root { --r1: 0px; --r2: 0px; --radius: 0px; }
+
+/* ========== 1. 頁首：eyebrow「編號・組名」＋工具名 22/28 ＋ meta 13/18 ========== */
+body[data-route="site-diary"] { --pg-eb: "01 · 日常記錄"; }
+body[data-route="daily-log"] { --pg-eb: "02 · 日常記錄"; }
+body[data-route="schedule"] { --pg-eb: "03 · 日常記錄"; }
+body[data-route="self-check"] { --pg-eb: "04 · 品質查驗"; }
+body[data-route="inspect"] { --pg-eb: "05 · 品質查驗"; }
+body[data-route="defects"] { --pg-eb: "06 · 品質查驗"; }
+body[data-route="plan-notes"] { --pg-eb: "07 · 圖面速查"; }
+body[data-route="overlay"] { --pg-eb: "08 · 圖面速查"; }
+body[data-route="rebar"] { --pg-eb: "09 · 圖面速查"; }
+
+#content :is(.sd-head, .bk-pagehead, .pn-head, .rb-head, .df-head, .sk-tabs) {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 16px; row-gap: 0;
+  min-height: 72px; margin: 0 0 12px; padding: 4px 0 5px; border: 0; border-bottom: 1px solid var(--rule);
+}
+#content :is(.sd-head, .bk-pagehead, .pn-head, .rb-head, .df-head, .sk-tabs)::before {
+  content: var(--pg-eb); flex: 0 0 100%; box-sizing: border-box; padding-left: 10px; margin: 0; white-space: nowrap;
+  font: 700 12px/16px var(--font); letter-spacing: .08em; color: var(--ink-2);
+  background: linear-gradient(var(--ochre-line), var(--ochre-line)) 0 50% / 2px 12px no-repeat;
+}
+/* 工具名 */
+#content :is(.sd-head h2, .bk-pagehead__title, .pn-head h2, .rb-head h2, .df-head h2, .sk-tab) {
+  display: block; margin: 0; padding: 0; font: 700 22px/28px var(--font); letter-spacing: 0; color: var(--ink); border: 0; white-space: normal;
+}
+/* meta */
+#content :is(.sd-hint, .bk-pagehead__meta, .pn-hint, .rb-head p, .df-head .sk-project, .sk-tabs .sk-project) {
+  display: block; margin: 0; padding: 0; max-width: 100%; font: 400 13px/18px var(--font); color: var(--muted); background: none; border-radius: 0;
+  white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+#content .sd-hint { font-size: 13px !important; line-height: 18px !important; color: var(--muted) !important; }
+#content .sd-head > :is(h2, .sd-hint), #content .rb-head > * { flex: 0 0 100%; }
+#content .bk-pagehead > div:first-child, #content .pn-head > div { flex: 1 1 0; min-width: 0; }
+#content .pn-head > div { flex-basis: 0; }
+#content .bk-pagehead__actions { flex: none; display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+#content .bk-pagehead__actions:empty { display: none; }
+#content .rb-head h2 { display: block; } /* rebar.css 原本把它藏起來 */
+#content .rb-head p { margin: 0; }
+#content .pn-upload { flex: none; }
+/* 06：頁首＝工具名＋工地名；後面的 .df-sum 與 .df-bar 是工具列 */
+#content .df-head > :is(h2, .sk-project) { flex: 0 0 100%; }
+/* 04／05：.sk-tabs 同時是頁首與工具列；工具名＋工地名成頁首，語言與主動作排在下方 */
+#content .sk-tabs { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; align-items: start; border-bottom: 0; }
+#content .sk-tabs::before { grid-column: 1; }
+#content .sk-tab { grid-column: 1; }
+#content .sk-tab-icon:empty { display: none; }
+#content .sk-tab-count { margin: 0 0 0 4px; font: 400 16px/28px var(--font); color: var(--muted); }
+#content .sk-tabs .sk-project { grid-column: 1; margin: 0 0 8px; }
+#content .sk-tabs { padding-bottom: 0; }
+#content .sk-tabs > :is(.sk-lang, .sk-new-btns) { grid-column: 1; margin: 0; }
+#content .sk-new-btns { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 0; border-top: 1px solid var(--rule); }
+#content .sk-tabs .sk-lang { margin: 0 0 0; }
+@media (min-width: 900px) {
+  #content :is(.sd-head, .bk-pagehead, .pn-head, .rb-head, .df-head, .sk-tabs) { min-height: 88px; padding-top: 12px; padding-bottom: 13px; }
+  #content .sk-tabs { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 16px; align-items: end; border-bottom: 1px solid var(--rule); padding-bottom: 13px; }
+  #content .sk-tabs::before { grid-column: 1 / -1; grid-row: 1; }
+  #content .sk-tab { grid-column: 1; grid-row: 2; }
+  #content .sk-tabs .sk-lang { grid-column: 2; grid-row: 2 / span 2; align-self: end; }
+  #content .sk-tabs .sk-new-btns { grid-column: 3; grid-row: 2 / span 2; align-self: end; padding: 0; border-top: 0; }
+  #content .sk-tabs .sk-project { grid-column: 1; grid-row: 3; margin: 0; }
+}
+
+/* ========== 2. 舊元件：卡片 → 線 ========== */
+#content .sk-panel { padding: 0; background: transparent; border: 0; border-top: 1px solid var(--ink); border-radius: 0; }
+#content .sk-panel:has(> #skTabs, > #dfBody) { border-top: 0; }
+#content :is(.sd-new, .sd-item, .sd-card, .pn-sheet, .pn-list li, .pn-empty, .rb-in, .rb-card, .rb-more, .df-card, .sk-defect, .bk-panel, .bk-stats, .pn-sum-i, .pn-view, .pn-crop-wrap) { border-radius: 0; box-shadow: none; }
+#content .sd-new { background: transparent; border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 8px 0; }
+#content .sd-item, #content .pn-list li { background: transparent; border: 0; border-bottom: 1px solid var(--rule); padding: 8px 0; min-height: 56px; }
+#content .sd-item:hover, #content .pn-list li:hover, #content .pn-sheet:hover { background: var(--accent-wash); border-color: var(--rule); box-shadow: none; }
+#content .sd-list, #content .pn-list { gap: 0; }
+#content .pn-sheet, #content .rb-in, #content .rb-card, #content .rb-more, #content .df-card { background: var(--surface); border: 1px solid var(--rule); }
+#content .pn-empty { text-align: left; color: var(--ink-2); background: transparent; border: 0; padding: 24px 0; }
+#content .pn-empty-icon { display: none; }
+#content .sk-empty, #content .bk-empty { text-align: left; padding: 24px 0 !important; }
+#content .pn-empty .sk-btn-primary, #content .bk-empty .sk-btn-primary { color: var(--ink); background: var(--surface); border-color: var(--rule-strong); }
+#content .sk-table-wrap, #content .rb-tbl-wrap { background: var(--surface); }
+#content .sk-table th, #content .rb-tbl thead th { background: var(--page); color: var(--muted); border-bottom: 1px solid var(--rule-strong); }
+#content .sk-table td { height: 56px; padding-top: 0; padding-bottom: 0; border-top: 1px solid var(--rule); }
+#content .sk-table tbody tr:hover { background: var(--accent-wash); }
+#content .sk-std-tag { color: var(--warn); background: var(--warn-wash); border: 1px solid var(--warn); border-radius: 0; }
+
+/* 底線分段（原 .sk-tabs 的膠囊／深色塊選中） */
+#content .sk-lang { display: inline-flex; max-width: 100%; overflow-x: auto; background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+#content .sk-lang button { min-height: 44px; padding: 0 16px; font: 500 14px/20px var(--font); color: var(--ink-2); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; border-radius: 0; }
+#content .sk-lang button + button { border-left: 0; }
+#content .sk-lang button.on { color: var(--ink); font-weight: 700; background: none; border-bottom-color: var(--ink); }
+#content .sk-lang button:hover { color: var(--ink); background: var(--accent-wash); }
+#content .df-status, #content .pn-kinds { display: inline-flex; max-width: 100%; overflow-x: auto; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+#content .df-status button, #content .pn-kinds button { min-height: 44px; padding: 0 16px; font: 500 14px/20px var(--font); color: var(--ink-2); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; border-radius: 0; }
+#content .df-status button.on, #content .pn-kinds button.on { color: var(--ink); font-weight: 700; background: none; border-bottom-color: var(--ink); }
+#content .pn-tabs { gap: 0; border-bottom: 1px solid var(--rule); }
+#content .pn-tabs button { min-height: 44px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+#content .pn-tabs button.on { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+#content .ps-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* 分類 chip：單排橫向滑動（44 高、右緣露出下一項），選中＝1px 墨框＋淡底 */
+#content .sk-chips { flex-wrap: nowrap; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 12px 0 8px; margin-right: -12px; padding-right: 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+#content .sk-chips::-webkit-scrollbar { display: none; }
+#content .sk-chip { flex: none; min-height: 44px; padding: 0 12px; scroll-snap-align: start; font: 500 14px/20px var(--font); color: var(--ink-2); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 0; }
+#content .sk-chip-all { --c: var(--ink); --b: var(--rule-strong); --bg: var(--surface); }
+#content .sk-chip-done { --c: var(--ok); --b: var(--rule-strong); --bg: var(--surface); }
+#content .sk-chip-doing { --c: var(--ink-2); --b: var(--rule-strong); --bg: var(--surface); }
+#content .sk-chip-doing i { width: 10px; height: 10px; border-radius: 0; background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); border: 2px solid var(--ink); box-sizing: border-box; }
+#content .sk-chip.active { color: var(--ink); background: var(--accent-wash); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 700; }
+#content .sk-chip:hover { filter: none; background: var(--accent-wash); }
+
+/* 列尾實心鍵 → ghost（--accent 文字＋下緣 1px 線；hover 才填底） */
+#content .sk-act .sk-fill, #content td .sk-btn-primary, #content li .sk-btn-primary, #content .sd-item .sk-btn-primary {
+  min-height: 44px; padding: 0 12px; color: var(--accent); font-weight: 600; background: transparent; border: 0; border-bottom: 1px solid var(--accent); }
+#content .sk-act .sk-fill:hover, #content td .sk-btn-primary:hover, #content li .sk-btn-primary:hover { color: #fff; background: var(--accent); }
+/* 06 的「列印一覽表」是次要動作；主動作是「改善通知單」 */
+#content .df-bar-btns .sk-btn-primary { color: var(--ink); background: var(--surface); border-color: var(--rule-strong); }
+#content .df-bar-btns [data-act="notice"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+#content .df-bar-btns .sk-btn-primary:hover { background: var(--accent-wash); }
+#content .df-bar-btns [data-act="notice"]:hover { background: var(--accent-hover); }
+
+/* 工具列：篩選／搜尋／展收 44 高、方角 */
+#content :is(.df-bar, .pn-filter, .pn-tools) { gap: 8px; }
+#content :is(.df-bar select, .df-bar input, .pn-filter select, .sk-new select, .sk-new input) { min-height: 44px; border-radius: 0; border-color: var(--rule-strong); background-color: var(--surface); }
+
+/* 狀態 4＋1：未填（空心方）／進行中（半填方）／完成（實心方＋✓）／缺失（實心方＋！）／警示（三角）。字色 ink-2，不只靠顏色 */
+#content .sk-status { gap: 8px; font-size: 14px; color: var(--ink-2); }
+#content .sk-status i { position: relative; width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--ink-2); border-radius: 0; background: transparent; }
+#content .sk-status-doing i { background: linear-gradient(90deg, var(--ink-2) 50%, transparent 50%); }
+#content .sk-status-done i { border-color: var(--ok); background: var(--ok); }
+#content .sk-status-done i::after { content: "✓"; position: absolute; inset: -3px -2px; font: 700 11px/16px var(--font); text-align: center; color: #fff; }
+#content .sk-status-todo { color: var(--ink-2); }
+#content :is(.df-tag, .df-nt, .pn-badge, .sd-stop, .sd-tag, .pn-cat, .pn-kind) { padding: 0 6px; font-weight: 700; line-height: 20px; color: var(--ink-2); background: var(--page); border: 1px solid var(--rule-strong); border-radius: 0; }
+#content .df-tag::before { content: "■ "; font-size: 9px; vertical-align: 1px; color: var(--ochre-line); }
+#content .df-card.is-late .df-tag::before { color: var(--danger); }
+#content .df-card.is-done .df-tag::before { content: "■ ✓ "; color: var(--ok); }
+#content .df-sum span { padding: 0 8px; font-size: 14px; line-height: 28px; color: var(--ink-2); background: var(--page) !important; border: 1px solid var(--rule); border-radius: 0; }
+#content .df-sum-open { border-left: 4px solid var(--ochre-line) !important; }
+#content .df-sum-late { border-left: 4px solid var(--danger) !important; }
+#content .df-sum-done { border-left: 4px solid var(--ok) !important; }
+#content .df-hint { color: var(--ink-2); background: var(--accent-wash); border-radius: 0; }
+#content .df-msg, #content .df-vmsg { color: var(--danger); background: var(--danger-wash); border-radius: 0; }
+#content .df-card { border: 1px solid var(--rule); border-left: 5px solid var(--ochre-line); }
+#content .df-card.is-late { border-left-color: var(--danger); }
+#content .df-card.is-done { border-color: var(--rule); border-left-color: var(--ok); background: var(--surface); }
+#content :is(.sd-warn, .sk-dlg-msg, .sk-pv-msg, .rb-notes, .rb-top-note, .rb-warn) { border-radius: 0; }
+
+/* ========== 3. 對話框：方角；手機貼底 ========== */
+dialog.sk-dialog:not(.sk-preview), dialog.pn-dialog { border-radius: 0; box-shadow: none; border: 1px solid var(--ink); }
+dialog.sk-dialog:not(.sk-preview):not(.pn-crop-dlg) { width: min(560px, calc(100vw - 24px)); }
+dialog.sk-dialog .sk-dlg-head { border-bottom: 1px solid var(--rule); }
+dialog.sk-dialog :is(input, select, textarea, button) { border-radius: 0; }
+@media (max-width: 600px) {
+  dialog.sk-dialog:not(.sk-preview):not(.pn-crop-dlg) { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 92dvh; border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  dialog.sk-dialog .sk-dlg-head { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+}
+dialog.sk-dialog::backdrop { background: rgba(23, 27, 21, .45); }
+
+/* ========== 4. 各頁殘留舊色 → 品牌只剩墨黑＋銹橘 ========== */
+/* 01 */
+.site-diary, .sd-full, .sd-pv, .sd-range { --sd-green: var(--accent); --sd-leaf: var(--accent); --sd-line: var(--rule); --sd-soft: var(--accent-wash); }
+#content .sd-chip { border-radius: 0; min-height: 44px; }
+#content .sd-chip.on { color: #fff; background: var(--accent); border-color: var(--accent); }
+#content .sd-wx-stop .sd-chip.on[data-v="am"], #content .sd-wx-stop .sd-chip.on[data-v="pm"], #content .sd-wx-stop .sd-chip.on[data-v="all"] { background: var(--ochre); border-color: var(--ochre); }
+#content .sd-pick, #content .sd-to-album { color: var(--accent); background: var(--accent-wash); border-color: var(--rule-strong); }
+#content .sd-ed-body { background: var(--page); }
+#content .sd-stop { color: var(--warn); background: var(--warn-wash); border-color: var(--warn); }
+#content .sd-ph-x { border-radius: 0; }
+/* 07／08 */
+.plan-notes, .pn-dialog, .pn-crop-dlg { --pn-open: var(--danger); --pn-doing: var(--ochre); --pn-done: var(--ok); --pn-info: var(--accent); --pn-green: var(--accent); }
+#content .pn-upload { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff; }
+#content .pn-empty .sk-btn-primary { color: var(--ink) !important; background: var(--surface) !important; border-color: var(--rule-strong) !important; }
+#content .pn-tabs button.on, #content .pn-kinds button.on { border-bottom-color: var(--ink); }
+#content .pn-kind { background: var(--page); }
+#content .pn-ph-new img { border-color: var(--rule-strong); }
+#content .ox-add { color: var(--accent); border-color: var(--rule-strong); background: var(--surface); }
+#content .pn-seg button { border-radius: 0; min-height: 44px; }
+#content .pn-seg button.on { background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); }
+#content .pn-view { background: var(--surface); border-color: var(--rule); }
+#content .pn-add { border-radius: 0; }
+#content .pn-no, #content .pn-r-no, #content .pn-h, #content .pn-h::after { border-radius: 0; }
+#content .pn-pin-late::after { border-radius: 0; }
+#content .pn-zoom button, #content .pn-ph img, #content .pn-ph button, #content .pn-adding-tip, #content .pn-rect-label, #content .pn-photo-view img { border-radius: 0; }
+/* 09：選中項方角墨框，不要綠底；數字等寬 */
+.rb { --rb: var(--accent); --rb-l: var(--accent-wash); --rb-top: #723005; } /* 銹橘 #c85010 只給線條用，當文字在強光下太淡 */
+#content .rb-in, #content .rb-card, #content .rb-more { background: var(--surface); }
+#content .rb-chip, #content .rb-other { border: 1px solid var(--rule-strong); border-radius: 0; background: var(--surface); color: var(--ink-2); }
+#content .rb-chip.on, #content .rb-other.on { color: var(--ink); background: var(--accent-wash); border: 2px solid var(--ink); }
+#content .rb-chip.on small { color: var(--ink-2); }
+#content .rb-chip small { color: var(--muted); }
+#content .rb-c-lap { border-left-color: var(--accent); }
+#content .rb-c-col { border-left-color: var(--ochre); }
+#content .rb-c-hook { border-left-color: var(--ink-2); }
+#content .rb-cover { border-left-color: var(--ochre-line); }
+#content .rb-two > div, #content .rb-sum, #content .rb-notes, #content .rb-chk-in, #content .rb-f code { border-radius: 0; }
+#content .rb-two b, #content .rb-cv td b, #content .rb-hk td b, #content .rb-tbl { font-variant-numeric: tabular-nums lining-nums; }
+#content .rb-sum { color: var(--ink); background: var(--accent-wash); border-left: 4px solid var(--ink); }
+#content .rb-tbl tbody tr.on { background: var(--accent-wash); box-shadow: inset 0 0 0 2px var(--ink); }
+#content .rb-adv summary i { border-radius: 0; }
+#content .rb-chk select, #content .rb-other input { border-radius: 0; }
+/* 04／05／06：原站紫、藍、綠硬色 */
+#content .sk-fill:hover, #content .sk-btn-primary:hover { background: var(--accent-hover); }
+#content .sk-defects.has-late .sk-defects-btn { color: var(--danger); }
+#content .sk-defect.is-late { border-color: var(--danger); }
+#content .sk-new-msg { color: var(--danger); background: var(--danger-wash); border-radius: 0; }
+#content .df-open { color: var(--accent); }
+#content .df-nt { color: var(--accent); }
+
+/* ========== 5. 其餘：#content 內元件圓角一律 0（頭像／系統元件／地圖圖釘／紙張除外） ========== */
+#content *:not(.sk-paper, .sk-paper *, .pp-doc, .pp-doc *, #skPrintRoot, #skPrintRoot *, #pnPrint, #pnPrint *, input[type="radio"], input[type="checkbox"], input[type="range"], .pn-pin) { border-radius: 0; }
+/* 「完成」語意綠統一成 --ok（不另留 #1d7a2a） */
+#content :is(.sk-fixed-tag, .sc-chip-done, .cs-badge-green, .ps-access-onsite), .sk-pv-title .sk-pv-fit { color: var(--ok); background: var(--ok-wash); border-color: var(--ok); }
+
+/* ========== 6. TOOLBOX-20261210（reports/TOOLBOX-SPEC.md、TOOLBOX-R1-antigravity.md） ========== */
+/* 缺失三態：複驗不合格用褐色，和「未改善」的紅色分開 */
+#content .sk-reject-tag { color: var(--warn); background: var(--warn-wash); border-color: var(--warn); }
+/* 文字鍵裡的圖示和字之間留距離 */
+#content .sk-btn:has(> .bk-i), dialog .sk-btn:has(> .bk-i) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+/* 進度表空狀態：不要白框，和其他頁一樣貼紙底 */
+#content .bk-panel.bk-empty { background: transparent; border: 0; }
+/* 鋼筋快查：和頂列同一條左緣；「其他 fc′」欄放得下 4 位數 */
+#content .rb { max-width: none; }
+#content .rb-other input { width: 92px; }
+/* 桌機：分類 chip 全部展開（單排橫滑是給手機的） */
+@media (min-width: 900px) {
+  #content .sk-chips { flex-wrap: wrap; overflow-x: visible; margin-right: 0; padding-right: 0; }
+}
+/* 強光可讀：原站留下的淺灰、淺藍、酪梨綠（洗白 0.40 後對比不到 3.0） */
+#content .rb :is(.rb-adv summary, .rb-u, .rb-two em, .rb-tag, .rb-sub, .rb-hk small, .rb-cv small, .rb-tbl tbody th small) { color: var(--muted); }
+#content .rb .rb-top-note { color: var(--warn); }
+#content .rb .rb-tag.rb-top { color: var(--rb-top); }
+#content .rb .rb-tag.rb-seis { color: var(--danger); }
+dialog.sk-dialog:not(.sk-preview) .sk-info { background: var(--page); border: 1px solid var(--rule); }
+dialog.sk-dialog:not(.sk-preview) .sk-guide-btn { color: var(--accent); background: var(--accent-wash); border-color: var(--rule-strong); }
+dialog.sk-dialog:not(.sk-preview) .sk-guide-std { color: var(--ink); background: var(--accent-wash); }
+dialog.sk-dialog:not(.sk-preview) .sk-mark:not(.on):not(:hover) { color: var(--ink-2); border-color: var(--rule-strong); }
+dialog.sk-dialog:not(.sk-preview) :is(.sk-item-std, .sk-sign-hint) { color: var(--muted); }
+dialog.sk-dialog:not(.sk-preview) .sk-pt-h { color: #723005; }
+#content :is(.pn-sheet-n small, .ox-scale) { color: var(--muted); }
+:is(#content, dialog.pn-dialog) :is(.pn-seg-cat, .ox-mode, .ox-kind) button { --c: var(--accent); }
+:is(#content, dialog.pn-dialog) .pn-ph-add { color: var(--accent); background: var(--accent-wash); border-color: var(--rule-strong); }
+#content :is(.pn-tbtn.on, .ox-lmore.on) { background: var(--accent); border-color: var(--accent); }
+#content .ox-out { background: var(--accent-wash); border-color: var(--rule); }
+#content .pn-view.ox-dragging { box-shadow: 0 0 0 3px var(--ochre-line); }
+/* 外殼視窗（#olDialog、#olTpl 不在 #content 裡）：方角、說明字加深 */
+dialog.sk-dialog:not(.sk-preview) :is(.ol-tip, .pj-msg, .tp-ask) { border-radius: 0; }
+dialog.sk-dialog .ol-tip { color: var(--warn); background: var(--warn-wash); border-color: var(--rule); }
+dialog.sk-dialog .ol-backup p { color: var(--ink-2); }

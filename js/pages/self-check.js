@@ -1,0 +1,1482 @@
+/*! © 2026 黃柏偉 版權所有 All rights reserved. 未經書面同意，不得重製、改作或散布。 */
+/**
+ * 自主檢查表（版面參考品質查驗分頁）
+ * 上：標題＋語言切換＋新增檢查表　中：工作類別篩選標籤　下：檢查表清單
+ * 點「填表」→ 開啟填表視窗：承攬／協力廠商、檢查位置／日期、檢查時機、逐項標記 ○合格 ✕不合格 ／不適用、
+ *              缺失複查、備註、手寫簽名
+ *
+ * 表單狀態判斷：
+ *   全部已標記 → 完成
+ *   部分已標記 → 進行中
+ *   都沒標記   → 未填
+ *
+ * 資料存在後端（server/templates.json、server/selfcheck.json），透過 /api/selfcheck/* 讀寫。
+ * 檢查表依專案分開：只顯示上方選單目前專案的表單，新增的表單也歸在目前專案。
+ * 填表在草稿上進行，按「儲存」才送到後端；按 ✕ 關閉則放棄修改。
+ * 「清空重填」也只清草稿，按「儲存」後才生效。
+ * 儲存時帶 version，若別人已先存過會被後端擋下（409），避免互相覆蓋。
+ *
+ * 語言：「中文｜Tiếng Việt」只切換顯示，表單資料是同一份。
+ *   介面文字在下方 UI；檢查項目的越南文在 templates.json 每份範本的 vi 欄位。
+ *   伺服器回傳的錯誤訊息維持中文。
+ */
+(function () {
+  const LANG_KEY = 'sk-lang';
+  const PRINT_LANG_KEY = 'sk-print-lang';
+  const store = {
+    get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
+  const state = {
+    mode: 'self', // self＝自主檢查表（#/self-check）、inspect＝查驗紀錄表（#/inspect，範本 kind: 'inspect'）
+    trade: 'all', openId: null, draft: null, tpl: null, forms: [], error: null, openError: null,
+    phUrls: {}, // 改善照片 id → 顯示用網址
+    lang: 'zh', // render() 時讀 savedLang()
+  };
+
+  /* ---------- 介面文字（中／越） ---------- */
+  const UI = {
+    zh: {
+      title: '自主檢查表', projectHint: '目前工地（在上方選單切換）', newForm: '新增既有檢查表',
+      all: '全部', colCat: '類別', colItem: '檢查項目', colLoc: '位置', colDate: '日期', colStatus: '狀態',
+      fill: '填表', empty: '沒有符合條件的檢查表', loading: '載入中…',
+      loadFail: m => `無法載入檢查表：${m}`, openFail: m => `無法開啟檢查表：${m}`,
+      done: '完成', doing: '進行中', todo: '未填',
+      pass: '合格', fail: '不合格', na: '不適用',
+      before: '施工前', during: '施工中', after: '施工完成',
+      newTitle: '新增既有檢查表', formType: '檢查表種類', location: '檢查位置', locEg: '例如：2F、B1 東側、全區',
+      cancel: '取消', create: '新增並開始填寫',
+      close: '關閉（不儲存）', noLoc: '未填位置', marked: (a, b) => `已標記 ${a}/${b} 項`,
+      preview: '預覽／列印', save: '儲存', saving: '儲存中…',
+      contractor: '承攬廠商', contractorPh: '廠商名稱', sub: '協力廠商', subPh: '協力廠商（如有）',
+      locPh: '例如：2F、B1 東側', date: '檢查日期', timing: '檢查時機', legend: '結果標記：',
+      guide: '看圖說', guideText: '說明', guideStd: '規定標準：', guideNote: '示意圖僅供參考，實際以設計圖說及上方規定標準為準。',
+      std: '規定標準：', stdEdit: '修改標準', stdEdited: '本工地已修改', stdOld: '填表當時的標準', stdSave: '儲存（套用到本工地）',
+      stdDefault: '恢復原本的標準', stdSaved: '已修改本工地的管理標準；這一張表按「儲存」後生效。',
+      stdHint: (site, name) => `會套用到「${site}」所有還沒填寫的「${name}」，之後新增的也一樣；已經填好的表不會改變。`,
+      notePh: '實際檢查情形（可空白）', itemAria: n => `第 ${n} 項結果`,
+      review: '缺失複查結果', reviewDone: '已完成改善（檢附改善前中後照片）',
+      reviewPending: '未完成改善，填具「缺失改善追蹤表」進行追蹤改善',
+      reviewDate: '複查日期', reviewTitle: '複查人員職稱', reviewTitlePh: '職稱',
+      remarks: '備註',
+      remarkList: [
+        '檢查結果合格者註明「○」，不合格者註明「╳」，如無需檢查之項目則打「/」。',
+        '檢查標準及實際檢查情形應依設計圖說、規範及實際檢查情形，具體敘述量化之數值及單位。',
+        '本表由工地現場施工人員實地檢查後覈實記載簽認。',
+      ],
+      signReview: '複查人員簽名', signManager: '工地負責人（或工地主任）簽名', signWorker: '現場施工人員（檢查人員）簽名',
+      signPad: '（手寫簽名區）', signClear: '清除', signHint: '請在框內簽名',
+      extraTitle: '其他檢查項目（自行填寫）', extraHint: '範本以外需要檢查的項目，空白的列不會儲存',
+      extraName: '檢查項目', extraStd: '管理標準', extraAdd: '新增一列', extraDel: '刪除此列',
+      reset: '清空重填', remove: '刪除這份檢查表',
+      resetConfirm: '確定清空這份檢查表的所有填寫內容（標記、說明、複查結果、簽名）？按「儲存」後才會生效。',
+      askReset: '確定清空', askRemove: '確定刪除', askKeep: '繼續填寫', askSave: '儲存並關閉', askDiscard: '不儲存，關閉',
+      saveConflict: '這份檢查表已在另一個分頁更新。請先記下這次的修改，關閉後重新開啟，再填一次。',
+      resetDone: '已清空，按「儲存」後生效',
+      discardConfirm: '這份檢查表有尚未儲存的內容，要怎麼處理？',
+      removeConfirm: n => `確定刪除「${n}」？刪除後無法復原。`,
+      pvBack: '返回填表', pvTitle: n => `預覽：${n}`, pvHint: '顯示目前填寫的內容（含尚未儲存的修改）',
+      pvFit: p => `已自動縮小為 ${p}%，可印成一頁`,
+      pvLang: '列印語言', print: '列印', pdf: '下載 PDF', pdfBusy: '產生中…',
+      pdfHint: '若無法儲存檔案，請點右上角「⋯」→「在瀏覽器開啟」，再按「下載 PDF」。',
+      ptHold: '★ 檢驗停留點：合格後才能進行下一步', ptSafety: '● 勞安檢查點：工地安全衛生',
+      ptHoldShort: '檢驗停留點', ptSafetyShort: '勞安檢查點',
+      fixDue: '改善期限', fixDone: '已改善', fixDoneDate: '改善完成', fixLate: '已逾期',
+      defects: n => `本工地還有 ${n} 項缺失未改善`, defectsLate: n => `，${n} 項已逾期`,
+      defectsRejected: n => `，其中 ${n} 項複驗不合格`,
+      failOpen: n => `${n} 項未改善`, failRejected: n => `${n} 項複驗不合格`,
+      noDue: '未定期限', dueOn: d => `期限 ${d}`, fixedAll: '缺失已改善',
+      phB: '改善前', phM: '改善中', phA: '改善後', phAdd: '拍照或選照片', phDel: '刪除照片',
+      phBusy: '照片處理中…', phUpload: '上傳照片中…', phBad: '無法讀取這張照片，請改用一般 JPG 照片',
+      phNeedAfter: '建議補拍改善後照片',
+      iph: '施工照片', iphHold: '★停留點建議拍照佐證',
+      iphAsk: l => `★停留點第 ${l.join('、')} 項還沒有照片，查核時建議要有照片佐證。`, iphGo: '回去拍照', iphSave: '先儲存，之後再補',
+      fixVendor: '負責廠商', fixVendorNone: '未指定', fixReOk: '複驗合格', fixReNg: '複驗不合格', fixReCheck: '複驗', fixReNone: '未複驗', fixReDate: '複驗日期', defectsPage: '缺失改善追蹤（全部缺失）→',
+    },
+    vi: {
+      title: 'Phiếu tự kiểm tra', projectHint: 'Dự án hiện tại (đổi ở menu phía trên)', newForm: 'Thêm phiếu',
+      all: 'Tất cả', colCat: 'Hạng mục', colItem: 'Phiếu kiểm tra', colLoc: 'Vị trí', colDate: 'Ngày', colStatus: 'Trạng thái',
+      fill: 'Điền phiếu', empty: 'Không có phiếu phù hợp', loading: 'Đang tải…',
+      loadFail: m => `Không tải được phiếu: ${m}`, openFail: m => `Không mở được phiếu: ${m}`,
+      done: 'Hoàn thành', doing: 'Đang thực hiện', todo: 'Chưa điền',
+      pass: 'Đạt', fail: 'Không đạt', na: 'Không áp dụng',
+      before: 'Trước thi công', during: 'Trong thi công', after: 'Sau khi hoàn thành',
+      newTitle: 'Thêm phiếu kiểm tra', formType: 'Loại phiếu', location: 'Vị trí kiểm tra', locEg: 'VD: 2F, B1 phía Đông, toàn khu',
+      cancel: 'Hủy', create: 'Tạo và bắt đầu điền',
+      close: 'Đóng (không lưu)', noLoc: 'Chưa có vị trí', marked: (a, b) => `Đã đánh dấu ${a}/${b} mục`,
+      preview: 'Xem trước / In', save: 'Lưu', saving: 'Đang lưu…',
+      contractor: 'Nhà thầu thi công', contractorPh: 'Tên nhà thầu', sub: 'Nhà thầu phụ', subPh: 'Nhà thầu phụ (nếu có)',
+      locPh: 'VD: 2F, B1 phía Đông', date: 'Ngày kiểm tra', timing: 'Thời điểm kiểm tra', legend: 'Ký hiệu kết quả:',
+      guide: 'Xem hình', guideText: 'Giải thích', guideStd: 'Tiêu chuẩn: ', guideNote: 'Hình minh họa chỉ để tham khảo, thực tế theo bản vẽ thiết kế và tiêu chuẩn ở trên.',
+      std: 'Tiêu chuẩn: ', stdEdit: 'Sửa tiêu chuẩn', stdEdited: 'Công trường đã sửa', stdOld: 'Tiêu chuẩn lúc lập phiếu', stdSave: 'Lưu (áp dụng cho công trường)',
+      stdDefault: 'Khôi phục tiêu chuẩn gốc', stdSaved: 'Đã sửa tiêu chuẩn của công trường; phiếu này có hiệu lực sau khi bấm "Lưu".',
+      stdHint: (site, name) => `Áp dụng cho tất cả phiếu "${name}" chưa điền của "${site}" và phiếu tạo mới; phiếu đã điền không thay đổi.`,
+      notePh: 'Tình trạng kiểm tra thực tế (có thể để trống)', itemAria: n => `Kết quả mục ${n}`,
+      review: 'Kết quả kiểm tra lại lỗi', reviewDone: 'Đã khắc phục xong (kèm ảnh trước, trong và sau khi khắc phục)',
+      reviewPending: 'Chưa khắc phục xong, lập "Phiếu theo dõi khắc phục lỗi" để theo dõi khắc phục',
+      reviewDate: 'Ngày kiểm tra lại', reviewTitle: 'Chức danh người kiểm tra lại', reviewTitlePh: 'Chức danh',
+      remarks: 'Ghi chú',
+      remarkList: [
+        'Kết quả kiểm tra đạt ghi "○", không đạt ghi "╳", hạng mục không cần kiểm tra ghi "/".',
+        'Tiêu chuẩn kiểm tra và tình trạng kiểm tra thực tế phải căn cứ theo bản vẽ thiết kế, quy chuẩn và tình hình thực tế, ghi rõ trị số định lượng và đơn vị.',
+        'Phiếu này do nhân viên thi công tại hiện trường kiểm tra thực tế, ghi chép đúng sự thật và ký xác nhận.',
+      ],
+      signReview: 'Chữ ký người kiểm tra lại', signManager: 'Chữ ký người phụ trách công trường (hoặc chỉ huy trưởng)',
+      signWorker: 'Chữ ký nhân viên thi công hiện trường (người kiểm tra)',
+      signPad: ' (khu vực ký tay)', signClear: 'Xóa', signHint: 'Vui lòng ký trong khung',
+      extraTitle: 'Hạng mục kiểm tra khác (tự điền)', extraHint: 'Các hạng mục cần kiểm tra ngoài mẫu; dòng để trống sẽ không được lưu',
+      extraName: 'Nội dung kiểm tra', extraStd: 'Tiêu chuẩn quản lý', extraAdd: 'Thêm dòng', extraDel: 'Xóa dòng này',
+      reset: 'Xóa trắng, điền lại', remove: 'Xóa phiếu này',
+      resetConfirm: 'Xóa toàn bộ nội dung đã điền của phiếu này (đánh dấu, ghi chú, kết quả kiểm tra lại, chữ ký)? Chỉ có hiệu lực sau khi nhấn "Lưu".',
+      askReset: 'Xác nhận xóa trắng', askRemove: 'Xác nhận xóa', askKeep: 'Tiếp tục điền', askSave: 'Lưu và đóng', askDiscard: 'Đóng, không lưu',
+      saveConflict: 'Phiếu này đã được cập nhật ở tab khác. Vui lòng ghi lại thay đổi lần này, đóng và mở lại phiếu rồi điền lại.',
+      resetDone: 'Đã xóa trắng, nhấn "Lưu" để áp dụng',
+      discardConfirm: 'Phiếu này có nội dung chưa lưu, bạn muốn xử lý thế nào?',
+      removeConfirm: n => `Xác nhận xóa "${n}"? Sau khi xóa không thể khôi phục.`,
+      pvBack: 'Quay lại', pvTitle: n => `Xem trước: ${n}`, pvHint: 'Hiển thị nội dung đang điền (kể cả phần chưa lưu)',
+      pvFit: p => `Đã tự động thu nhỏ còn ${p}% để in vừa một trang`,
+      pvLang: 'Ngôn ngữ in', print: 'In', pdf: 'Tải PDF', pdfBusy: 'Đang tạo…',
+      pdfHint: 'Nếu không lưu được tệp, hãy bấm「⋯」ở góc trên bên phải →「Mở bằng trình duyệt」rồi bấm lại「Tải PDF」.',
+      ptHold: '★ Điểm dừng kiểm tra: đạt mới được làm bước tiếp theo', ptSafety: '● Điểm kiểm tra an toàn vệ sinh lao động',
+      ptHoldShort: 'Điểm dừng kiểm tra', ptSafetyShort: 'Điểm kiểm tra an toàn lao động',
+      fixDue: 'Hạn khắc phục', fixDone: 'Đã khắc phục', fixDoneDate: 'Ngày khắc phục xong', fixLate: 'Quá hạn',
+      defects: n => `Công trường còn ${n} lỗi chưa khắc phục`, defectsLate: n => `, ${n} lỗi quá hạn`,
+      defectsRejected: n => `, trong đó ${n} mục kiểm tra lại không đạt`,
+      failOpen: n => `${n} mục chưa khắc phục`, failRejected: n => `${n} mục kiểm tra lại không đạt`,
+      noDue: 'Chưa có hạn', dueOn: d => `Hạn ${d}`, fixedAll: 'Đã khắc phục lỗi',
+      phB: 'Trước', phM: 'Đang làm', phA: 'Sau', phAdd: 'Chụp hoặc chọn ảnh', phDel: 'Xóa ảnh',
+      phBusy: 'Đang xử lý ảnh…', phUpload: 'Đang tải ảnh lên…', phBad: 'Không đọc được ảnh này, hãy dùng ảnh JPG thông thường',
+      phNeedAfter: 'Nên chụp bổ sung ảnh sau khắc phục',
+      iph: 'Ảnh thi công', iphHold: '★ Điểm dừng: nên chụp ảnh làm bằng chứng',
+      iphAsk: l => `★ Điểm dừng mục ${l.join(', ')} chưa có ảnh; nên có ảnh làm bằng chứng.`, iphGo: 'Quay lại chụp ảnh', iphSave: 'Lưu trước, bổ sung sau',
+      fixVendor: 'Nhà thầu phụ trách', fixVendorNone: 'Chưa chọn', fixReOk: 'Kiểm tra lại đạt', fixReNg: 'Kiểm tra lại không đạt', fixReCheck: 'Kiểm tra lại', fixReNone: 'Chưa kiểm tra lại', fixReDate: 'Ngày kiểm tra lại', defectsPage: 'Theo dõi khắc phục lỗi →',
+    },
+    // 英文（2026-12-07）：介面、範本標題、檢查項目、管理標準都有英文（templates.json 的 en；查驗紀錄表、自訂空白表沒有）
+    en: {
+      title: 'Self-Inspection', projectHint: 'Current project (switch in the menu above)', newForm: 'Add Checklist',
+      all: 'All', colCat: 'Category', colItem: 'Checklist', colLoc: 'Location', colDate: 'Date', colStatus: 'Status',
+      fill: 'Fill In', empty: 'No matching checklists', loading: 'Loading…',
+      loadFail: m => `Cannot load checklists: ${m}`, openFail: m => `Cannot open checklist: ${m}`,
+      done: 'Done', doing: 'In progress', todo: 'Not started',
+      pass: 'Pass', fail: 'Fail', na: 'N/A',
+      before: 'Before work', during: 'During work', after: 'After completion',
+      newTitle: 'Add Checklist', formType: 'Checklist type', location: 'Inspection location', locEg: 'e.g. 2F, B1 east side, whole site',
+      cancel: 'Cancel', create: 'Create and start',
+      close: 'Close (don’t save)', noLoc: 'No location', marked: (a, b) => `${a}/${b} items marked`,
+      preview: 'Preview / Print', save: 'Save', saving: 'Saving…',
+      contractor: 'Contractor', contractorPh: 'Contractor name', sub: 'Subcontractor', subPh: 'Subcontractor (if any)',
+      locPh: 'e.g. 2F, B1 east side', date: 'Inspection date', timing: 'Inspection stage', legend: 'Result marks:',
+      guide: 'Picture Guide', guideText: 'Notes', guideStd: 'Acceptance criteria: ', guideNote: 'Illustrations are for reference only; follow the design drawings and the standard above.',
+      std: 'Acceptance criteria: ', stdEdit: 'Edit standard', stdEdited: 'Edited for this site', stdOld: 'Standard at time of filling', stdSave: 'Save (apply to this site)',
+      stdDefault: 'Restore original standard', stdSaved: 'Site standard updated; this checklist takes effect after you press "Save".',
+      stdHint: (site, name) => `Applies to all unfilled "${name}" checklists at "${site}" and new ones; filled checklists stay unchanged.`,
+      notePh: 'Actual findings (optional)', itemAria: n => `Result of item ${n}`,
+      review: 'Defect re-inspection', reviewDone: 'Corrected (photos before, during and after attached)',
+      reviewPending: 'Not yet corrected; tracked with a "Defect Correction Tracking Form"',
+      reviewDate: 'Re-inspection date', reviewTitle: 'Re-inspector job title', reviewTitlePh: 'Job title',
+      remarks: 'Remarks',
+      remarkList: [
+        'Mark "○" for pass, "╳" for fail, and "/" for items not requiring inspection.',
+        'Standards and actual findings shall follow the design drawings, specifications and site conditions, stating measured values and units.',
+        'This form is filled in and signed by site personnel after on-site inspection.',
+      ],
+      signReview: 'Re-inspector signature', signManager: 'Site manager signature', signWorker: 'Site inspector signature',
+      signPad: ' (sign here)', signClear: 'Clear', signHint: 'Please sign inside the box',
+      extraTitle: 'Other inspection items (write your own)', extraHint: 'Items not in the template; blank rows are not saved',
+      extraName: 'Inspection item', extraStd: 'Acceptance criteria', extraAdd: 'Add row', extraDel: 'Delete this row',
+      reset: 'Clear and refill', remove: 'Delete this checklist',
+      resetConfirm: 'Clear everything filled in on this checklist (marks, notes, re-inspection, signatures)? Takes effect after you press "Save".',
+      askReset: 'Yes, clear', askRemove: 'Yes, delete', askKeep: 'Keep editing', askSave: 'Save and close', askDiscard: 'Close without saving',
+      saveConflict: 'This checklist was updated in another tab. Please note your changes, close and reopen the checklist, then enter them again.',
+      resetDone: 'Cleared; press "Save" to apply',
+      discardConfirm: 'This checklist has unsaved changes. What would you like to do?',
+      removeConfirm: n => `Delete "${n}"? This cannot be undone.`,
+      pvBack: 'Back', pvTitle: n => `Preview: ${n}`, pvHint: 'Shows what is filled in now (including unsaved changes)',
+      pvFit: p => `Shrunk to ${p}% to fit on one page`,
+      pvLang: 'Print language', print: 'Print', pdf: 'Download PDF', pdfBusy: 'Creating…',
+      pdfHint: 'If the file cannot be saved, tap "⋯" at the top right → "Open in browser", then press "Download PDF" again.',
+      ptHold: '★ Hold point: must pass before the next step', ptSafety: '● Safety checkpoint: site safety and health',
+      ptHoldShort: 'Hold point', ptSafetyShort: 'Safety checkpoint',
+      fixDue: 'Correction due', fixDone: 'Corrected', fixDoneDate: 'Corrected on', fixLate: 'Overdue',
+      defects: n => `${n} defect(s) at this site not yet corrected`, defectsLate: n => `, ${n} overdue`,
+      defectsRejected: n => `, ${n} failed re-inspection`,
+      failOpen: n => `${n} not corrected`, failRejected: n => `${n} failed re-inspection`,
+      noDue: 'No due date', dueOn: d => `Due ${d}`, fixedAll: 'Defects corrected',
+      phB: 'Before', phM: 'During', phA: 'After', phAdd: 'Take or choose a photo', phDel: 'Delete photo',
+      phBusy: 'Processing photo…', phUpload: 'Uploading photos…', phBad: 'Cannot read this photo; please use a normal JPG photo',
+      phNeedAfter: 'Please add an "after" photo',
+      iph: 'Site photos', iphHold: '★ Hold point: a photo is recommended',
+      iphAsk: l => `★ Hold point item(s) ${l.join(', ')} have no photo yet; photos are recommended as evidence.`, iphGo: 'Go back and take photos', iphSave: 'Save now, add later',
+      fixVendor: 'Responsible contractor', fixVendorNone: 'Not assigned', fixReOk: 'Re-inspection passed', fixReNg: 'Re-inspection failed', fixReCheck: 'Re-inspection', fixReNone: 'Not re-inspected', fixReDate: 'Re-inspection date', defectsPage: 'Defect Tracking (all defects) →',
+    },
+  };
+  const LANGS = ['zh', 'vi', 'en'];
+  const HTML_LANG = { zh: 'zh-Hant', vi: 'vi', en: 'en' };
+  const savedLang = () => { const v = store.get(LANG_KEY, 'zh'); return LANGS.includes(v) ? v : 'zh'; };
+  // 查驗紀錄表（監造抽查，參考工程會格式）：與自主檢查表共用畫面，只換這些文字；只有中文
+  const INS = {
+    title: '查驗紀錄表', newForm: '新增查驗表', newTitle: '新增查驗表', formType: '查驗表種類',
+    colItem: '查驗表', empty: '沒有符合條件的查驗表',
+    location: '查驗位置', locEg: '例如：3F 柱 C1～C6', locPh: '例如：3F 柱 C1～C6', date: '查驗日期', timing: '查驗時機',
+    hold: '停留檢驗點', during: '施工中', after: '施工後',
+    legend: '查驗結果：', pass: '合格', fail: '有缺失須修正', na: '無此查驗項目',
+    notePh: '抽查結果說明（可空白）', measD: '設計值', measM: '實測值', measPh: '依圖說',
+    opinion: '抽查意見（依查驗結果自動判定）', opOk: '合格', opNg: '不合格，請工地負責人確實督導改善完成後，再申請辦理複驗',
+    opTodo: '還有項目沒有標記',
+    review: '缺失複查結果', reviewDone: '已改善完成（檢附改善紀錄）', reviewPending: '未改善完成，已開立「缺失改善通知單」',
+    reviewDate: '複驗日期', reviewTitle: '複驗人員職稱',
+    remarkList: [
+      '查驗結果合格者註明「○」，有缺失須修正者註明「╳」，無此查驗項目則打「/」。',
+      '有尺寸、數量的項目請填設計值及實測值（含單位）；缺失請拍照並填改善期限、負責廠商。',
+      '不合格項目改善完成後辦理複驗，複驗結果記錄於各項目下方。',
+    ],
+    signReview: '複驗人員簽名', signManager: '施工單位（工地主任）簽名', signWorker: '查驗人員簽名',
+    extraTitle: '其他查驗項目（自行填寫）', extraHint: '範本以外需要查驗的項目，空白的列不會儲存', extraName: '查驗項目', extraStd: '查驗標準',
+    resetConfirm: '確定清空這份查驗表的所有填寫內容（標記、設計值／實測值、說明、複驗、簽名）？按「儲存」後才會生效。',
+    removeConfirm: n => `確定刪除「${n}」？刪除後無法復原。`,
+    fixReCheck: '複驗', fixReNone: '未複驗', fixReDate: '複驗日期',
+  };
+  const T = key => (state.mode === 'inspect' && key in INS ? INS[key] : UI[state.lang][key]);
+  const isIns = t => !!t && t.kind === 'inspect';
+  const inMode = t => isIns(t) === (state.mode === 'inspect'); // 這一頁要顯示的範本
+  const PRINT_LANGS = [['zh', '中文'], ['vi', 'Tiếng Việt'], ['bi', '中越對照 / Song ngữ'], ['en', 'English'], ['ben', '中英對照 / Bilingual']];
+
+  const MARKS = [
+    { v: 'o', sym: '○', key: 'pass' },
+    { v: 'x', sym: '✕', key: 'fail' },
+    { v: '/', sym: '／', key: 'na' },
+  ];
+  const timings = () => (state.mode === 'inspect' ? ['hold', 'during', 'after'] : ['before', 'during', 'after']);
+  const REVIEW = [['done', 'reviewDone'], ['pending', 'reviewPending']];
+  const SIGNS = { review: 'signReview', manager: 'signManager', worker: 'signWorker' };
+
+  // 資料來源：主網站用 js/server-store.js（伺服器），離線版用 offline-store.js（裝置本身）
+  const store$ = () => window.SK_STORE;
+  const isAdmin = () => store$().canDelete();
+  const tplOf = f => state.tpl.templates[f.template];
+  // 目前語言的範本內容（標題、分項、檢查項目）；沒有越南文時退回中文
+  //   英文（en）有標題、分項、檢查項目；沒有英文的範本（自訂空白表）退回中文
+  const tplText = f => {
+    const t = tplOf(f);
+    if (state.lang === 'vi') return t.vi || t;
+    if (state.lang === 'en' && t.en) return { ...t, ...t.en };
+    return t;
+  };
+  // 管理標準可依工地修改（每個案場規定不同）：{項目序號: 文字}
+  //   填過的表用儲存當時存下的 f.std（之後工地再改也不變；功能上線前填的表 = 原本的標準）
+  //   還沒填過的表跟著工地設定
+  const stdsOf = f => f.std || (f.version > 0 ? {} : (store$().siteStds?.()[f.template] || {}));
+  const canEditStd = () => !!(store$().setSiteStd && store$().canEditStd()) && (state.lang === 'zh' || !tplOf(state.draft)[state.lang]); // 工地標準存中文，只在顯示中文時修改（自訂空白表沒有外文，任何語言都可改）
+  function withStd(f, t) {
+    const s = stdsOf(f);
+    if (!Object.keys(s).length) return t;
+    // 工地改過的沒有越南文、英文，顯示中文；範本升級前填的表（stdLegacy 的舊標準）有當時的越南文（沒有英文，顯示中文）
+    const put = (items, vi) => items.map((it, i) => (s[i] != null ? [it[0], (vi && (legacyStd(f, i, s[i]) || [])[1]) || s[i]] : it));
+    return { ...t, items: put(t.items, t === tplOf(f).vi),
+      ...(t.vi ? { vi: { ...t.vi, items: put(t.vi.items, true) } } : {}),
+      ...(t.en && t.en.items ? { en: { ...t.en, items: put(t.en.items, false) } } : {}) };
+  }
+  // 這段標準是不是範本升級前的舊標準（templates.json stdLegacy）→ [中文, 越南文]
+  const legacyStd = (f, i, zh) => (state.tpl.stdLegacy || []).map(e => (e.templates[f.template] || {})[i])
+    .find(x => x && x[0] === zh);
+  const itemsOf = f => withStd(f, tplText(f)).items;
+  // 畫面上的中文名稱精簡：「自主檢查表」→「自檢表」、類別省略結尾「工程」（列印的表格仍用完整名稱）
+  const shortTitle = t => (state.lang === 'zh' ? t.replace('自主檢查表', '自檢表') : t);
+  const nameOf = f => shortTitle(tplText(f).title);
+  // 清單只留工項名稱（例：放樣工程施工自主檢查表 → 放樣），讓手機一眼看到右側「填表」；填表視窗與列印仍用完整名稱
+  const itemName = t => (state.lang === 'zh' ? t.replace(/(工程)?(施工)?(工程)?(自主檢查表|查驗紀錄表)/, '') || t
+    : state.lang === 'en' ? t.replace(/ — Self-Inspection$/, '') : t);
+  const listName = f => itemName(tplText(f).title);
+  const catLabel = c => (state.lang === 'vi' ? (state.tpl.viCategories && state.tpl.viCategories[c]) || c
+    : state.lang === 'en' ? (state.tpl.enCategories && state.tpl.enCategories[c]) || c
+      : c.replace(/工程$/, '') || c);
+  const ymd = s => (s ? s.replace(/-/g, '/') : '—');
+  const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // 從範本帶入表單名稱（中文）、類別；畫面顯示用 nameOf／catLabel 依語言轉換
+  function decorate(f) {
+    const t = tplOf(f);
+    return { ...f, name: t.title, trade: t.category };
+  }
+  // 依工作類別 → 範本編號 → 建立時間排序，同一種表的多份會排在一起
+  function sortForms() {
+    const cat = state.tpl.categories;
+    state.forms.sort((a, b) =>
+      cat.indexOf(a.trade) - cat.indexOf(b.trade) ||
+      a.template.localeCompare(b.template) ||
+      a.createdAt - b.createdAt);
+  }
+  const forms = () => state.forms;
+
+  const markedCount = f => f.marks.filter(Boolean).length;
+  // 不合格數包含自行填寫的「其他檢查項目」；完成度只看範本項目
+  const failCount = f => f.marks.filter(m => m === 'x').length + (f.extras || []).filter(x => x.mark === 'x').length;
+  const EXTRA_ROWS = 3; // 與 Word 範本相同，預設 3 列空白
+  const blankExtra = () => ({ name: '', std: '', mark: null, note: '', due: '', done: '' });
+  // ★檢驗停留點（合格後才能進行下一步）、●勞安檢查點：範本的 hold、safety（項目序號）；自訂空白表沒有
+  function ptHTML(f, i) {
+    const t = tplOf(f);
+    return ((t.hold || []).includes(i) ? `<span class="sk-pt sk-pt-h" title="${esc(T('ptHoldShort'))}">★</span>` : '') +
+      ((t.safety || []).includes(i) ? `<span class="sk-pt sk-pt-s" title="${esc(T('ptSafetyShort'))}">●</span>` : '');
+  }
+  // 缺失改善追蹤：打 ✕ 的項目可填改善期限、改好後記改善完成日期
+  //   範本項目存在 f.fix {序號: {due, done}}；其他檢查項目存在 extras 每列的 due、done
+  // 結案＝填了改善完成日且複驗不是不合格；複驗不合格（done＋rr='ng'）要再改善，仍屬未結案
+  const closedRow = x => !!x.done && x.rr !== 'ng';
+  const isLate = x => !!(x.due && !closedRow(x) && x.due < today()); // 與缺失改善追蹤同一口徑
+  // 所有 ✕ 列（範本＋自填），供清單三態計數：未改善（!done）／複驗不合格（done＋ng）／已改善（其餘）
+  const defectRows = f => [
+    ...f.marks.map((m, i) => ({ m, x: (f.fix || {})[i] || {} })),
+    ...(f.extras || []).map(x => ({ m: x.mark, x })),
+  ].filter(r => r.m === 'x');
+  function openDefects(f) {
+    const out = [];
+    const items = tplText(f).items;
+    f.marks.forEach((m, i) => {
+      const x = (f.fix || {})[i] || {};
+      if (m === 'x' && !closedRow(x)) out.push({ key: String(i), name: items[i][0], due: x.due || '', done: x.done || '', rr: x.rr || '' });
+    });
+    (f.extras || []).forEach((x, j) => {
+      if (x.mark === 'x' && !closedRow(x)) out.push({ key: 'x' + j, name: x.name || x.std || '', due: x.due || '', done: x.done || '', rr: x.rr || '' });
+    });
+    return out;
+  }
+  /* ---------- 缺失改善照片（改善前、中、後；每階段最多 2 張） ----------
+     存在 fix[序號].ph／extras[列].ph = {b, m, a: [{f 照片 id, d 日期}]}；新拍的先放 {blob, url, d}，按「儲存」時才上傳
+     不加電子白板（2026-12-07 起工地用實體白板入鏡；之前拍的照片白板已畫進去，維持原樣） */
+  const PH_STAGES = ['b', 'm', 'a'];
+  const PH_MAX = 2;
+  const IPH_MAX = 3; // 檢查照片每項最多 3 張
+  const phKey = k => 'ph' + k.toUpperCase();
+  const phSrc = p => p.url || state.phUrls[p.f] || '';
+  const phList = r => PH_STAGES.flatMap(k => ((r && r.ph) || {})[k] || []);
+  // 只留有照片的階段；沒有任何照片回傳 null
+  function phKeep(ph) {
+    const o = {};
+    PH_STAGES.forEach(k => { const l = ((ph || {})[k] || []).filter(p => p.f || p.blob); if (l.length) o[k] = l; });
+    return Object.keys(o).length ? o : null;
+  }
+  const phBody = ph => Object.fromEntries(Object.entries(ph).map(([k, l]) => [k, l.map(p => ({ f: p.f, d: p.d || '' }))]));
+  const loadImage = src => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(T('phBad')));
+    img.src = src;
+  });
+  // 縮小（長邊 1600px）轉成 JPG。工地用實體白板入鏡，不另外畫電子白板（2026-12-07 起，缺失改善照片也一樣）
+  async function shrinkPhoto(file) {
+    const src = URL.createObjectURL(file);
+    try {
+      const img = await loadImage(src);
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k);
+      c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      return await new Promise((resolve, reject) =>
+        c.toBlob(b => (b ? resolve(b) : reject(new Error(T('phBad')))), 'image/jpeg', 0.82));
+    } finally {
+      URL.revokeObjectURL(src);
+    }
+  }
+  const isBlankExtra = x => !x.name.trim() && !x.std.trim() && !x.mark && !x.note.trim();
+  function statusOf(f) {
+    const n = markedCount(f);
+    if (n === 0) return 'todo';
+    return n === f.marks.length ? 'done' : 'doing';
+  }
+
+  /* ---------- 標題 ---------- */
+  function tabsHTML() {
+    return `
+      <div class="sk-tabs">
+        <h1 class="sk-tab active">
+          ${T('title')}<span class="sk-tab-count">（${forms().length}）</span>
+        </h1>
+        <span class="sk-project" title="${esc(T('projectHint'))}">${esc(store$().projectName())}</span>
+        ${state.mode === 'inspect' ? '' : `<div class="sk-lang" role="group" aria-label="語言 / Ngôn ngữ / Language">
+          <button type="button" class="${state.lang === 'zh' ? 'on' : ''}" data-lang="zh" aria-pressed="${state.lang === 'zh'}">中文</button>
+          <button type="button" class="${state.lang === 'vi' ? 'on' : ''}" data-lang="vi" aria-pressed="${state.lang === 'vi'}" lang="vi">Tiếng Việt</button>
+          <button type="button" class="${state.lang === 'en' ? 'on' : ''}" data-lang="en" aria-pressed="${state.lang === 'en'}" lang="en">English</button>
+        </div>`}
+        ${state.tpl ? `<div class="sk-new-btns">
+          <button type="button" class="sk-fill sk-new-btn" data-act="new">${T('newForm')}</button>
+          ${store$().toolbarHTML ? store$().toolbarHTML() : ''}
+        </div>` : ''}
+      </div>`;
+  }
+
+  /* ---------- 類別篩選標籤 ---------- */
+  // 綠 ✓：該類別全部完成　藍 ●：有填寫中　灰：都還沒填
+  function chipsHTML() {
+    const all = forms();
+    const chip = (key, label, list) => {
+      let cls = 'todo', mark = '';
+      if (key === 'all') cls = 'all';
+      else if (list.every(f => statusOf(f) === 'done')) { cls = 'done'; mark = '✓'; }
+      else if (list.some(f => statusOf(f) !== 'todo')) { cls = 'doing'; mark = '<i></i>'; }
+      return `<button type="button" class="sk-chip sk-chip-${cls} ${state.trade === key ? 'active' : ''}" data-trade="${esc(key)}" aria-pressed="${state.trade === key}">${mark}${esc(label)}（${list.length}）</button>`;
+    };
+    return `
+      <div class="sk-chips">
+        ${chip('all', T('all'), all)}
+        ${state.tpl.categories
+          .map(t => [t, all.filter(f => f.trade === t)])
+          .filter(([, list]) => list.length)
+          .map(([t, list]) => chip(t, catLabel(t), list)).join('')}
+      </div>`;
+  }
+
+  /* ---------- 清單 ---------- */
+  function tableHTML() {
+    const rows = forms().filter(f => state.trade === 'all' || f.trade === state.trade);
+    return `
+      <div class="sk-table-wrap">
+        <table class="sk-table">
+          <thead><tr><th>${T('colCat')}</th><th>${T('colItem')}</th><th>${T('colLoc')}</th><th>${T('colDate')}</th><th>${T('colStatus')}</th><th></th></tr></thead>
+          <tbody>
+            ${rows.length ? rows.map(f => {
+              const s = statusOf(f);
+              const fails = failCount(f);
+              const rows = defectRows(f);
+              const nOpen = rows.filter(r => !r.x.done).length;
+              const nRejected = rows.filter(r => r.x.done && r.x.rr === 'ng').length;
+              const fixed = fails && !nOpen && !nRejected;
+              return `
+                <tr>
+                  <td><span class="sk-trade">${esc(catLabel(f.trade))}</span></td>
+                  <td class="sk-name" title="${esc(nameOf(f))}">${esc(listName(f))}${fails ? (fixed
+                    ? `<span class="sk-fail-tag sk-fixed-tag">${T('fixedAll')}</span>`
+                    : `${nOpen ? `<span class="sk-fail-tag">${T('failOpen')(nOpen)}</span>` : ''}${nRejected ? `<span class="sk-fail-tag sk-reject-tag">${T('failRejected')(nRejected)}</span>` : ''}`) : ''}${
+                    f.location || f.date ? `<small class="sk-m-meta">${esc([f.location, f.date && ymd(f.date)].filter(Boolean).join('・'))}</small>` : ''}</td>
+                  <td>${esc(f.location || '—')}</td>
+                  <td>${ymd(f.date)}</td>
+                  <td><span class="sk-status sk-status-${s}"><i></i>${T(s)}</span></td>
+                  <td class="sk-act"><button type="button" class="sk-fill" data-form="${esc(f.id)}">${T('fill')}</button></td>
+                </tr>`;
+            }).join('') : `<tr><td colspan="6" class="sk-empty">${T('empty')}</td></tr>`}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  // 本工地所有未改善的缺失（逾期的排前面），點一下打開那張表並跳到該項目
+  function defectsHTML() {
+    const list = forms().flatMap(f => openDefects(f).map(x => ({ ...x, f })));
+    if (!list.length) return '';
+    list.sort((a, b) => isLate(b) - isLate(a) || (a.due || '9').localeCompare(b.due || '9'));
+    const late = list.filter(isLate).length;
+    const rejected = list.filter(x => x.done && x.rr === 'ng').length;
+    return `
+      <div class="sk-defects ${late ? 'has-late' : ''}">
+        <button type="button" class="sk-defects-btn" data-act="defects" aria-expanded="${!!state.showDefects}">
+          ${T('defects')(list.length)}${rejected ? T('defectsRejected')(rejected) : ''}${late ? T('defectsLate')(late) : ''}<span>${state.showDefects ? '▲' : '▼'}</span>
+        </button>
+        <a class="sk-defects-page" href="#/defects">${T('defectsPage')}</a>
+        ${state.showDefects ? `<ul class="sk-defects-list">${list.map(x => `
+          <li><button type="button" class="sk-defect ${isLate(x) ? 'is-late' : ''}" data-form="${esc(x.f.id)}" data-goto="${esc(x.key)}">
+            <b>${esc(listName(x.f))}${x.f.location ? `（${esc(x.f.location)}）` : ''}</b>
+            <span class="sk-defect-item">${esc(x.name)}</span>
+            <span class="sk-defect-due">${x.due ? esc(T('dueOn')(ymd(x.due))) : T('noDue')}${isLate(x) ? `・${T('fixLate')}` : ''}</span>
+          </button></li>`).join('')}</ul>` : ''}
+      </div>`;
+  }
+
+  function bodyHTML() {
+    if (state.error) return `<div class="sk-empty">${esc(state.error)}</div>`;
+    if (!state.tpl) return `<div class="sk-empty">${T('loading')}</div>`;
+    return (state.openError ? `<div class="sk-empty" role="alert">${esc(state.openError)}</div>` : '') + defectsHTML() + chipsHTML() + tableHTML();
+  }
+
+  /* ---------- 新增檢查表視窗 ---------- */
+  function newDialogHTML() {
+    const { categories, templates } = state.tpl;
+    const ids = Object.keys(templates).sort().filter(id => inMode(templates[id]));
+    const inCat = c => ids.filter(id => templates[id].category === c);
+    // 預設選目前篩選類別的第一種表（「全部」時選第一個類別）
+    const pick = inCat(state.trade)[0] || inCat(categories[0])[0];
+    const title = id => itemName(tplText({ template: id }).title);
+    return `
+      <form class="sk-new" method="dialog">
+        <h3>${T('newTitle')}</h3>
+        <label>${T('formType')}
+          <select name="template" required>
+            ${categories.filter(c => inCat(c).length).map(c => `
+              <optgroup label="${esc(catLabel(c))}">
+                ${inCat(c).map(id =>
+                  `<option value="${id}" ${id === pick ? 'selected' : ''}>${esc(title(id))}</option>`).join('')}
+              </optgroup>`).join('')}
+          </select>
+        </label>
+        <label>${T('location')}<input name="location" placeholder="${esc(T('locEg'))}" maxlength="100" /></label>
+        <div class="sk-new-msg" hidden></div>
+        <div class="sk-new-actions">
+          <button type="button" class="sk-btn" data-act="cancel">${T('cancel')}</button>
+          <button type="submit" class="sk-btn sk-btn-primary">${T('create')}</button>
+        </div>
+      </form>`;
+  }
+
+  /* ---------- 填表視窗 ---------- */
+  function signHTML(key) {
+    const label = T(SIGNS[key]);
+    return `
+      <div class="sk-sign ${state.draft.signs[key] ? 'signed' : ''}">
+        <div class="sk-sign-head">
+          <span>${label}</span>
+          <button type="button" class="sk-sign-clear" data-act="clear-sign" data-sign="${key}">${T('signClear')}</button>
+        </div>
+        <canvas class="sk-sign-pad" data-sign="${key}" aria-label="${esc(label + T('signPad'))}"></canvas>
+        <div class="sk-sign-hint">${T('signHint')}</div>
+      </div>`;
+  }
+
+  function footerHTML() {
+    const rv = state.draft.review;
+    return `${isIns(tplOf(state.draft)) ? opinionHTML(state.draft) : ''}
+      <section class="sk-section">
+        <h4>${T('review')}</h4>
+        ${REVIEW.map(([v, key]) => `
+          <label class="sk-check"><input type="radio" name="skReview" data-review="${v}" ${rv.status === v ? 'checked' : ''} />${esc(T(key))}</label>`).join('')}
+        <div class="sk-review-grid">
+          <label>${T('reviewDate')}<input type="date" data-review-field="date" value="${esc(rv.date)}" /></label>
+          <label>${T('reviewTitle')}<input data-review-field="title" value="${esc(rv.title)}" placeholder="${esc(T('reviewTitlePh'))}" /></label>
+        </div>
+        ${signHTML('review')}
+      </section>
+      <section class="sk-section sk-remarks">
+        <h4>${T('remarks')}</h4>
+        <ol>${T('remarkList').map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+      </section>
+      <section class="sk-section sk-signs">
+        ${signHTML('manager')}
+        ${signHTML('worker')}
+      </section>
+      <div class="sk-dlg-danger">
+        <button type="button" class="sk-btn" data-act="reset">${T('reset')}</button>
+        ${isAdmin() ? `<button type="button" class="sk-btn sk-btn-danger" data-act="delete">${T('remove')}</button>` : ''}
+      </div>`;
+  }
+
+  function dialogHTML() {
+    const d = state.draft;
+    const items = itemsOf(d);
+    return `
+      <div class="sk-dlg-head">
+        <button type="button" class="sk-dlg-x" data-act="close" aria-label="${esc(T('close'))}">✕</button>
+        <div class="sk-dlg-title">
+          <h3>${esc(nameOf(d))}</h3>
+          <div class="sk-dlg-meta">
+            <span>${esc(catLabel(d.trade))}</span><span data-meta="location">${esc(d.location || T('noLoc'))}</span><span data-meta="date">${ymd(d.date)}</span>
+            <b>${T('marked')(markedCount(d), items.length)}</b>
+          </div>
+          <div class="sk-dlg-msg" hidden></div>
+        </div>
+        <div class="sk-dlg-ask" hidden></div>
+        <div class="sk-dlg-actions">
+          <button type="button" class="sk-btn" data-act="preview">${T('preview')}</button>
+          <button type="button" class="sk-btn sk-btn-primary" data-act="save">${T('save')}</button>
+        </div>
+      </div>
+      <div class="sk-dlg-body">
+        <div class="sk-info">
+          <label>${T('contractor')}<input data-field="contractor" value="${esc(d.contractor)}" placeholder="${esc(T('contractorPh'))}" maxlength="100" /></label>
+          <label>${T('sub')}<input data-field="sub" value="${esc(d.sub)}" placeholder="${esc(T('subPh'))}" maxlength="100" /></label>
+          <label>${T('location')}<input data-field="location" value="${esc(d.location)}" placeholder="${esc(T('locPh'))}" maxlength="100" /></label>
+          <label>${T('date')}<input type="date" data-field="date" value="${esc(d.date)}" required /></label>
+          <div class="sk-timing">
+            <div class="sk-info-label">${T('timing')}</div>
+            ${timings().map(v => `
+              <label class="sk-check"><input type="checkbox" data-timing="${v}" ${d.timing.includes(v) ? 'checked' : ''} />${T(v)}</label>`).join('')}
+          </div>
+        </div>
+        <div class="sk-legend">${T('legend')}
+          ${MARKS.map(m => `<span class="sk-legend-${m.v === '/' ? 'na' : m.v}">${m.sym} ${T(m.key)}</span>`).join('')}
+          ${(tplOf(d).hold || []).length ? `<em class="sk-pt-h">${T('ptHold')}</em>` : ''}
+          ${(tplOf(d).safety || []).length ? `<em class="sk-pt-s">${T('ptSafety')}</em>` : ''}
+        </div>
+        <ol class="sk-items">
+          ${items.map(([name, std], i) => {
+            const m = d.marks[i];
+            const cls = m === 'o' ? 'pass' : m === 'x' ? 'fail' : m === '/' ? 'na' : '';
+            const cont = i > 0 && items[i - 1][0] === name; // 同一檢查項目的第 2 條以後標準（Word 合併儲存格）
+            return `
+              <li class="sk-item ${cls ? 'is-' + cls : ''} ${cont ? 'is-cont' : ''}" data-key="${i}">
+                <div class="sk-item-main">
+                  <div class="sk-item-text">
+                    <div class="sk-item-name"><span class="sk-item-no">${i + 1}.</span>${ptHTML(d, i)}${esc(name)}</div>
+                    ${stdHTML(i, std)}
+                  </div>
+                  <div class="sk-marks" role="group" aria-label="${esc(T('itemAria')(i + 1))}">
+                    ${MARKS.map(mk => `
+                      <button type="button" class="sk-mark sk-mark-${mk.v === '/' ? 'na' : mk.v} ${m === mk.v ? 'on' : ''}" data-mark="${mk.v}" data-i="${i}"
+                        aria-pressed="${m === mk.v}" title="${esc(T(mk.key))}">${mk.sym}</button>`).join('')}
+                  </div>
+                </div>
+                ${measHTML(d, i)}
+                <input class="sk-note" data-i="${i}" value="${esc(d.notes[i])}" placeholder="${esc(T('notePh'))}" aria-label="${esc(T('itemAria')(i + 1))}：${esc(T('notePh'))}" maxlength="500" />
+                ${iphHTML(d, i)}
+                ${m === 'x' ? fixHTML(`data-fi="${i}"`, d.fix[i] || {}) : ''}
+              </li>`;
+          }).join('')}
+        </ol>
+        ${extrasHTML(items.length)}
+        ${footerHTML()}
+        <input type="file" accept="image/*" data-ph-input hidden />
+      </div>`;
+  }
+
+  // 檢查照片：每個項目可拍 3 張佐證（工地用實體白板入鏡，不加電子白板）；標「／」的項目不顯示
+  // ★停留點標了 ○ 還沒拍照時提醒
+  const iphOf = (d, i) => (d.iph || {})[i] || [];
+  const isHold = (d, i) => (tplOf(d).hold || []).includes(i);
+  function iphHTML(d, i) {
+    if (d.marks[i] === '/') return '';
+    const list = iphOf(d, i);
+    const need = !list.length && d.marks[i] === 'o' && isHold(d, i);
+    return `
+      <div class="sk-iph ${list.length ? 'has' : ''}">
+        <span class="sk-iph-label">${T('iph')}</span>
+        <div class="sk-ph-list">${list.map((p, n) => `
+          <span class="sk-ph-thumb"><img src="${esc(phSrc(p))}" alt="${esc(T('iph'))}" data-act="iph-view" data-i="${i}" data-n="${n}" />
+            <button type="button" data-act="iph-del" data-i="${i}" data-n="${n}" aria-label="${esc(T('phDel'))}">✕</button></span>`).join('')}
+          ${list.length < IPH_MAX ? `<button type="button" class="sk-ph-add" data-act="iph-add" data-i="${i}" title="${esc(T('phAdd'))}" aria-label="${esc(T('phAdd'))}"></button>` : ''}
+        </div>
+        ${need ? `<span class="sk-iph-hint">${T('iphHold')}</span>` : ''}
+      </div>`;
+  }
+  // 儲存前：★停留點標 ○ 卻沒有照片的項目序號（從 1 起算）
+  const holdNoPhoto = d => d.marks.map((m, i) => (m === 'o' && isHold(d, i) && !iphOf(d, i).length ? i + 1 : 0)).filter(Boolean);
+
+  // 查驗紀錄表：有尺寸、數量的項目（範本 meas）填設計值、實測值
+  function measHTML(d, i) {
+    if (!(tplOf(d).meas || []).includes(i)) return '';
+    const v = (d.meas || {})[i] || ['', ''];
+    return `<div class="sk-meas">${[0, 1].map(j => `
+      <label>${T(j ? 'measM' : 'measD')}<input data-meas="${j}" data-i="${i}" value="${esc(v[j])}" placeholder="${j ? '' : esc(T('measPh'))}" maxlength="60" /></label>`).join('')}
+    </div>`;
+  }
+  // 查驗紀錄表的抽查意見：依標記自動判定（有 ✕＝不合格；全部標完且沒有 ✕＝合格）
+  function opinionHTML(d) {
+    const fails = failCount(d);
+    const all = markedCount(d) === d.marks.length;
+    const text = fails ? T('opNg') : all ? T('opOk') : T('opTodo');
+    return `
+      <section class="sk-section sk-opinion ${fails ? 'is-ng' : all ? 'is-ok' : ''}">
+        <h4>${T('opinion')}</h4>
+        <div>${fails || all ? '☑' : '□'} ${esc(text)}</div>
+      </section>`;
+  }
+
+  // 不合格項目下方：改善期限、已改善（勾了自動填今天，可再改日期）；改善後可填複驗結果
+  function fixHTML(attr, x) {
+    return `
+      <div class="sk-fix ${x.done ? 'is-done' : ''} ${isLate(x) ? 'is-late' : ''}">
+        ${x.no ? `<span class="sk-fix-no">${esc(x.no)}</span>` : ''}
+        ${x.nt ? `<span class="sk-fix-no sk-fix-nt">${esc(x.nt)}</span>` : ''}
+        ${vendorHTML(attr, x.vendor)}
+        <label>${T('fixDue')}<input type="date" data-fix="due" ${attr} value="${esc(x.due || '')}" /></label>
+        <label class="sk-check"><input type="checkbox" data-fix="toggle" ${attr} ${x.done ? 'checked' : ''} />${T('fixDone')}</label>
+        ${x.done ? `<label>${T('fixDoneDate')}<input type="date" data-fix="done" ${attr} value="${esc(x.done)}" /></label>
+        <label>${T('fixReCheck')}<select data-fix="rr" ${attr}>
+          <option value="">${T('fixReNone')}</option>
+          <option value="ok" ${x.rr === 'ok' ? 'selected' : ''}>${T('pass')}</option>
+          <option value="ng" ${x.rr === 'ng' ? 'selected' : ''}>${T('fail')}</option>
+        </select></label>
+        ${x.rr ? `<label>${T('fixReDate')}<input type="date" data-fix="rd" ${attr} value="${esc(x.rd || '')}" /></label>` : ''}` : ''}
+        <span class="sk-fix-late" ${isLate(x) ? '' : 'hidden'}>${T('fixLate')}</span>
+        ${x.done && !((x.ph || {}).a || []).length ? `<span class="sk-fix-hint">${T('phNeedAfter')}</span>` : ''}
+        <div class="sk-ph">${PH_STAGES.map(k => {
+          const list = (x.ph || {})[k] || [];
+          return `
+          <div class="sk-ph-stage">
+            <div class="sk-ph-label">${T(phKey(k))}</div>
+            <div class="sk-ph-list">${list.map((p, n) => `
+              <span class="sk-ph-thumb"><img src="${esc(phSrc(p))}" alt="${esc(T(phKey(k)))}" data-act="ph-view" data-stage="${k}" data-n="${n}" ${attr} />
+                <button type="button" data-act="ph-del" data-stage="${k}" data-n="${n}" ${attr} aria-label="${esc(T('phDel'))}">✕</button></span>`).join('')}
+              ${list.length < PH_MAX ? `<button type="button" class="sk-ph-add" data-act="ph-add" data-stage="${k}" ${attr} title="${esc(T('phAdd'))}" aria-label="${esc(T('phAdd'))}"></button>` : ''}
+            </div>
+          </div>`;
+        }).join('')}</div>
+      </div>`;
+  }
+
+  // 負責廠商：從工地的廠商名單選（名單在「缺失改善追蹤」頁設定）；名單外的舊值也保留顯示
+  function vendorHTML(attr, v) {
+    const list = (store$().siteVendors && store$().siteVendors()) || [];
+    const opts = v && !list.includes(v) ? [...list, v] : list;
+    return `<label>${T('fixVendor')}<select data-fix="vendor" ${attr}>
+      <option value="">${T('fixVendorNone')}</option>
+      ${opts.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+    </select></label>`;
+  }
+
+  /* ---------- 看圖說（js/pages/self-check-guides.js 的示意圖；列印不會印出） ---------- */
+  // 有圖的顯示「看圖說」；只有文字說明的（例如文件、外觀類項目）顯示「說明」
+  const guideOf = (f, i) => ((window.SK_GUIDES && window.SK_GUIDES[f.template]) || {})[i];
+  function guideHTML(i) {
+    const d = state.draft;
+    const g = guideOf(d, i);
+    const [name, std] = itemsOf(d)[i];
+    const notes = (state.lang === 'vi' && g.vi) || g.zh;
+    return `
+      <div class="sk-dlg-head">
+        <div class="sk-dlg-title"><h3>${i + 1}. ${esc(name)}</h3></div>
+        <button type="button" class="sk-dlg-x" data-guide-x aria-label="${esc(T('close'))}">✕</button>
+      </div>
+      <div class="sk-dlg-body sk-guide-body">
+        ${std ? `<div class="sk-guide-std">${T('guideStd')}${esc(std)}</div>` : ''}
+        ${g.svg ? `<div class="sk-guide-pic">${g.svg}</div>` : ''}
+        <ul class="sk-guide-notes">${notes.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+        <p class="sk-guide-foot">${T('guideNote')}</p>
+      </div>`;
+  }
+
+  /* ---------- 管理標準（可依工地修改） ---------- */
+  function stdHTML(i, std) {
+    const d = state.draft;
+    const mine = stdsOf(d)[i];
+    const old = mine != null && !!legacyStd(d, i, mine); // 升級前填的表保留的舊標準，不算工地修改
+    const edited = mine != null && !old;
+    if (state.stdEdit === i) {
+      return `
+        <div class="sk-std-form">
+          <textarea data-std-text rows="2" maxlength="300" aria-label="${esc(T('std'))}">${esc(state.stdDraft ?? std)}</textarea>
+          <div class="sk-std-hint">${esc(T('stdHint')(store$().projectName(), shortTitle(tplOf(d).title)))}</div>
+          <div class="sk-std-btns">
+            <button type="button" class="sk-btn sk-btn-primary" data-act="std-save" data-i="${i}">${T('stdSave')}</button>
+            ${edited ? `<button type="button" class="sk-btn" data-act="std-default" data-i="${i}">${T('stdDefault')}</button>` : ''}
+            <button type="button" class="sk-btn" data-act="std-cancel">${T('cancel')}</button>
+          </div>
+        </div>`;
+    }
+    const edit = canEditStd();
+    const guide = guideOf(d, i);
+    if (!std && !edit && !guide) return '';
+    return `
+      <div class="sk-item-std">${std ? T('std') + esc(std) : ''}${edited ? `<span class="sk-std-tag">${T('stdEdited')}</span>` : ''}${old ? `<span class="sk-std-tag">${T('stdOld')}</span>` : ''}${guide
+        ? `<button type="button" class="sk-guide-btn" data-act="guide" data-i="${i}">${T(guide.svg ? 'guide' : 'guideText')}</button>` : ''}${edit
+        ? `<button type="button" class="sk-std-edit" data-act="std-edit" data-i="${i}">${T('stdEdit')}</button>` : ''}</div>`;
+  }
+
+  /* ---------- 其他檢查項目（自行填寫，對應 Word 範本最後的空白列） ---------- */
+  function extrasHTML(start) {
+    const rows = state.draft.extras;
+    return `
+      <section class="sk-section sk-extras">
+        <h4>${T('extraTitle')}</h4>
+        <div class="sk-extras-hint">${T('extraHint')}</div>
+        <ol class="sk-items">
+          ${rows.map((x, j) => {
+            const cls = x.mark === 'o' ? 'pass' : x.mark === 'x' ? 'fail' : x.mark === '/' ? 'na' : '';
+            const no = start + j + 1;
+            return `
+              <li class="sk-item sk-extra ${cls ? 'is-' + cls : ''}" data-key="x${j}">
+                <div class="sk-item-main">
+                  <span class="sk-item-no">${no}.</span>
+                  <div class="sk-extra-fields">
+                    <input data-xfield="name" data-xi="${j}" value="${esc(x.name)}" placeholder="${esc(T('extraName'))}" aria-label="${esc(T('extraName'))}" maxlength="200" />
+                    <input data-xfield="std" data-xi="${j}" value="${esc(x.std)}" placeholder="${esc(T('extraStd'))}" aria-label="${esc(T('extraStd'))}" maxlength="200" />
+                  </div>
+                  <div class="sk-marks" role="group" aria-label="${esc(T('itemAria')(no))}">
+                    ${MARKS.map(mk => `
+                      <button type="button" class="sk-mark sk-mark-${mk.v === '/' ? 'na' : mk.v} ${x.mark === mk.v ? 'on' : ''}" data-xmark="${mk.v}" data-xi="${j}"
+                        aria-pressed="${x.mark === mk.v}" title="${esc(T(mk.key))}">${mk.sym}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="sk-extra-foot">
+                  <input class="sk-note" data-xfield="note" data-xi="${j}" value="${esc(x.note)}" placeholder="${esc(T('notePh'))}" aria-label="${esc(T('extraName'))} ${no}：${esc(T('notePh'))}" maxlength="500" />
+                  <button type="button" class="sk-extra-del" data-act="extra-del" data-xi="${j}" title="${esc(T('extraDel'))}" aria-label="${esc(T('extraDel'))}">✕</button>
+                </div>
+                ${x.mark === 'x' ? fixHTML(`data-fxi="${j}"`, x) : ''}
+              </li>`;
+          }).join('')}
+        </ol>
+        <button type="button" class="sk-btn sk-extra-add" data-act="extra-add">${T('extraAdd')}</button>
+      </section>`;
+  }
+
+  /* ---------- 預覽（A4 列印版面） ---------- */
+  // 列印語言預設中文（交業主／監造用），每台裝置記住上次的選擇
+  const printLang = () => {
+    const v = store.get(PRINT_LANG_KEY, 'zh');
+    return PRINT_LANGS.some(([k]) => k === v) ? v : 'zh';
+  };
+  function paperHTML() {
+    const d = state.draft;
+    return window.SelfCheckPrint.paperHTML(d, withStd(d, tplOf(d)), {
+      // 離線版的公司名稱由使用者自己填（可空白）；主網站用範本裡的公司名稱
+      company: store$().companyName ? store$().companyName() : state.tpl.company,
+      project: store$().projectName(),
+      lang: printLang(),
+      photoURL: phSrc,
+    });
+  }
+  function previewHTML() {
+    const d = state.draft;
+    const pl = printLang();
+    return `
+      <div class="sk-pv-bar">
+        <button type="button" class="sk-btn" data-pv="back">${T('pvBack')}</button>
+        <div class="sk-pv-title">
+          <b>${esc(T('pvTitle')(nameOf(d)))}</b>
+          <span>${T('pvHint')}</span>
+          <span class="sk-pv-fit" hidden></span>
+        </div>
+        ${isIns(tplOf(d)) ? '' : `<label class="sk-pv-lang">${T('pvLang')}
+          <select data-pv-lang>
+            ${PRINT_LANGS.map(([k, label]) => `<option value="${k}" ${k === pl ? 'selected' : ''}>${label}</option>`).join('')}
+          </select>
+        </label>`}
+        <button type="button" class="sk-btn" data-pv="print">${T('print')}</button>
+        <button type="button" class="sk-btn sk-btn-primary" data-pv="pdf">${T('pdf')}</button>
+      </div>
+      <div class="sk-pv-msg" hidden></div>
+      <div class="sk-pv-wrap"><div class="sk-paper">${paperHTML()}</div></div>`;
+  }
+  // PDF 檔名：表單名稱_位置_日期[_語言].pdf（去掉檔名不允許的字元）
+  function pdfName(d) {
+    const pl = printLang();
+    const suffix = isIns(tplOf(d)) ? '' : { zh: '', vi: 'VI', bi: '中越對照', en: 'EN', ben: '中英對照' }[pl];
+    const foreign = { vi: 'vi', en: 'en' }[pl];
+    const name = foreign && !isIns(tplOf(d)) ? (tplOf(d)[foreign] || tplOf(d)).title : d.name; // 自訂範本沒有越南文、英文
+    return [name, d.location, d.date, suffix].filter(Boolean).join('_').replace(/[\\/:*?"<>|]/g, '-') + '.pdf';
+  }
+
+  // 同一套畫面註冊兩頁：#/self-check 自主檢查表、#/inspect 查驗紀錄表（只有中文）
+  const page = mode => ({
+    title: mode === 'inspect' ? '查驗紀錄表' : '自主檢查表',
+    render() {
+      // 每次顯示（含切換專案）都重新載入，避免短暫看到上一個專案的表單
+      Object.assign(state, { tpl: null, forms: [], error: null, openError: null, trade: 'all', mode });
+      state.lang = mode === 'inspect' ? 'zh' : savedLang();
+      return `
+        <div class="self-check ${state.lang === 'vi' ? 'sk-vi' : ''} ${state.lang === 'en' ? 'sk-en' : ''}" lang="${HTML_LANG[state.lang]}">
+          <section class="sk-panel">
+            <div id="skTabs">${tabsHTML()}</div>
+            <div id="skBody">${bodyHTML()}</div>
+          </section>
+          <dialog class="sk-dialog" id="skDialog" aria-label="${esc(T('title'))}"></dialog>
+          <dialog class="sk-dialog sk-new-dialog" id="skNew" aria-label="${esc(T('newTitle'))}"></dialog>
+          <dialog class="sk-preview" id="skPreview" aria-label="${esc(T('preview'))}"></dialog>
+          <dialog class="sk-dialog sk-guide" id="skGuide" aria-label="${esc(T('guide'))}"></dialog>
+        </div>`;
+    },
+    mount(el) {
+      const tabsEl = el.querySelector('#skTabs');
+      const bodyEl = el.querySelector('#skBody');
+      const dlg = el.querySelector('#skDialog');
+      const newDlg = el.querySelector('#skNew');
+      const pvDlg = el.querySelector('#skPreview');
+      const guideDlg = el.querySelector('#skGuide');
+      // 看圖說只是參考，點外面或 ✕ 都可以關閉
+      guideDlg.addEventListener('click', e => {
+        if (e.target === guideDlg || e.target.closest('[data-guide-x]')) guideDlg.close();
+      });
+
+      const refresh = () => {
+        tabsEl.innerHTML = tabsHTML();
+        bodyEl.innerHTML = bodyHTML();
+      };
+      const renderDialog = () => {
+        dlg.innerHTML = dialogHTML();
+        dlg.setAttribute('aria-label', nameOf(state.draft));
+        if (dlg.open) setupPads();
+      };
+      // 保留捲動位置重畫（標記、清空時用）
+      const rerenderKeepScroll = () => {
+        const top = dlg.querySelector('.sk-dlg-body').scrollTop;
+        renderDialog();
+        dlg.querySelector('.sk-dlg-body').scrollTop = top;
+      };
+      /* --- 未儲存提醒：開啟時記下內容，關閉前比對 --- */
+      // 只比對會儲存的欄位；空白說明、空白自填列不算修改
+      function snapshot(d) {
+        const notes = Object.fromEntries(Object.entries(d.notes || {}).filter(([, v]) => String(v).trim()));
+        const extras = (d.extras || []).filter(x => !isBlankExtra(x));
+        return JSON.stringify([d.location, d.date, d.contractor, d.sub, d.timing, d.marks, notes, d.review, d.signs, extras, d.std, fixOf(d), measOf(d), iphBody(d)]);
+      }
+      // 要儲存的改善追蹤：只留不合格的項目（缺失編號由儲存時排；照片仍是畫面用的格式，儲存時再轉 phBody）
+      const fixOf = d => Object.fromEntries(Object.entries(d.fix || {})
+        .filter(([i]) => d.marks[i] === 'x')
+        .map(([i, x]) => [i, { due: x.due || '', done: x.done || '', ...trackOf(x), ...(phKeep(x.ph) ? { ph: phKeep(x.ph) } : {}) }]));
+      // 缺失改善追蹤頁填的欄位（缺失編號、負責廠商、通知單編號／日期、複驗日期／結果）原樣保留
+      const trackOf = x => Object.fromEntries(['no', 'vendor', 'nt', 'ntd', 'rd', 'rr'].filter(k => x[k]).map(k => [k, x[k]]));
+      // 檢查照片：只留標記不是「／」且有照片的項目
+      const iphBody = d => Object.fromEntries(Object.entries(d.iph || {})
+        .filter(([i, l]) => d.marks[i] !== '/' && l.length).map(([i, l]) => [i, l.map(p => ({ f: p.f, d: p.d || '', ...(p.blob ? { new: 1 } : {}) }))]));
+      // 查驗紀錄表的設計值／實測值：只留有填的
+      const measOf = d => Object.fromEntries(Object.entries(d.meas || {})
+        .map(([i, v]) => [i, v.map(x => String(x || '').trim())]).filter(([, v]) => v.some(Boolean)));
+      let openedSnapshot = null;
+      const isDirty = () => !!state.draft && snapshot(state.draft) !== openedSnapshot;
+      /* --- 確認列：顯示在視窗上方，按鈕選擇後才動作 ---
+         不用瀏覽器的 confirm()：LINE、Claude 預覽等內建瀏覽器會擋掉，按了沒反應（曾發生 ✕ 關不掉） */
+      let askDone = null;
+      function ask(text, choices) {
+        const el = dlg.querySelector('.sk-dlg-ask');
+        el.innerHTML = `<span>${esc(text)}</span><div>${choices.map(([key, label, cls]) =>
+          `<button type="button" class="sk-btn ${cls || ''}" data-ask="${key}">${esc(label)}</button>`).join('')}</div>`;
+        el.hidden = false;
+        el.querySelector('[data-ask]').focus();
+        return new Promise(resolve => { askDone = resolve; });
+      }
+      function answer(key) {
+        const el = dlg.querySelector('.sk-dlg-ask');
+        if (el) el.hidden = true;
+        if (askDone) askDone(key);
+        askDone = null;
+      }
+      // 關閉填表視窗：有未儲存內容時先詢問，避免誤觸就遺失（電腦版常見）
+      async function tryClose() {
+        if (!isDirty()) { dlg.close(); return; }
+        const a = await ask(T('discardConfirm'), [
+          ['save', T('askSave'), 'sk-btn-primary'], ['discard', T('askDiscard'), 'sk-btn-danger'], ['keep', T('askKeep')]]);
+        if (a === 'save') dlg.querySelector('[data-act="save"]').click();
+        if (a === 'discard') dlg.close();
+      }
+      // Esc 鍵：同樣先詢問
+      dlg.addEventListener('cancel', e => {
+        e.preventDefault();
+        tryClose();
+      });
+
+      function showMsg(text) {
+        const m = dlg.querySelector('.sk-dlg-msg');
+        m.textContent = text;
+        m.hidden = !text;
+      }
+
+      /* --- 載入範本與清單 --- */
+      (async () => {
+        try {
+          const [tpl, list] = await Promise.all([
+            store$().templates(),
+            store$().listForms(),
+          ]);
+          state.tpl = tpl;
+          state.forms = list.filter(f => tpl.templates[f.template] && inMode(tpl.templates[f.template])).map(decorate); // 已移除的範本（例如 34 植栽、49 併入 23）不顯示
+          sortForms();
+          state.error = null;
+        } catch (e) {
+          state.error = T('loadFail')(e.message);
+        }
+        refresh();
+        // 從「缺失改善追蹤」頁按「開啟檢查表」過來：直接打開那張表並跳到該項目
+        const go = window.SK_OPEN;
+        window.SK_OPEN = null;
+        if (go && state.forms.some(f => f.id === go.id)) open(go.id, go.key);
+      })();
+
+      /* --- 手寫簽名板：畫面重畫時依 draft.signs 的圖片還原 --- */
+      function setupPads() {
+        const dpr = window.devicePixelRatio || 1;
+        dlg.querySelectorAll('.sk-sign-pad').forEach(cv => {
+          const { width, height } = cv.getBoundingClientRect();
+          cv.width = Math.round(width * dpr);
+          cv.height = Math.round(height * dpr);
+          const ctx = cv.getContext('2d');
+          ctx.scale(dpr, dpr);
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#111827';
+          const src = state.draft.signs[cv.dataset.sign];
+          if (src) {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, width, height);
+            img.src = src;
+          }
+        });
+      }
+      let stroke = null; // { cv, ctx, x, y, pointerId }
+      const pos = (cv, e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      dlg.addEventListener('pointerdown', e => {
+        const cv = e.target.closest('.sk-sign-pad');
+        if (!cv) return;
+        e.preventDefault();
+        try { cv.setPointerCapture(e.pointerId); } catch (err) {} // 部分裝置／模擬輸入不支援，不影響簽名
+        const [x, y] = pos(cv, e);
+        const ctx = cv.getContext('2d');
+        ctx.beginPath(); ctx.arc(x, y, 1.1, 0, Math.PI * 2); ctx.fillStyle = '#111827'; ctx.fill();
+        stroke = { cv, ctx, x, y, pointerId: e.pointerId };
+      });
+      dlg.addEventListener('pointermove', e => {
+        if (!stroke || e.pointerId !== stroke.pointerId) return;
+        const [x, y] = pos(stroke.cv, e);
+        const { ctx } = stroke;
+        ctx.beginPath(); ctx.moveTo(stroke.x, stroke.y); ctx.lineTo(x, y); ctx.stroke();
+        stroke.x = x; stroke.y = y;
+      });
+      const endStroke = e => {
+        if (!stroke || e.pointerId !== stroke.pointerId) return;
+        const { cv } = stroke;
+        if (state.draft) {
+          state.draft.signs[cv.dataset.sign] = cv.toDataURL('image/png');
+          cv.closest('.sk-sign').classList.add('signed');
+        }
+        stroke = null;
+      };
+      dlg.addEventListener('pointerup', endStroke);
+      dlg.addEventListener('pointercancel', endStroke);
+
+      /* --- 開啟／儲存／清空／刪除 --- */
+      async function open(id, goto) {
+        let f;
+        try {
+          f = decorate(await store$().getForm(id));
+        } catch (e) {
+          // 不用 alert（LINE 等內建瀏覽器會擋）：在清單上方顯示頁內訊息
+          state.openError = T('openFail')(e.message);
+          refresh();
+          return;
+        }
+        state.openError = null;
+        state.openId = id;
+        state.stdEdit = state.stdDraft = null;
+        state.draft = {
+          ...f,
+          marks: [...f.marks],
+          notes: { ...f.notes },
+          timing: [...f.timing],
+          date: f.date || today(), // 新表單預設今天，可自行修改
+          review: { status: null, date: '', title: '', ...f.review },
+          // 已填的自填項目，不足 3 列補空白列（空白列儲存時會略過）
+          extras: [...(f.extras || []).map(x => ({ ...blankExtra(), ...x })),
+            ...Array.from({ length: Math.max(0, EXTRA_ROWS - (f.extras || []).length) }, blankExtra)],
+          signs: { ...f.signs },
+          fix: Object.fromEntries(Object.entries(f.fix || {}).map(([i, x]) => [i, { ...x }])),
+          meas: Object.fromEntries(Object.entries(f.meas || {}).map(([i, v]) => [i, [...v]])),
+          iph: Object.fromEntries(Object.entries(f.iph || {}).map(([i, l]) => [i, l.map(p => ({ ...p }))])),
+        };
+        // 先取得照片網址（離線版要從裝置讀出來）
+        await Promise.all([...Object.values(state.draft.fix), ...state.draft.extras].flatMap(phList)
+          .concat(Object.values(state.draft.iph).flat()).map(async p => {
+          if (p.f && !state.phUrls[p.f]) { try { state.phUrls[p.f] = await store$().fileURL(p.f); } catch (e) {} }
+        }));
+        openedSnapshot = snapshot(state.draft);
+        renderDialog();
+        dlg.showModal();
+        setupPads();
+        dlg.querySelector('.sk-dlg-body').scrollTop = 0;
+        // 從「未改善缺失」清單點進來：捲到該項目並閃一下
+        const li = goto != null && dlg.querySelector(`.sk-item[data-key="${goto}"]`);
+        if (li) {
+          li.scrollIntoView({ block: 'center' });
+          li.classList.add('sk-flash');
+          setTimeout(() => li.classList.remove('sk-flash'), 1600);
+        }
+      }
+
+      async function save(btn) {
+        const d = state.draft;
+        if (!d.date) {
+          const input = dlg.querySelector('[data-field="date"]');
+          input.reportValidity();
+          input.focus();
+          return;
+        }
+        const miss = holdNoPhoto(d);
+        if (miss.length) {
+          const a = await ask(T('iphAsk')(miss), [['go', T('iphGo'), 'sk-btn-primary'], ['save', T('iphSave')]]);
+          if (a !== 'save') {
+            const li = dlg.querySelector(`.sk-item[data-key="${miss[0] - 1}"]`);
+            if (li) { li.scrollIntoView({ block: 'center' }); li.classList.add('sk-flash'); setTimeout(() => li.classList.remove('sk-flash'), 1600); }
+            return;
+          }
+        }
+        btn.disabled = true;
+        btn.textContent = T('saving');
+        showMsg('');
+        try {
+          // 新拍的改善照片先上傳（失敗時已上傳的會記住 id，重按儲存不會重複上傳）
+          const pend = [...Object.values(d.fix), ...d.extras].flatMap(phList).concat(Object.values(d.iph).flat()).filter(p => !p.f && p.blob);
+          if (pend.length) btn.textContent = T('phUpload');
+          for (const p of pend) {
+            p.f = await store$().addPhoto(p.blob);
+            state.phUrls[p.f] = p.url;
+          }
+          btn.textContent = T('saving');
+          const body = {
+            version: d.version, location: d.location, date: d.date,
+            contractor: d.contractor, sub: d.sub, timing: d.timing,
+            marks: d.marks, notes: d.notes, review: d.review, signs: d.signs,
+            extras: d.extras.filter(x => !isBlankExtra(x))
+              .map(x => ({ name: x.name.trim(), std: x.std.trim(), mark: x.mark, note: x.note.trim(),
+                ...(x.mark === 'x' ? { due: x.due || '', done: x.done || '', ...trackOf(x) } : {}),
+                ...(x.mark === 'x' && phKeep(x.ph) ? { ph: phBody(phKeep(x.ph)) } : {}) })),
+            fix: Object.fromEntries(Object.entries(fixOf(d)).map(([i, x]) => [i, { ...x, ...(x.ph ? { ph: phBody(x.ph) } : {}) }])),
+            std: stdsOf(d), // 存下當時的管理標準
+            meas: measOf(d),
+            iph: Object.fromEntries(Object.entries(iphBody(d)).map(([i, l]) => [i, l.map(p => ({ f: p.f, d: p.d }))])),
+          };
+          const saved = decorate(await store$().saveForm(d.id, body));
+          const i = state.forms.findIndex(f => f.id === saved.id);
+          const { signs, ...summary } = saved;
+          state.forms[i] = { ...summary, signed: Object.keys(signs) };
+          dlg.close();
+          refresh(); // 直接更新清單，不只依賴 close 事件（背景分頁時瀏覽器可能延後觸發）
+        } catch (e) {
+          // 409＝另一個分頁已更新這張表（資料層版本檢查）：用語系文案，保留畫面與輸入
+          showMsg(e.status === 409 ? T('saveConflict') : e.message);
+          btn.disabled = false;
+          btn.textContent = T('save');
+        }
+      }
+
+      async function reset() {
+        if (await ask(T('resetConfirm'), [['ok', T('askReset'), 'sk-btn-danger'], ['keep', T('cancel')]]) !== 'ok') return;
+        const d = state.draft;
+        Object.assign(d, {
+          contractor: '', sub: '', date: today(), timing: [],
+          marks: d.marks.map(() => null), notes: {},
+          extras: Array.from({ length: EXTRA_ROWS }, blankExtra),
+          review: { status: null, date: '', title: '' }, signs: {}, fix: {}, meas: {}, iph: {},
+        });
+        renderDialog();
+        dlg.querySelector('.sk-dlg-body').scrollTop = 0;
+        showMsg(T('resetDone'));
+      }
+
+      async function remove() {
+        const d = state.draft;
+        const name = nameOf(d) + (d.location ? `（${d.location}）` : '');
+        if (await ask(T('removeConfirm')(name), [['ok', T('askRemove'), 'sk-btn-danger'], ['keep', T('cancel')]]) !== 'ok') return;
+        try {
+          await store$().deleteForm(d.id);
+          state.forms = state.forms.filter(f => f.id !== d.id);
+          dlg.close();
+          refresh();
+        } catch (e) {
+          showMsg(e.message);
+        }
+      }
+
+      // 修改工地的管理標準（text 空白＝恢復原本）：馬上存到工地，這一張表則要按「儲存」
+      async function saveStd(i, text) {
+        const d = state.draft;
+        try {
+          d.std = { ...(await store$().setSiteStd(d.template, i, text)) };
+        } catch (e) {
+          showMsg(e.message);
+          return;
+        }
+        state.stdEdit = state.stdDraft = null;
+        rerenderKeepScroll();
+        showMsg(T('stdSaved'));
+      }
+
+      /* --- 預覽／列印／PDF --- */
+      // 紙張固定 A4 寬，螢幕較窄時等比例縮小
+      // 用 transform 縮小外觀而不是 CSS zoom：版面仍以原尺寸計算，
+      // iPhone Safari 才不會把「看起來很小」的字自動放大（會造成字體不一、文字重疊）
+      function fitPaper() {
+        const wrap = pvDlg.querySelector('.sk-pv-wrap');
+        const paper = pvDlg.querySelector('.sk-paper');
+        if (!wrap || !paper) return;
+        paper.style.transform = paper.style.transformOrigin = paper.style.marginLeft = paper.style.marginBottom = '';
+        const avail = wrap.clientWidth - 24;
+        const scale = Math.min(1, avail / paper.offsetWidth);
+        if (scale >= 1) return;
+        paper.style.transformOrigin = 'top left';
+        paper.style.transform = `scale(${scale.toFixed(4)})`;
+        paper.style.marginLeft = `${(wrap.clientWidth - paper.offsetWidth * scale) / 2 - 12}px`; // 置中（扣掉左右留白）
+        paper.style.marginBottom = `${-paper.offsetHeight * (1 - scale)}px`;                   // 收回縮小後多出的空白
+      }
+      // 稍微超出一頁時自動縮成一頁（列印、PDF 都照這個版面），並在標題列顯示縮小比例
+      function layoutPaper() {
+        const paper = pvDlg.querySelector('.sk-paper');
+        paper.style.transform = ''; // 量測前先還原螢幕縮放（offsetHeight 本來就不受 transform 影響，這裡只是保險）
+        const s = window.SelfCheckPrint.fitOnePage(paper);
+        const badge = pvDlg.querySelector('.sk-pv-fit');
+        badge.textContent = s < 1 ? T('pvFit')(Math.round(s * 100)) : '';
+        badge.hidden = s >= 1;
+        fitPaper();
+      }
+      function openPreview() {
+        pvDlg.innerHTML = previewHTML();
+        pvDlg.setAttribute('aria-label', T('pvTitle')(nameOf(state.draft)));
+        pvDlg.showModal();
+        layoutPaper();
+      }
+      window.addEventListener('resize', () => { if (pvDlg.open) fitPaper(); });
+      pvDlg.addEventListener('change', e => {
+        if (!e.target.matches('[data-pv-lang]')) return;
+        store.set(PRINT_LANG_KEY, e.target.value);
+        pvDlg.querySelector('.sk-paper').innerHTML = paperHTML();
+        layoutPaper();
+      });
+      pvDlg.addEventListener('click', async e => {
+        const b = e.target.closest('[data-pv]');
+        if (!b) return;
+        const msg = pvDlg.querySelector('.sk-pv-msg');
+        msg.hidden = true;
+        if (b.dataset.pv === 'back') pvDlg.close();
+        if (b.dataset.pv === 'print') window.SelfCheckPrint.print(pvDlg.querySelector('.sk-paper'));
+        if (b.dataset.pv === 'pdf') {
+          b.disabled = true;
+          b.textContent = T('pdfBusy');
+          try {
+            const result = await window.SelfCheckPrint.downloadPdf(pvDlg.querySelector('.pp-doc'), pdfName(state.draft));
+            // aborted＝使用者取消，不顯示成功；hint＝in-app 無法下載，在開著的預覽視窗顯示引導
+            if (result === 'hint') {
+              msg.textContent = T('pdfHint');
+              msg.hidden = false;
+            }
+          } catch (err) {
+            msg.textContent = err.message;
+            msg.hidden = false;
+          }
+          b.disabled = false;
+          b.textContent = T('pdf');
+        }
+      });
+
+      /* --- 新增檢查表 --- */
+      function openNew() {
+        newDlg.innerHTML = newDialogHTML();
+        newDlg.setAttribute('aria-label', T('newTitle'));
+        newDlg.showModal();
+        newDlg.querySelector('[name="location"]').focus();
+      }
+      newDlg.addEventListener('click', e => {
+        if (e.target === newDlg || e.target.closest('[data-act="cancel"]')) newDlg.close();
+      });
+      newDlg.addEventListener('submit', async e => {
+        e.preventDefault();
+        const form = e.target;
+        const btn = form.querySelector('[type="submit"]');
+        const msg = form.querySelector('.sk-new-msg');
+        btn.disabled = true;
+        try {
+          const created = decorate(await store$().createForm({
+            template: form.template.value, location: form.location.value,
+          }));
+          state.forms.push({ ...created, signed: [] });
+          sortForms();
+          newDlg.close();
+          refresh();
+          open(created.id);
+        } catch (err) {
+          msg.textContent = err.message;
+          msg.hidden = false;
+          btn.disabled = false;
+        }
+      });
+
+      /* --- 事件 --- */
+      el.querySelector('.self-check').addEventListener('click', e => {
+        if (e.target.closest('dialog')) return;
+        const lg = e.target.closest('[data-lang]');
+        if (lg) {
+          state.lang = LANGS.includes(lg.dataset.lang) ? lg.dataset.lang : 'zh';
+          store.set(LANG_KEY, state.lang);
+          const root = el.querySelector('.self-check');
+          root.classList.toggle('sk-vi', state.lang === 'vi'); // 越南文改用含越南字母的字型
+          root.classList.toggle('sk-en', state.lang === 'en');
+          root.lang = HTML_LANG[state.lang];
+          refresh();
+          return;
+        }
+        if (e.target.closest('[data-act="new"]')) { openNew(); return; }
+        if (e.target.closest('[data-act="defects"]')) { state.showDefects = !state.showDefects; refresh(); return; }
+        const tr = e.target.closest('[data-trade]');
+        if (tr) { state.trade = tr.dataset.trade; refresh(); return; }
+        const fill = e.target.closest('[data-form]');
+        if (fill) open(fill.dataset.form, fill.dataset.goto);
+      });
+
+      dlg.addEventListener('click', e => {
+        if (e.target === dlg) return; // 點到視窗外不關閉（以前會直接關閉且不儲存，電腦版容易誤觸）
+        const xm = e.target.closest('[data-xmark]');
+        if (xm) {
+          const x = state.draft.extras[+xm.dataset.xi];
+          x.mark = x.mark === xm.dataset.xmark ? null : xm.dataset.xmark; // 再點一次取消
+          rerenderKeepScroll();
+          if (x.mark === 'x') dlg.querySelector(`.sk-note[data-xfield="note"][data-xi="${xm.dataset.xi}"]`).focus();
+          return;
+        }
+        const mk = e.target.closest('[data-mark]');
+        if (mk) {
+          const i = +mk.dataset.i;
+          const marks = state.draft.marks;
+          marks[i] = marks[i] === mk.dataset.mark ? null : mk.dataset.mark; // 再點一次取消
+          rerenderKeepScroll();
+          if (marks[i] === 'x') dlg.querySelector(`.sk-note[data-i="${i}"]`).focus();
+          return;
+        }
+        const ak = e.target.closest('[data-ask]');
+        if (ak) { answer(ak.dataset.ask); return; }
+        const act = e.target.closest('[data-act]');
+        if (!act) return;
+        const a = act.dataset.act;
+        if (a === 'close') tryClose();
+        if (a === 'save') save(act);
+        if (a === 'preview') openPreview();
+        if (a === 'reset') reset();
+        if (a === 'delete') remove();
+        if (a === 'guide') {
+          guideDlg.innerHTML = guideHTML(+act.dataset.i);
+          guideDlg.showModal();
+          guideDlg.querySelector('.sk-dlg-body').scrollTop = 0;
+        }
+        if (a === 'std-edit') {
+          state.stdEdit = +act.dataset.i;
+          state.stdDraft = null;
+          rerenderKeepScroll();
+          const ta = dlg.querySelector('[data-std-text]');
+          ta.focus();
+          ta.setSelectionRange(ta.value.length, ta.value.length);
+        }
+        if (a === 'std-cancel') { state.stdEdit = state.stdDraft = null; rerenderKeepScroll(); }
+        if (a === 'std-save') saveStd(+act.dataset.i, dlg.querySelector('[data-std-text]').value);
+        if (a === 'std-default') saveStd(+act.dataset.i, '');
+        if (a === 'extra-add') {
+          state.draft.extras.push(blankExtra());
+          rerenderKeepScroll();
+          const inputs = dlg.querySelectorAll('[data-xfield="name"]');
+          inputs[inputs.length - 1].focus();
+        }
+        if (a === 'extra-del') {
+          state.draft.extras.splice(+act.dataset.xi, 1);
+          if (!state.draft.extras.length) state.draft.extras.push(blankExtra()); // 至少留一列
+          rerenderKeepScroll();
+        }
+        if (a === 'iph-add') {
+          phTarget = { item: +act.dataset.i };
+          const input = dlg.querySelector('[data-ph-input]');
+          input.value = '';
+          input.click();
+        }
+        if (a === 'iph-del') {
+          iphOf(state.draft, act.dataset.i).splice(+act.dataset.n, 1);
+          rerenderKeepScroll();
+        }
+        if (a === 'iph-view') {
+          const p = iphOf(state.draft, act.dataset.i)[+act.dataset.n];
+          if (p) {
+            guideDlg.innerHTML = `
+              <div class="sk-dlg-head">
+                <div class="sk-dlg-title"><h3>${+act.dataset.i + 1}. ${esc(itemsOf(state.draft)[+act.dataset.i][0])}　${ymd(p.d)}</h3></div>
+                <button type="button" class="sk-dlg-x" data-guide-x aria-label="${esc(T('close'))}">✕</button>
+              </div>
+              <div class="sk-dlg-body sk-ph-view"><img src="${esc(phSrc(p))}" alt="" /></div>`;
+            guideDlg.showModal();
+          }
+        }
+        if (a === 'ph-add') {
+          phTarget = { el: act, stage: act.dataset.stage };
+          const input = dlg.querySelector('[data-ph-input]');
+          input.value = '';
+          input.click();
+        }
+        if (a === 'ph-del') {
+          ((fixRow(act).ph || {})[act.dataset.stage] || []).splice(+act.dataset.n, 1);
+          rerenderKeepScroll();
+        }
+        if (a === 'ph-view') {
+          const p = ((fixRow(act).ph || {})[act.dataset.stage] || [])[+act.dataset.n];
+          if (p) {
+            guideDlg.innerHTML = `
+              <div class="sk-dlg-head">
+                <div class="sk-dlg-title"><h3>${esc(T(phKey(act.dataset.stage)))}　${ymd(p.d)}</h3></div>
+                <button type="button" class="sk-dlg-x" data-guide-x aria-label="${esc(T('close'))}">✕</button>
+              </div>
+              <div class="sk-dlg-body sk-ph-view"><img src="${esc(phSrc(p))}" alt="" /></div>`;
+            guideDlg.showModal();
+          }
+        }
+        if (a === 'clear-sign') {
+          const key = act.dataset.sign;
+          delete state.draft.signs[key];
+          const cv = dlg.querySelector(`.sk-sign-pad[data-sign="${key}"]`);
+          cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+          cv.closest('.sk-sign').classList.remove('signed');
+        }
+      });
+
+      // 改善照片：data-fi＝範本項目序號、data-fxi＝其他檢查項目列
+      const fixRow = el => {
+        const d = state.draft;
+        if (el.dataset.fi != null) return (d.fix[el.dataset.fi] = d.fix[el.dataset.fi] || {});
+        return d.extras[+el.dataset.fxi];
+      };
+      let phTarget = null;
+      async function addPhoto(file) {
+        const d = state.draft;
+        const target = phTarget;
+        showMsg(T('phBusy'));
+        try {
+          const blob = await shrinkPhoto(file);
+          if (state.draft !== d) return; // 處理中已關閉視窗
+          const p = { blob, url: URL.createObjectURL(blob), d: today() };
+          if (target.item != null) (d.iph[target.item] = d.iph[target.item] || []).push(p); // 檢查照片
+          else { // 缺失改善照片（改善前／中／後）
+            const row = fixRow(target.el);
+            row.ph = row.ph || {};
+            (row.ph[target.stage] = row.ph[target.stage] || []).push(p);
+          }
+          showMsg('');
+          rerenderKeepScroll();
+        } catch (err) {
+          showMsg(err.message);
+        }
+      }
+
+      dlg.addEventListener('input', e => {
+        const t = e.target;
+        const d = state.draft;
+        if (t.matches('[data-std-text]')) state.stdDraft = t.value; // 修改中的標準：點其他按鈕重畫時保留
+        else if (t.dataset.xfield) d.extras[+t.dataset.xi][t.dataset.xfield] = t.value;
+        else if (t.matches('.sk-note')) d.notes[t.dataset.i] = t.value;
+        else if (t.dataset.meas) (d.meas[t.dataset.i] = d.meas[t.dataset.i] || ['', ''])[+t.dataset.meas] = t.value;
+        else if (t.dataset.field) {
+          const f = t.dataset.field;
+          d[f] = t.value;
+          if (f === 'date') dlg.querySelector('[data-meta="date"]').textContent = ymd(t.value);
+          if (f === 'location') dlg.querySelector('[data-meta="location"]').textContent = t.value || T('noLoc');
+        }
+        else if (t.dataset.review) d.review.status = t.dataset.review;
+        else if (t.dataset.reviewField) d.review[t.dataset.reviewField] = t.value;
+        else if (t.dataset.timing) {
+          d.timing = timings().filter(v => v === t.dataset.timing ? t.checked : d.timing.includes(v));
+        }
+        else if (t.dataset.fix) {
+          const x = t.dataset.fi != null ? (d.fix[t.dataset.fi] = d.fix[t.dataset.fi] || {}) : d.extras[+t.dataset.fxi];
+          if (t.dataset.fix === 'toggle') {
+            x.done = t.checked ? today() : '';
+            if (!x.done) x.rr = x.rd = '';
+            rerenderKeepScroll();
+          } else if (t.dataset.fix === 'rr') { // 選了複驗結果，複驗日期預設今天
+            x.rr = t.value;
+            x.rd = t.value ? x.rd || today() : '';
+            rerenderKeepScroll();
+          } else x[t.dataset.fix] = t.value;
+        }
+      });
+      // 改完日期：只更新「已逾期」提示（不重畫，電腦上逐格輸入日期時才不會跳掉）
+      dlg.addEventListener('change', e => {
+        const t = e.target;
+        if (t.matches('[data-ph-input]')) {
+          if (t.files && t.files[0] && phTarget) addPhoto(t.files[0]);
+          return;
+        }
+        if (!t.dataset.fix || t.dataset.fix === 'toggle' || t.dataset.fix === 'rr') return;
+        const x = t.dataset.fi != null ? state.draft.fix[t.dataset.fi] : state.draft.extras[+t.dataset.fxi];
+        const box = t.closest('.sk-fix');
+        if (!box || !x) return;
+        box.classList.toggle('is-late', isLate(x));
+        box.querySelector('.sk-fix-late').hidden = !isLate(x);
+      });
+
+      dlg.addEventListener('close', () => {
+        if (dlg.open) return; // close 事件是非同步的；若已重新開啟另一份表單就不清除
+        state.openId = null;
+        state.draft = null;
+        refresh();
+      });
+    },
+  });
+  registerPage('self-check', page('self'));
+  registerPage('inspect', page('inspect'));
+})();

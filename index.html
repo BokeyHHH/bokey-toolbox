@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="author" content="黃柏偉" />
+  <meta name="copyright" content="© 2026 黃柏偉 版權所有" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bokey 營造工具箱</title>
+  <meta name="theme-color" content="#1a242f" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/logo-bokey.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Bokey 工具箱" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/plan-notes.css" />
+  <link rel="stylesheet" href="css/rebar.css" />
+  <link rel="stylesheet" href="css/site-diary.css" />
+  <!-- 解鎖版追加：強光可讀性、iOS 字級/觸控、safe-area（只覆寫，不改原站 CSS） -->
+  <link rel="stylesheet" href="css/unlocked-fixes.css" />
+  <!-- 設計系統：最後載入，只覆寫（reports/DESIGN-SPEC.md） -->
+  <link rel="stylesheet" href="css/bokey.css" />
+  <!-- 子頁面統一：頂列、頁首與舊元件覆寫，只限 #olBar／#content（reports/PAGES-SPEC.md） -->
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <!-- Bokey 營造工具箱（離線版）：資料只存在這台裝置，不需網路與伺服器 -->
+
+  <!-- 圖示 sprite（單色線條，currentColor）：<svg class="bk-i"><use href="#i-print"/></svg> -->
+  <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 15h6M9 18h4"/></symbol>
+    <symbol id="i-excel" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></symbol>
+    <symbol id="i-diary" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM6 7h12M9 11h6M9 15h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 8h18v8H3zM7 8v4M11 8v3M15 8v4M19 8v3"/></symbol>
+    <symbol id="i-gantt" viewBox="0 0 24 24"><path d="M4 5v14M4 7h8M8 12h9M12 17h8"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol>
+  </svg>
+
+  <!-- 封面專屬圖示（24 格、2px、butt、miter、不填色；與內頁 #i-* 分開，規格 reports/COVER-SPEC.md §4） -->
+  <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="cv-i-diary" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 3v18M12 9h5M12 14h4"/></symbol>
+    <symbol id="cv-i-check" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 12l3 3 7-7"/></symbol>
+    <symbol id="cv-i-inspect" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.3 14.3L21 21M7 10h6"/></symbol>
+    <symbol id="cv-i-defects" viewBox="0 0 24 24"><path d="M12 3l9 17H3zM12 12v2M12 16v1"/></symbol>
+    <symbol id="cv-i-pin" viewBox="0 0 24 24"><path d="M12 21C12 21 5 15 5 10A7 7 0 0 1 19 10C19 15 12 21 12 21Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="cv-i-overlay" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 14l9 5 9-5"/></symbol>
+    <symbol id="cv-i-rebar" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18M5 8l3 8M11 8l3 8M17 8l3 8"/></symbol>
+    <symbol id="cv-i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 11h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="cv-i-gantt" viewBox="0 0 24 24"><path d="M3 3v18M3 6h8M8 12h8M13 18h8"/></symbol>
+    <symbol id="cv-i-expand" viewBox="0 0 24 24"><path d="M4 9l8 8 8-8"/></symbol>
+    <symbol id="cv-i-arrow" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></symbol>
+  </svg>
+
+  <!-- 封面：開啟 App 先看到這頁；三組工具目錄（編號由 CSS counter 產生）＋最新更新 -->
+  <section class="cv" id="cover" hidden>
+    <header class="cv-hero cv-masthead">
+      <img class="cv-mark" src="icons/logo-bokey.svg" alt="" width="32" height="32" />
+      <h1 class="cv-name">Bokey 營造工具箱</h1>
+      <p class="cv-tag">工地隨身工具・沒有網路也能用</p>
+    </header>
+    <div class="cv-tools">
+      <section class="cv-group">
+        <h2 class="cv-gh">日常記錄</h2>
+        <a class="cv-tool" href="#/site-diary">
+          <svg class="cv-i" aria-hidden="true"><use href="#cv-i-diary"/></svg>
+          <span><b>工地每日紀錄</b><small>天氣、出工與照片</small></span>
+          <svg class="cv-arrow" aria-hidden="true"><use href="#cv-i-arrow"/></svg>
+        </a>
+        <a class="cv-tool" href="#/daily-log">
+          <svg class="cv-i" aria-hidden="true"><use href="#cv-i-calendar"/></svg>
+          <span><b>施工日誌</b><small>按標單累計每日數量</small></span>
+          <svg class="cv-arrow" aria-hidden="true"><use href="#cv-i-arrow"/></svg>
+        </a>
+        <a class="cv-tool" href="#/schedule">
+          <svg class="cv-i" aria-hidden="true"><use href="#cv-i-gantt"/></svg>
+          <span><b>施工進度表</b><small>預定與實際進度</small></span>
+          <svg class="cv-arrow" aria-hidden="true"><use href="#cv-i-arrow"/></svg>
+        </a>
+      </section>
+      <section class="cv-group">
+        <h2 class="cv-gh">品質查驗</h2>
+        <a class="cv-tool" href="#/self-check">
+          <svg class="cv-i" aria-hidden="true"><use href="#cv-i-check"/></svg>
+          <span><b>自主檢查表</b><small>施工自檢與簽名</small></span>
+          <svg class="cv-arrow" aria-hidden="true"><use href="#cv-i-arrow"/></svg>
+        </a>
+        <a class="cv-tool" href="#/inspect">
+          <svg class="cv-i" aria-hidden="true"><use href="#cv-i-inspect"/></svg>
+          <span><b>查驗紀錄表</b><small>核對設計值與實測值</small></span>
+          <svg class="cv-arrow" aria-hidden="true"><use href="#cv-i-arrow"/></svg>
+        </a>
+        <a class="cv-tool" href="#/defects">
+          <svg class="cv-i" aria-hidden="true"><use href="#cv-i-defects"/></svg>
+          <span><b>缺失改善追蹤</b><small>改善通知與複驗</small></span>
+          <svg class="cv-arrow" aria-hidden="true"><use href="#cv-i-arrow"/></svg>
+        </a>
+      </section>
+      <section class="cv-group">
+        <h2 class="cv-gh">圖面速查</h2>
+        <a class="cv-tool" href="#/plan-notes">
+          <svg class="cv-i" aria-hidden="true"><use href="#cv-i-pin"/></svg>
+          <span><b>平面圖巡查筆記</b><small>在圖上定位、記問題</small></span>
+          <svg class="cv-arrow" aria-hidden="true"><use href="#cv-i-arrow"/></svg>
+        </a>
+        <a class="cv-tool" href="#/overlay">
+          <svg class="cv-i" aria-hidden="true"><use href="#cv-i-overlay"/></svg>
+          <span><b>疊圖比對</b><small>比對建築、機電與結構</small></span>
+          <svg class="cv-arrow" aria-hidden="true"><use href="#cv-i-arrow"/></svg>
+        </a>
+        <a class="cv-tool" href="#/rebar">
+          <svg class="cv-i" aria-hidden="true"><use href="#cv-i-rebar"/></svg>
+          <span><b>鋼筋快查</b><small>搭接、伸展與保護層</small></span>
+          <svg class="cv-arrow" aria-hidden="true"><use href="#cv-i-arrow"/></svg>
+        </a>
+      </section>
+    </div>
+    <section class="cv-news" id="cvNews" hidden>
+      <h2>最新更新</h2>
+      <div id="cvNewsList"></div>
+      <button class="cv-more" type="button" id="cvNewsMore" hidden>查看全部更新<svg class="cv-i" aria-hidden="true"><use href="#cv-i-expand"/></svg></button>
+    </section>
+    <p class="cv-foot">資料只存在這台裝置 ・ 換手機前請先備份</p>
+    <p class="cv-foot cv-copy">© 2026 黃柏偉 版權所有</p>
+  </section>
+
+  <header class="ol-bar" id="olBar" hidden>
+    <a class="ol-brand" href="#/" title="回到封面">
+      <img src="icons/logo-bokey.svg" alt="" width="32" height="32" />
+      <div>
+        <div class="ol-title">自主檢查表</div>
+        <div class="ol-sub">Bokey 營造工具箱</div>
+      </div>
+    </a>
+    <label class="ol-project">
+      <select id="olProject" aria-label="目前工地"></select>
+    </label>
+    <button class="ol-btn" type="button" id="olManage" title="公司名稱；新增、改名、刪除工地"><svg class="bk-i" aria-hidden="true"><use href="#i-edit"/></svg><span class="ol-btn-t">工地</span></button>
+    <button class="ol-btn" type="button" id="olBackup" title="匯出或匯入備份"><svg class="bk-i" aria-hidden="true"><use href="#i-save"/></svg><span class="ol-btn-t">備份</span></button>
+    <span class="ol-status" id="olStatus" role="status" hidden></span>
+  </header>
+  <div class="ol-remind" id="olRemind" hidden>
+    <span id="olRemindText"></span>
+    <button class="ol-btn" type="button" data-remind="backup">立即備份</button>
+    <button class="ol-remind-later" type="button" data-remind="later">今天不再提醒</button>
+  </div>
+
+  <main class="ol-content" id="content" hidden><div class="sk-empty">載入中…</div></main>
+
+  <dialog class="sk-dialog pj-dialog" id="olDialog" aria-labelledby="olDlgT"></dialog>
+  <dialog class="sk-dialog tp-dialog" id="olTpl" aria-labelledby="olTplT"></dialog>
+  <input type="file" id="olImportFile" accept=".json,application/json" hidden />
+
+  <script>
+    // 共用的自主檢查表畫面（js/pages/self-check.js）用 registerPage 註冊
+    window.PAGES = {};
+    function registerPage(id, def) { window.PAGES[id] = def; }
+  </script>
+  <script>
+    // 封面更新只先露 3 條：renderNews（app-shell.js）只管日期，條數在這裡收；展開仍走它原本的按鈕
+    (function () {
+      var n = document.getElementById('cvNews'), l = document.getElementById('cvNewsList'), m = document.getElementById('cvNewsMore'), open = false;
+      new MutationObserver(function () {
+        if (!open && l.querySelectorAll('li').length > 3) { n.classList.add('is-clamp'); m.hidden = false; }
+      }).observe(l, { childList: true });
+      m.addEventListener('click', function () { open = true; n.classList.remove('is-clamp'); });
+    })();
+  </script>
+  <script>
+    // 目前頁面代號寫到 body[data-route]，pages.css 用它決定頁首的「編號・組名」（不動 app-shell.js）
+    (function () {
+      function r() { document.body.dataset.route = location.hash.replace(/^#\/?/, ''); }
+      r(); window.addEventListener('hashchange', r);
+    })();
+  </script>
+  <script src="offline-store.js"></script>
+  <!-- 解鎖版追加：in-app 瀏覽器偵測與檔案下載後備（必須在頁面之前） -->
+  <script src="js/inapp.js"></script>
+  <!-- 解鎖版：不再載入 dl-lock.js（邀請碼鎖），直接用還原後的頁面 -->
+  <script src="js/dl-progress.js"></script>
+  <script src="js/pages/daily-log.js"></script>
+  <script src="js/pages/schedule.js"></script>
+  <script src="js/pages/self-check-print.js"></script>
+  <script src="js/pages/self-check-guides.js"></script>
+  <script src="js/pages/guides/formwork.js"></script>
+  <script src="js/pages/guides/concrete.js"></script>
+  <script src="js/pages/guides/foundation.js"></script>
+  <script src="js/pages/guides/finishing.js"></script>
+  <script src="js/pages/guides/facade.js"></script>
+  <script src="js/pages/guides/mep.js"></script>
+  <script src="js/pages/guides/addon.js"></script>
+  <script src="js/pages/self-check.js"></script>
+  <script src="js/pages/defects.js"></script>
+  <script src="js/pages/plan-notes.js"></script>
+  <script src="js/pages/rebar.js"></script>
+  <script src="js/pages/site-diary.js"></script>
+  <script src="js/app-shell.js"></script>
+</body>
+</html>

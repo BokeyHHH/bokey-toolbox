@@ -1,0 +1,114 @@
+/*! © 2026 黃柏偉 版權所有 All rights reserved. 未經書面同意，不得重製、改作或散布。 */
+/* 工地每日紀錄（js/pages/site-diary.js；簡易日誌，主網站與離線版共用） */
+.site-diary, .sd-full, .sd-pv, .sd-range { --sd-green: #2f5a1c; --sd-leaf: #6fa63d; --sd-line: #e3e8dc; --sd-soft: #f4f8ef; }
+.site-diary .sk-btn-primary, .sd-full .sk-btn-primary, .sd-pv .sk-btn-primary { background: var(--sd-green); border-color: var(--sd-green); color: #fff; }
+.sd-range .sk-fill { background: var(--sd-green); }
+
+/* 主畫面 */
+.sd-head { margin-bottom: 12px; }
+.sd-head h2 { margin: 0; font-size: 20px; color: var(--sd-green); }
+.sd-hint { margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.sd-new { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; padding: 12px; background: var(--sd-soft); border: 1px solid var(--sd-line); border-radius: 12px; }
+.sd-new label { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.sd-new input { padding: 8px; font: inherit; font-size: 16px; border: 1px solid #d9dde4; border-radius: 6px; background: #fff; }
+.sd-new-more { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.sd-big { padding: 10px 18px; font-size: 15px; }
+.sd-list { display: flex; flex-direction: column; gap: 6px; }
+.sd-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: left; color: inherit; font: inherit; background: #fff; border: 1px solid var(--sd-line); border-radius: 10px; cursor: pointer; }
+.sd-item:hover { border-color: var(--sd-leaf); box-shadow: 0 2px 8px rgba(47, 90, 28, .1); }
+.sd-item small { display: block; font-size: 12px; color: var(--muted); }
+.sd-item-date { width: 78px; flex-shrink: 0; }
+.sd-item-date b { font-size: 17px; }
+.sd-item-mid { flex: 1; min-width: 0; font-size: 14px; }
+.sd-item-mid small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sd-item-end { flex-shrink: 0; text-align: right; }
+.sd-item-end b { font-size: 15px; color: var(--sd-green); }
+.sd-stop { margin-left: 6px; padding: 0 6px; font-size: 12px; font-style: normal; color: #9a3412; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; }
+.sd-more { align-self: center; margin-top: 6px; }
+
+/* 填寫視窗 */
+.sd-full .sk-pv-bar { position: relative; }
+.sd-full .sk-pv-bar .sk-dlg-ask { flex-basis: 100%; }
+.sd-tag { display: inline-block; margin-left: 6px; padding: 0 8px; font-size: 12px; font-weight: 400; color: var(--sd-green); background: #eef5e6; border-radius: 10px; }
+.sd-ed-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #f3f5f0; }
+.sd-card { width: 100%; max-width: 760px; box-sizing: border-box; margin: 0 auto; padding: 14px 16px; background: #fff; border: 1px solid var(--sd-line); border-radius: 12px; }
+.sd-card h3 { margin: 12px 0 8px; font-size: 16px; color: var(--sd-green); }
+.sd-card h3:first-child { margin-top: 0; }
+.sd-card h3 small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.sd-field { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.sd-field:first-child { margin-top: 0; }
+.sd-field input { padding: 9px 8px; font: inherit; font-size: 16px; color: var(--text); border: 1px solid #d9dde4; border-radius: 6px; background: #fff; }
+.sd-date { max-width: 220px; }
+.sd-warn { margin: 8px 0 0; padding: 8px 12px; font-size: 14px; color: #9a3412; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; }
+.sd-wx { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.sd-wx-l { width: 36px; font-size: 14px; color: var(--muted); }
+.sd-wx-stop { margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--sd-line); }
+.sd-chip { padding: 7px 13px; font: inherit; font-size: 15px; color: var(--text); background: #fff; border: 1px solid #d9dde4; border-radius: 18px; cursor: pointer; }
+.sd-chip.on { color: #fff; background: var(--sd-green); border-color: var(--sd-green); }
+.sd-wx-stop .sd-chip.on[data-v="am"], .sd-wx-stop .sd-chip.on[data-v="pm"], .sd-wx-stop .sd-chip.on[data-v="all"] { background: #c2410c; border-color: #c2410c; }
+.sd-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.sd-row input { min-width: 0; padding: 9px 8px; font: inherit; font-size: 16px; border: 1px solid #d9dde4; border-radius: 6px; }
+.sd-row-name { flex: 1 1 auto; }
+.sd-row-n { width: 70px; flex: 0 0 70px; text-align: right; }
+.sd-row-u { width: 18px; font-size: 14px; color: var(--muted); }
+.sd-x { padding: 6px 9px; font-size: 14px; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+.sd-x:hover { color: var(--danger, #b91c1c); border-color: #f6c4c4; }
+.sd-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+.sd-picks small { font-size: 13px; color: var(--muted); }
+.sd-pick { padding: 5px 11px; font-size: 14px; color: var(--sd-green); background: var(--sd-soft); border-color: #cfe0bf; }
+.sd-add, .sd-copy { margin-top: 4px; }
+.sd-copy { display: block; margin-top: 10px; }
+.sd-ta { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; font-size: 14px; }
+.sd-ta:first-child { margin-top: 0; }
+.sd-ta b { color: var(--sd-green); }
+.sd-ta textarea { padding: 9px; font: inherit; font-size: 16px; line-height: 1.5; border: 1px solid #d9dde4; border-radius: 6px; resize: vertical; }
+.sd-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.sd-ph { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.sd-ph-img { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; background: #eef0ea; border-radius: 8px; }
+.sd-ph-img img { width: 100%; height: 100%; object-fit: cover; }
+.sd-ph-img span { font-size: 12px; color: var(--muted); }
+.sd-ph input { padding: 6px; font: inherit; font-size: 14px; border: 1px solid #d9dde4; border-radius: 6px; }
+.sd-ph-x { position: absolute; top: 4px; right: 4px; color: #fff; background: rgba(0, 0, 0, .55); border-radius: 50%; }
+.sd-ph-x:hover { color: #fff; background: #b91c1c; }
+.sd-ph-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sd-ph-btns .sk-btn { padding: 10px 16px; font-size: 15px; }
+.sd-to-album { padding: 9px 14px; font-size: 15px; color: var(--sd-green); border-color: #cfe0bf; background: var(--sd-soft); }
+.sd-full .sk-dlg-danger { width: 100%; max-width: 760px; margin: 4px auto 20px; }
+
+/* 區間視窗 */
+.sd-range-dates { display: flex; flex-wrap: wrap; gap: 10px; }
+.sd-range-dates label { display: flex; flex: 1 1 140px; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.sd-range-dates input { padding: 8px; font: inherit; font-size: 16px; border: 1px solid #d9dde4; border-radius: 6px; }
+.sd-range-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.sd-range-quick .sk-btn { padding: 5px 12px; font-size: 13px; }
+.sd-range-n { font-size: 14px; }
+
+@media (max-width: 640px) {
+  .sd-new-more { margin-left: 0; }
+  .sd-item { gap: 8px; padding: 10px; }
+  .sd-item-date { width: 66px; }
+  .sd-ed-body { padding: 8px; }
+  .sd-card { padding: 12px; }
+  .sd-photos { grid-template-columns: repeat(2, 1fr); }
+  .sd-wx { gap: 5px; }
+  .sd-wx-l { width: 30px; }
+  .sd-wx .sd-chip { padding: 7px 9px; font-size: 14px; }
+  .sd-full .sk-pv-bar { gap: 6px; padding: 8px 10px; }
+  .sd-full .sk-pv-bar .sk-btn { padding: 7px 10px; }
+  .sd-full .sk-pv-title { min-width: 0; flex-basis: calc(100% - 80px); order: -1; }
+}
+
+/* 列印版面（A4；照片每頁 6 張） */
+.sd-pp-co { text-align: center; font-size: 11pt; }
+.sd-pp-t th { width: auto; }
+.sd-pp-t td { vertical-align: top; line-height: 1.6; }
+.sd-pp-t tr.sd-pp-work td { height: 12mm; }
+.sd-pp-in { margin: 5mm 0 2mm; text-align: center; font-weight: 700; }
+.sd-pp-sum { margin-top: 2px; font-weight: 700; }
+.sd-pp-ptitle { font-size: 13pt; }
+.sd-pp-sub { margin: 2px 0 6px; text-align: center; font-size: 10pt; }
+.sd-pp-ph { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sd-pp-ph td { width: 50%; padding: 2mm; vertical-align: top; border: 1px solid #000; }
+.sd-pp-img { height: 68mm; text-align: center; line-height: 68mm; overflow: hidden; }
+.sd-pp-img img { max-width: 100%; max-height: 68mm; vertical-align: middle; }
+.sd-pp-cap { min-height: 5mm; margin-top: 1mm; font-size: 9.5pt; line-height: 1.4; word-break: break-word; }

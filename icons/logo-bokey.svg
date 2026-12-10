@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bokey">
+  <rect width="64" height="64" fill="#1a242f"/>
+  <path fill="#fdfdfb" fill-rule="evenodd" d="M16 12H40L48 20V24L44 28L48 32V36L40 44H16ZM24 16H36L40 20V24H24ZM24 32H40V36L36 40H24Z"/>
+  <rect x="20" y="48" width="24" height="4" fill="#c85010"/>
+</svg>

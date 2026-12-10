@@ -1,0 +1,8416 @@
+{
+ "company": "",
+ "categories": [
+  "假設及基礎工程",
+  "模板工程",
+  "鋼筋工程",
+  "混凝土工程",
+  "裝修工程",
+  "門窗及外牆工程",
+  "防水工程",
+  "金屬工程",
+  "機電設備工程",
+  "景觀工程",
+  "監造查驗"
+ ],
+ "templates": {
+  "10": {
+   "category": "鋼筋工程",
+   "title": "板鋼筋工程施工自主檢查表",
+   "sub": "板鋼筋工程",
+   "items": [
+    [
+     "鋼筋規格",
+     "#4、#5、#6\n依結構圖確認短向、長向號數及間距"
+    ],
+    [
+     "錨定長度",
+     "#4=15cm、#5=19cm、#6=23cm\n上層筋端部向下彎鉤錨定≧12db\n下層筋伸入梁內≧15cm 或錨定在梁第二層主筋下"
+    ],
+    [
+     "搭接長度",
+     "#4=38cm、#5=47cm、#6=57cm\n上層筋在版中央 1/2 範圍內搭接，下層筋在梁上方搭接"
+    ],
+    [
+     "排紮方式",
+     "雙層雙向@10、20cm\n間距 15cm 以下用#20鐵絲隔目綁紮"
+    ],
+    [
+     "高低板差(依設計圖面)",
+     ""
+    ],
+    [
+     "保護層墊塊間距",
+     "上、下層皆@60cm"
+    ],
+    [
+     "保護層是否合乎規定",
+     "2cm，與土壤及水接觸 7.5cm"
+    ],
+    [
+     "開口補強筋",
+     "開口≦30cm，如有截斷，補截斷支數鋼筋，長度突出開口邊一倍伸展長度\n30cm≦開口≦80cm，垂直與水平截斷幾支補幾支，長度為開口短邊+長邊長度，45°斜向各1支同號數長≧兩倍伸展長度"
+    ],
+    [
+     "角隅補強",
+     "長度及範圍1/5L，一半原間距\n高差、懸臂處依標準圖說補強"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cốt thép sàn",
+    "sub": "Công tác cốt thép sàn",
+    "items": [
+     [
+      "Quy cách cốt thép",
+      "#4, #5, #6\nKiểm tra số hiệu và khoảng cách thép phương ngắn, phương dài theo bản vẽ kết cấu"
+     ],
+     [
+      "Chiều dài neo",
+      "#4=15cm, #5=19cm, #6=23cm\nThép lớp trên ở đầu mút móc xuống neo ≧12db\nThép lớp dưới vào trong dầm ≧15cm hoặc neo dưới lớp thép chủ thứ 2 của dầm"
+     ],
+     [
+      "Chiều dài nối chồng",
+      "#4=38cm, #5=47cm, #6=57cm\nThép lớp trên nối trong phạm vi 1/2 giữa sàn, thép lớp dưới nối tại vị trí trên dầm"
+     ],
+     [
+      "Cách bố trí",
+      "2 lớp 2 phương @10, 20cm\nKhoảng cách từ 15cm trở xuống buộc cách một mắt bằng dây thép #20"
+     ],
+     [
+      "Chênh lệch cao độ sàn (theo bản vẽ thiết kế)",
+      ""
+     ],
+     [
+      "Khoảng cách con kê lớp bảo vệ",
+      "Lớp trên, lớp dưới đều @60cm"
+     ],
+     [
+      "Lớp bê tông bảo vệ có đúng quy định không",
+      "2cm, tiếp xúc với đất và nước 7,5cm"
+     ],
+     [
+      "Thép gia cường lỗ mở",
+      "Lỗ mở ≦ 30cm: nếu có thanh bị cắt thì bổ sung đúng số thanh bị cắt, nhô ra khỏi mép lỗ mở 1 lần chiều dài phát triển\n30cm ≦ lỗ mở ≦ 80cm: cắt bao nhiêu thanh theo phương đứng và ngang thì bổ sung bấy nhiêu, chiều dài bằng cạnh ngắn + cạnh dài lỗ mở; theo phương chéo 45° mỗi phía 1 thanh cùng số hiệu dài ≧ 2 lần chiều dài phát triển"
+     ],
+     [
+      "Gia cường góc",
+      "Chiều dài và phạm vi 1/5L, khoảng cách bằng một nửa khoảng cách ban đầu\nChỗ chênh cao, sàn công-xôn gia cường theo bản vẽ tiêu chuẩn"
+     ]
+    ]
+   },
+   "hold": [
+    2,
+    3,
+    6
+   ],
+   "en": {
+    "title": "Slab Rebar — Self-Inspection",
+    "sub": "Slab Rebar",
+    "items": [
+     [
+      "Bar sizes",
+      "#4, #5, #6\nCheck bar sizes and spacing in short and long directions per structural drawings"
+     ],
+     [
+      "Anchorage length",
+      "#4 = 15 cm, #5 = 19 cm, #6 = 23 cm\nTop bars hooked down at ends, anchorage ≧ 12db\nBottom bars extend ≧ 15 cm into beam or are anchored under the beam's second layer of main bars"
+     ],
+     [
+      "Lap length",
+      "#4 = 38 cm, #5 = 47 cm, #6 = 57 cm\nTop bars spliced within the middle 1/2 of slab; bottom bars spliced over beams"
+     ],
+     [
+      "Bar placing",
+      "Two layers, both ways @ 10, 20 cm\nSpacing 15 cm or less: #20 tie wire at alternate intersections"
+     ],
+     [
+      "Slab level differences (per design drawings)",
+      ""
+     ],
+     [
+      "Spacing of cover spacers",
+      "Top and bottom layers @ 60 cm"
+     ],
+     [
+      "Concrete cover per requirements",
+      "2 cm; in contact with soil or water 7.5 cm"
+     ],
+     [
+      "Opening reinforcement (trim bars)",
+      "Opening ≦ 30 cm: replace any cut bars, extending 1 development length beyond the opening edge\n30 cm ≦ opening ≦ 80 cm: add as many vertical and horizontal bars as are cut, length = short side + long side of opening; 1 diagonal bar at 45° each corner, same size, length ≧ 2 × development length"
+     ],
+     [
+      "Corner reinforcement",
+      "Length and extent 1/5 L, at half the original spacing\nAt level changes and cantilevers, reinforce per standard details"
+     ]
+    ]
+   }
+  },
+  "11": {
+   "category": "混凝土工程",
+   "title": "混凝土工程施工自主檢查表-1",
+   "sub": "混凝土工程",
+   "items": [
+    [
+     "鋼筋、模板工程",
+     "查驗完成\n澆置計畫已送審核備"
+    ],
+    [
+     "機水電工程",
+     "查驗完成"
+    ],
+    [
+     "澆置高程",
+     "標高器施作完成\n澆置高程已測量標示"
+    ],
+    [
+     "施工高低差",
+     "模板角材施作完成\n施工縫、伸縮縫依圖說設置"
+    ],
+    [
+     "清潔口封閉",
+     "封閉完成\n柱、牆底部木屑雜物清除後再封閉"
+    ],
+    [
+     "模板內部",
+     "清潔無雜物\n澆置前模板灑水潤濕\n舊混凝土接縫面打毛、清潔、潤濕"
+    ],
+    [
+     "模板振動器",
+     "振動器1~2組"
+    ],
+    [
+     "照明燈具",
+     "照度需充足"
+    ],
+    [
+     "混凝土試體製作人員",
+     "到場準備"
+    ],
+    [
+     "交管人員",
+     "1人到場"
+    ],
+    [
+     "顧模人員",
+     "到場準備"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công bê tông -1",
+    "sub": "Công tác bê tông",
+    "items": [
+     [
+      "Công tác cốt thép, cốp pha",
+      "Đã nghiệm thu xong\nKế hoạch đổ bê tông đã được duyệt"
+     ],
+     [
+      "Công tác cơ điện, cấp thoát nước",
+      "Đã nghiệm thu xong"
+     ],
+     [
+      "Cao độ đổ bê tông",
+      "Đã làm xong mốc cao độ\nCao độ đổ đã được đo và đánh dấu"
+     ],
+     [
+      "Chênh lệch cao độ thi công",
+      "Đã làm xong thanh gỗ cốp pha\nMạch ngừng, khe co giãn bố trí theo bản vẽ"
+     ],
+     [
+      "Bịt cửa vệ sinh",
+      "Đã bịt xong\nDọn sạch mùn gỗ, rác ở chân cột, tường rồi mới bịt kín"
+     ],
+     [
+      "Bên trong cốp pha",
+      "Sạch sẽ, không có vật lạ\nTưới ẩm ván khuôn trước khi đổ\nMặt tiếp giáp bê tông cũ được đánh nhám, làm sạch, tưới ẩm"
+     ],
+     [
+      "Máy đầm cốp pha",
+      "1~2 bộ máy đầm"
+     ],
+     [
+      "Đèn chiếu sáng",
+      "Độ sáng phải đầy đủ"
+     ],
+     [
+      "Nhân viên lấy mẫu thử bê tông",
+      "Có mặt, đã chuẩn bị"
+     ],
+     [
+      "Nhân viên điều tiết giao thông",
+      "1 người có mặt"
+     ],
+     [
+      "Người trực cốp pha",
+      "Có mặt, đã chuẩn bị"
+     ]
+    ]
+   },
+   "hold": [
+    0,
+    1
+   ],
+   "safety": [
+    7,
+    9
+   ],
+   "en": {
+    "title": "Concrete (1) — Self-Inspection",
+    "sub": "Concrete (1)",
+    "items": [
+     [
+      "Rebar and formwork",
+      "Inspection completed\nPour plan submitted and approved"
+     ],
+     [
+      "MEP work",
+      "Inspection completed"
+     ],
+     [
+      "Pour elevation",
+      "Level markers (screed pins) installed\nPour elevation surveyed and marked"
+     ],
+     [
+      "Level changes (steps)",
+      "Bulkhead forms (timber battens) installed\nConstruction and expansion joints located per drawings"
+     ],
+     [
+      "Cleanout openings closed",
+      "Closed\nSawdust and debris removed from column and wall bases before closing"
+     ],
+     [
+      "Inside of forms",
+      "Clean, free of debris\nForms wetted before placing\nOld concrete joint surfaces roughened, cleaned and dampened"
+     ],
+     [
+      "Concrete vibrators",
+      "1–2 sets of vibrators"
+     ],
+     [
+      "Lighting",
+      "Adequate illumination"
+     ],
+     [
+      "Concrete test specimen personnel",
+      "On site and ready"
+     ],
+     [
+      "Traffic control personnel",
+      "1 person on site"
+     ],
+     [
+      "Form watchers",
+      "On site and ready"
+     ]
+    ]
+   }
+  },
+  "12": {
+   "category": "混凝土工程",
+   "title": "混凝土工程施工自主檢查表-2",
+   "sub": "混凝土工程",
+   "items": [
+    [
+     "混凝土試體取樣",
+     "每 100m³ 取 1 組、每天至少 1 組\n每組 4 顆（7 天 1 顆、28 天 3 顆）\n半數以上在輸送管末端取樣\n取樣時同時測坍度、溫度、氯離子"
+    ],
+    [
+     "坍度",
+     "設計坍度 ____ cm（一般 12～22cm 視現場情況制定）\n容許差：5～10cm ±2.5、10cm以上 ±4cm\n常用：梁版 22±4cm、樓梯 15±4cm（依配比設計）"
+    ],
+    [
+     "氯離子含量檢測",
+     "小於0.15kg/m³"
+    ],
+    [
+     "混凝土拌合至澆置時間(依照預拌廠到澆置現場的路程時間)",
+     "出廠至澆置完成不超過 90 分鐘（不論氣溫，預拌廠廠內試驗時間除外）"
+    ],
+    [
+     "輸送管線不影響模板、鋼筋",
+     "隔墊物、輸送臂直接澆置\n第一車通管用砂漿不可澆入結構體，另外接取載走"
+    ],
+    [
+     "澆置中斷時間",
+     "45分鐘內\n分區分層澆置避免冷縫；中斷過久依施工縫處理"
+    ],
+    [
+     "爆模、漏漿情形",
+     "是否爆模、漏漿\n鋼筋、模板、埋設物移位變形時暫停澆置，校正加固後再繼續"
+    ],
+    [
+     "搗實間距、頻率",
+     "間距不大於50cm，每5〜10秒\n振動棒不可碰觸鋼筋及模板"
+    ],
+    [
+     "澆置管距澆置面高度",
+     "不得大於60cm"
+    ],
+    [
+     "澆置過程中不得加水",
+     "控制水源\n坍度異常時暫停澆置，在管末取樣測坍度；不合格退車並標記澆置範圍"
+    ],
+    [
+     "澆置後收尾處理",
+     "平整\n預留鋼筋沾到泥漿立即清洗"
+    ],
+    [
+     "混凝土養治",
+     "灑水、蓋麻布\n濕治養護至少 7 天；3 天內不可堆料、7 天內不可打鑿"
+    ],
+    [
+     "完成面有蜂窩",
+     "1.以無收縮水泥修補\n2.蜂窩過大需重新封模，澆置混凝土"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công bê tông -2",
+    "sub": "Công tác bê tông",
+    "items": [
+     [
+      "Lấy mẫu thử bê tông",
+      "Mỗi 100m³ lấy 1 tổ mẫu, mỗi ngày ít nhất 1 tổ\nMỗi tổ 4 viên (1 viên 7 ngày, 3 viên 28 ngày)\nÍt nhất một nửa số mẫu lấy ở cuối ống bơm\nKhi lấy mẫu đồng thời đo độ sụt, nhiệt độ, ion clorua"
+     ],
+     [
+      "Độ sụt",
+      "Độ sụt thiết kế ____ cm (thường 12–22cm, xác định theo tình hình hiện trường)\nDung sai: 5–10cm ±2,5, trên 10cm ±4cm\nThường dùng: dầm sàn 22±4cm, cầu thang 15±4cm (theo thiết kế cấp phối)"
+     ],
+     [
+      "Kiểm tra hàm lượng ion clorua",
+      "Nhỏ hơn 0,15kg/m³"
+     ],
+     [
+      "Thời gian từ khi trộn đến khi đổ bê tông (theo thời gian di chuyển từ trạm trộn đến hiện trường đổ)",
+      "Từ lúc xuất xưởng đến khi đổ xong không quá 90 phút (bất kể nhiệt độ, trừ thời gian thí nghiệm tại trạm trộn)"
+     ],
+     [
+      "Đường ống bơm không ảnh hưởng đến cốp pha, cốt thép",
+      "Có vật kê lót, hoặc đổ trực tiếp bằng cần bơm\nVữa bôi trơn ống của xe đầu tiên không được đổ vào kết cấu, phải hứng riêng và chở đi"
+     ],
+     [
+      "Thời gian gián đoạn khi đổ",
+      "Trong vòng 45 phút\nĐổ theo khu vực, theo lớp để tránh mạch lạnh; ngừng quá lâu thì xử lý như mạch ngừng thi công"
+     ],
+     [
+      "Tình trạng bung cốp pha, rò rỉ vữa",
+      "Có bung cốp pha, rò rỉ vữa không\nKhi cốt thép, ván khuôn, vật chôn sẵn bị xê dịch, biến dạng thì tạm ngừng đổ, chỉnh và gia cố xong mới đổ tiếp"
+     ],
+     [
+      "Khoảng cách, tần suất đầm",
+      "Khoảng cách không quá 50cm, mỗi điểm 5〜10 giây\nĐầm dùi không được chạm vào cốt thép và ván khuôn"
+     ],
+     [
+      "Chiều cao từ ống đổ đến mặt bê tông",
+      "Không được lớn hơn 60cm"
+     ],
+     [
+      "Không được thêm nước trong quá trình đổ",
+      "Kiểm soát nguồn nước\nKhi độ sụt bất thường tạm ngừng đổ, lấy mẫu ở cuối ống đo độ sụt; không đạt thì trả xe và đánh dấu phạm vi đã đổ"
+     ],
+     [
+      "Hoàn thiện bề mặt sau khi đổ",
+      "Phẳng\nThép chờ dính vữa bê tông phải rửa sạch ngay"
+     ],
+     [
+      "Bảo dưỡng bê tông",
+      "Tưới nước, phủ bao bố\nBảo dưỡng ẩm ít nhất 7 ngày; trong 3 ngày không chất vật liệu, trong 7 ngày không đục phá"
+     ],
+     [
+      "Bề mặt hoàn thiện bị rỗ tổ ong",
+      "1. Sửa bằng vữa xi măng không co ngót\n2. Rỗ tổ ong quá lớn phải ghép lại cốp pha, đổ lại bê tông"
+     ]
+    ]
+   },
+   "hold": [
+    1,
+    2,
+    3
+   ],
+   "en": {
+    "title": "Concrete (2) — Self-Inspection",
+    "sub": "Concrete (2)",
+    "items": [
+     [
+      "Sampling of concrete test specimens",
+      "1 set per 100 m³, at least 1 set per day\n4 cylinders per set (1 tested at 7 days, 3 at 28 days)\nAt least half of the samples taken at the discharge end of the pump line\nSlump, temperature and chloride content tested when sampling"
+     ],
+     [
+      "Slump",
+      "Design slump ____ cm (typically 12–22 cm, set to suit site conditions)\nTolerance: 5–10 cm ±2.5 cm; over 10 cm ±4 cm\nTypical: beams and slabs 22±4 cm, stairs 15±4 cm (per mix design)"
+     ],
+     [
+      "Chloride ion content test",
+      "Less than 0.15 kg/m³"
+     ],
+     [
+      "Time from batching to placement (based on travel time from batch plant to site)",
+      "Placement completed within 90 minutes after leaving the plant (regardless of temperature; in-plant testing time excluded)"
+     ],
+     [
+      "Pump line does not disturb formwork or rebar",
+      "Line supported on pads, or concrete placed directly by the boom\nPump priming mortar from the first truck must not be placed in the structure; collect separately and haul away"
+     ],
+     [
+      "Interruption time during placement",
+      "Within 45 minutes\nPlace by zones and layers to avoid cold joints; if interrupted too long, treat as a construction joint"
+     ],
+     [
+      "Form blowout and grout leakage",
+      "Check for form blowout or grout leakage\nIf rebar, forms or embedded items shift or deform, stop placing; realign and brace before resuming"
+     ],
+     [
+      "Vibration spacing and duration",
+      "Insertion spacing not more than 50 cm, 5–10 seconds each\nVibrator must not touch rebar or formwork"
+     ],
+     [
+      "Height of discharge hose above placement surface",
+      "Not more than 60 cm"
+     ],
+     [
+      "No water added during placement",
+      "Water sources controlled\nIf slump is abnormal, stop placing and test slump at the hose end; reject nonconforming trucks and mark the area placed"
+     ],
+     [
+      "Finishing after placement",
+      "Surface leveled\nWash slurry off protruding bars immediately"
+     ],
+     [
+      "Concrete curing",
+      "Water spraying, burlap covering\nMoist curing for at least 7 days; no stockpiling within 3 days, no chipping within 7 days"
+     ],
+     [
+      "Honeycombing on finished surface",
+      "1. Repair with non-shrink grout\n2. Severe honeycombing: re-form and recast concrete"
+     ]
+    ]
+   }
+  },
+  "13": {
+   "category": "門窗及外牆工程",
+   "title": "造型鋁格柵工程施工自主檢查表",
+   "sub": "造型鋁格柵工程",
+   "items": [
+    [
+     "地面雜物整理、準備支撐架",
+     "不得損傷"
+    ],
+    [
+     "依據施工圖座標放樣安裝基礎螺栓定位",
+     "相鄰兩基礎面高程差3mm以下。"
+    ],
+    [
+     "剪力釘",
+     "3-19ψ*100、1排 @300mm"
+    ],
+    [
+     "豎線格柵間距",
+     "垂直@1500mm"
+    ],
+    [
+     "膜厚",
+     "30μ±3μ"
+    ],
+    [
+     "製品安裝",
+     "牢固安全"
+    ],
+    [
+     "完成面清理",
+     "完成後應立即將其表面清理乾淨補漆。"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công lam nhôm trang trí",
+    "sub": "Công tác lam nhôm trang trí",
+    "items": [
+     [
+      "Dọn dẹp vật lạ trên mặt đất, chuẩn bị giá đỡ",
+      "Không được làm hư hại"
+     ],
+     [
+      "Định vị bu lông móng theo tọa độ bản vẽ thi công",
+      "Chênh lệch cao độ giữa 2 mặt móng liền kề từ 3mm trở xuống."
+     ],
+     [
+      "Đinh chống cắt",
+      "3-19ψ*100, 1 hàng @300mm"
+     ],
+     [
+      "Khoảng cách lam đứng",
+      "Đứng @1500mm"
+     ],
+     [
+      "Chiều dày lớp phủ",
+      "30μ±3μ"
+     ],
+     [
+      "Lắp đặt sản phẩm",
+      "Chắc chắn, an toàn"
+     ],
+     [
+      "Vệ sinh bề mặt hoàn thiện",
+      "Sau khi hoàn thành phải lập tức vệ sinh sạch bề mặt và sơn dặm."
+     ]
+    ]
+   },
+   "hold": [
+    1
+   ],
+   "en": {
+    "title": "Decorative Aluminum Louvers — Self-Inspection",
+    "sub": "Decorative Aluminum Louvers",
+    "items": [
+     [
+      "Clear ground debris; prepare support frames",
+      "No damage"
+     ],
+     [
+      "Set out anchor bolts per shop drawing coordinates",
+      "Elevation difference between adjacent bases 3 mm or less"
+     ],
+     [
+      "Shear studs",
+      "3-Ø19 × 100, 1 row @ 300 mm"
+     ],
+     [
+      "Spacing of vertical louver fins",
+      "Vertical @ 1500 mm"
+     ],
+     [
+      "Coating film thickness",
+      "30 μm ± 3 μm"
+     ],
+     [
+      "Installation",
+      "Secure and safe"
+     ],
+     [
+      "Cleaning of finished surface",
+      "Clean surfaces immediately after completion and touch up paint"
+     ]
+    ]
+   }
+  },
+  "14": {
+   "category": "假設及基礎工程",
+   "title": "施工架搭設工程施工自主檢查表",
+   "sub": "施工架搭設工程",
+   "items": [
+    [
+     "施工架內外側是否設置交叉拉桿及下拉桿",
+     "設置交叉拉桿及下拉桿"
+    ],
+    [
+     "工作台是否鋪滿密接之板料",
+     "鋪滿密接之板料"
+    ],
+    [
+     "施工架與構造物間之開口超過20公分是否設置安全網或補助板料",
+     "設置安全網、補助板料"
+    ],
+    [
+     "是否設置安全上下設備",
+     "30m內須設置1支安全上下設備"
+    ],
+    [
+     "板料是否設金屬扣鎖及防脫落鉤或以鐵絲固定",
+     "設金屬扣鎖或以鐵絲固定"
+    ],
+    [
+     "施工架兩端立架及轉角處是否設置護欄",
+     "設置護欄"
+    ],
+    [
+     "是否設置安全母索",
+     "有設置安全母索"
+    ],
+    [
+     "壁拉桿",
+     "垂直：@5.5m\n水平：@7.5m"
+    ],
+    [
+     "施工架之材料不得有顯著之損壞、變形或腐蝕",
+     "不得有顯著之損壞、變形或腐蝕"
+    ],
+    [
+     "施工架上載重限制是否於明顯易見處明確標示",
+     "明確標示"
+    ],
+    [
+     "基礎地面是否平整、夯實緊密且架是否設置可調型基腳座鈑",
+     "平整、夯實緊密、設置可調型基腳座鈑"
+    ],
+    [
+     "施工架構件之連接部份是否以插銷(腳柱接頭)等金屬附屬配件確實連接固定",
+     "確實連接固定"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công lắp dựng giàn giáo",
+    "sub": "Công tác lắp dựng giàn giáo",
+    "items": [
+     [
+      "Mặt trong và mặt ngoài giàn giáo có lắp thanh giằng chéo và thanh giằng dưới không",
+      "Có lắp thanh giằng chéo và thanh giằng dưới"
+     ],
+     [
+      "Sàn thao tác có lát kín bằng ván liền khít không",
+      "Lát kín bằng ván liền khít"
+     ],
+     [
+      "Khe hở giữa giàn giáo và công trình vượt quá 20cm có lắp lưới an toàn hoặc ván phụ không",
+      "Có lắp lưới an toàn, ván phụ"
+     ],
+     [
+      "Có lắp thiết bị lên xuống an toàn không",
+      "Trong phạm vi 30m phải có 1 lối lên xuống an toàn"
+     ],
+     [
+      "Ván sàn có khóa kim loại và móc chống tuột hoặc buộc dây thép không",
+      "Có khóa kim loại hoặc buộc bằng dây thép"
+     ],
+     [
+      "Hai đầu khung giàn và các góc có lắp lan can bảo vệ không",
+      "Có lắp lan can bảo vệ"
+     ],
+     [
+      "Có lắp dây cứu sinh chính không",
+      "Có lắp dây cứu sinh chính"
+     ],
+     [
+      "Thanh neo tường",
+      "Đứng: @5,5m\nNgang: @7,5m"
+     ],
+     [
+      "Vật liệu giàn giáo không được hư hỏng, biến dạng hoặc ăn mòn rõ rệt",
+      "Không được hư hỏng, biến dạng hoặc ăn mòn rõ rệt"
+     ],
+     [
+      "Giới hạn tải trọng trên giàn giáo có ghi rõ ở nơi dễ thấy không",
+      "Ghi rõ ràng"
+     ],
+     [
+      "Nền móng có phẳng, đầm chặt và chân giàn có đế điều chỉnh không",
+      "Phẳng, đầm chặt, có đế chân điều chỉnh"
+     ],
+     [
+      "Các mối nối cấu kiện giàn giáo có liên kết chắc chắn bằng chốt (khớp nối chân) và phụ kiện kim loại không",
+      "Liên kết cố định chắc chắn"
+     ]
+    ]
+   },
+   "safety": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "en": {
+    "title": "Scaffolding Erection — Self-Inspection",
+    "sub": "Scaffolding Erection",
+    "items": [
+     [
+      "Cross bracing and lower bracing installed on inner and outer sides of scaffold",
+      "Cross bracing and lower bracing installed"
+     ],
+     [
+      "Working platforms fully planked with tight-fitting planks",
+      "Fully planked, tight-fitting"
+     ],
+     [
+      "Safety net or filler planks installed where the gap between scaffold and structure exceeds 20 cm",
+      "Safety net or filler planks installed"
+     ],
+     [
+      "Safe access (ladders or stair towers) provided",
+      "At least 1 access point within every 30 m"
+     ],
+     [
+      "Planks secured with metal locking clips and anti-dislodgement hooks, or tied with wire",
+      "Metal locking clips installed or tied with wire"
+     ],
+     [
+      "Guardrails installed at scaffold end frames and corners",
+      "Guardrails installed"
+     ],
+     [
+      "Lifeline installed",
+      "Lifeline installed"
+     ],
+     [
+      "Wall ties (tie-ins)",
+      "Vertical: @ 5.5 m\nHorizontal: @ 7.5 m"
+     ],
+     [
+      "Scaffold materials free of significant damage, deformation or corrosion",
+      "No significant damage, deformation or corrosion"
+     ],
+     [
+      "Load limit clearly posted in a conspicuous place on the scaffold",
+      "Clearly posted"
+     ],
+     [
+      "Ground level and well compacted; adjustable base plates (screw jacks) installed",
+      "Level, well compacted; adjustable base plates installed"
+     ],
+     [
+      "Scaffold components securely connected with coupling pins (frame joint pins) and other metal fittings",
+      "Securely connected"
+     ]
+    ]
+   }
+  },
+  "15": {
+   "category": "裝修工程",
+   "title": "暗架矽酸鈣天花板工程施工自主檢查表",
+   "sub": "暗架矽酸鈣天花板工程",
+   "items": [
+    [
+     "材料外觀",
+     "表面平整，水平容許誤差±5mm/1m"
+    ],
+    [
+     "材料外觀",
+     "色澤一致"
+    ],
+    [
+     "材料外觀",
+     "無污穢及破損"
+    ],
+    [
+     "材料規格",
+     "依設計圖說"
+    ],
+    [
+     "材料規格",
+     "防火等級：CNS 14705 測試應屬耐燃之一級材料。"
+    ],
+    [
+     "材料規格",
+     "噪音遞減係數（NRC）：0.3，CNS 9056"
+    ],
+    [
+     "吊架裝設",
+     "吊架固定穩固無側移"
+    ],
+    [
+     "吊架裝設",
+     "無變形陷落現象"
+    ],
+    [
+     "吊架裝設",
+     "感應器、出風口固定良好無歪斜鬆動"
+    ],
+    [
+     "接縫處理",
+     "與柱、牆交接處無明顯縫隙，收邊處理良好"
+    ],
+    [
+     "接縫處理",
+     "板面與吊架緊貼無明顯縫隙"
+    ],
+    [
+     "接縫處理",
+     "燈具接縫處處理良好"
+    ],
+    [
+     "完成面",
+     "懸吊系統任何構件之撓度，不得大於跨度之1/360"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công trần tấm canxi silicat khung chìm",
+    "sub": "Công tác trần tấm canxi silicat khung chìm",
+    "items": [
+     [
+      "Ngoại quan vật liệu",
+      "Bề mặt phẳng, sai số ngang cho phép ±5mm/1m"
+     ],
+     [
+      "Ngoại quan vật liệu",
+      "Màu sắc đồng nhất"
+     ],
+     [
+      "Ngoại quan vật liệu",
+      "Không bẩn, không hư hỏng"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Theo bản vẽ thiết kế"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Cấp chống cháy: thử nghiệm theo CNS 14705 phải là vật liệu chống cháy cấp 1."
+     ],
+     [
+      "Quy cách vật liệu",
+      "Hệ số giảm ồn (NRC): 0,3, CNS 9056"
+     ],
+     [
+      "Lắp đặt ty treo",
+      "Ty treo cố định chắc chắn, không xê dịch ngang"
+     ],
+     [
+      "Lắp đặt ty treo",
+      "Không bị biến dạng, võng sụt"
+     ],
+     [
+      "Lắp đặt ty treo",
+      "Đầu báo, miệng gió cố định tốt, không lệch, không lỏng"
+     ],
+     [
+      "Xử lý mối nối",
+      "Chỗ tiếp giáp với cột, tường không có khe hở rõ rệt, xử lý viền tốt"
+     ],
+     [
+      "Xử lý mối nối",
+      "Tấm trần áp sát khung treo, không có khe hở rõ rệt"
+     ],
+     [
+      "Xử lý mối nối",
+      "Mối nối tại đèn được xử lý tốt"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Độ võng của bất kỳ cấu kiện nào trong hệ treo không được lớn hơn 1/360 nhịp"
+     ]
+    ]
+   },
+   "hold": [
+    6
+   ],
+   "en": {
+    "title": "Concealed-Grid Calcium Silicate Ceiling — Self-Inspection",
+    "sub": "Concealed-Grid Calcium Silicate Ceiling",
+    "items": [
+     [
+      "Material appearance",
+      "Surface flat; level tolerance ±5 mm per 1 m"
+     ],
+     [
+      "Material appearance",
+      "Uniform color"
+     ],
+     [
+      "Material appearance",
+      "No stains or damage"
+     ],
+     [
+      "Material specifications",
+      "Per design drawings"
+     ],
+     [
+      "Material specifications",
+      "Fire rating: Class 1 non-combustible (fire-retardant) material when tested to CNS 14705."
+     ],
+     [
+      "Material specifications",
+      "Noise reduction coefficient (NRC): 0.3, CNS 9056"
+     ],
+     [
+      "Hanger installation",
+      "Hangers firmly fixed, no lateral movement"
+     ],
+     [
+      "Hanger installation",
+      "No deformation or sagging"
+     ],
+     [
+      "Hanger installation",
+      "Sensors and air diffusers securely fixed, not tilted or loose"
+     ],
+     [
+      "Joint treatment",
+      "No visible gaps where ceiling meets columns and walls; edge trim well finished"
+     ],
+     [
+      "Joint treatment",
+      "Boards fit tightly against the grid, no visible gaps"
+     ],
+     [
+      "Joint treatment",
+      "Joints around light fixtures well finished"
+     ],
+     [
+      "Finished surface",
+      "Deflection of any suspension component not more than 1/360 of span"
+     ]
+    ]
+   }
+  },
+  "16": {
+   "category": "裝修工程",
+   "title": "輕隔間工程施工自主檢查表-1",
+   "sub": "輕隔間工程",
+   "items": [
+    [
+     "材料外觀",
+     "無破損變形"
+    ],
+    [
+     "材料規格",
+     "厚度12.5mm±5%"
+    ],
+    [
+     "材料規格",
+     "符合耐燃一級標準並通過綠建材標章"
+    ],
+    [
+     "材料規格",
+     "防火時效一小時證明"
+    ],
+    [
+     "C型立柱間距",
+     "@406mm"
+    ],
+    [
+     "加強橫撑間距",
+     "@1200mm"
+    ],
+    [
+     "隔間牆管線開孔補強",
+     "補強上槽鐵及立柱"
+    ],
+    [
+     "吊櫃、衛生器具補強鐵片",
+     "鋼板10cm×1.2mm"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công vách ngăn nhẹ -1",
+    "sub": "Công tác vách ngăn nhẹ",
+    "items": [
+     [
+      "Ngoại quan vật liệu",
+      "Không hư hỏng, không biến dạng"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Chiều dày 12,5mm ±5%"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Đạt tiêu chuẩn chống cháy cấp 1 và có nhãn vật liệu xây dựng xanh"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Có chứng nhận chịu lửa 1 giờ"
+     ],
+     [
+      "Khoảng cách thanh đứng chữ C",
+      "@406mm"
+     ],
+     [
+      "Khoảng cách thanh giằng ngang gia cường",
+      "@1200mm"
+     ],
+     [
+      "Gia cường lỗ mở đường ống trên vách ngăn",
+      "Gia cường bằng thanh U trên và thanh đứng"
+     ],
+     [
+      "Bản thép gia cường cho tủ treo, thiết bị vệ sinh",
+      "Thép tấm 10cm × 1,2mm"
+     ]
+    ]
+   },
+   "hold": [
+    6,
+    7
+   ],
+   "en": {
+    "title": "Drywall Partition (1) — Self-Inspection",
+    "sub": "Drywall Partition (1)",
+    "items": [
+     [
+      "Material appearance",
+      "No damage or deformation"
+     ],
+     [
+      "Material specifications",
+      "Thickness 12.5 mm ±5%"
+     ],
+     [
+      "Material specifications",
+      "Class 1 non-combustible and certified Green Building Material"
+     ],
+     [
+      "Material specifications",
+      "1-hour fire resistance certificate"
+     ],
+     [
+      "C-stud spacing",
+      "@ 406 mm"
+     ],
+     [
+      "Spacing of horizontal bracing (noggings)",
+      "@ 1200 mm"
+     ],
+     [
+      "Reinforcement at service openings in partitions",
+      "Reinforce with top track and studs"
+     ],
+     [
+      "Steel backing plates for wall cabinets and sanitary fixtures",
+      "Steel plate 10 cm × 1.2 mm"
+     ]
+    ]
+   }
+  },
+  "17": {
+   "category": "裝修工程",
+   "title": "輕隔間工程施工自主檢查表-2",
+   "sub": "輕隔間工程",
+   "items": [
+    [
+     "批土施工",
+     "板面螺絲間距垂直@30cm，水平@40.6cm"
+    ],
+    [
+     "批土施工",
+     "第一道以彈性補土打底，再貼上玻纖帶以刮刀貼平，在於上方塗抹彈性補土"
+    ],
+    [
+     "批土施工",
+     "第一道彈性補土完全乾後，批第二道"
+    ],
+    [
+     "批土施工",
+     "第二道彈性補土完全乾後，批第三道石膏土"
+    ],
+    [
+     "批土施工",
+     "螺絲釘孔及灌漿孔也同樣批土"
+    ],
+    [
+     "接縫處理",
+     "板縫間隙3～5mm"
+    ],
+    [
+     "接縫處理",
+     "牆面陽角使用金屬護角，並批土"
+    ],
+    [
+     "完成面",
+     "須平整無污染"
+    ],
+    [
+     "完成面",
+     "垂直度偏差需小於1cm"
+    ],
+    [
+     "完成面",
+     "板面凹凸：60cm內不得大於3mm"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công vách ngăn nhẹ -2",
+    "sub": "Công tác vách ngăn nhẹ",
+    "items": [
+     [
+      "Thi công trét bả",
+      "Khoảng cách vít trên mặt tấm: đứng @30cm, ngang @40,6cm"
+     ],
+     [
+      "Thi công trét bả",
+      "Lớp thứ nhất lót bằng bột bả đàn hồi, dán băng lưới sợi thủy tinh rồi miết phẳng bằng bay, sau đó phủ bột bả đàn hồi lên trên"
+     ],
+     [
+      "Thi công trét bả",
+      "Sau khi lớp bả đàn hồi thứ nhất khô hoàn toàn, bả lớp thứ hai"
+     ],
+     [
+      "Thi công trét bả",
+      "Sau khi lớp bả đàn hồi thứ hai khô hoàn toàn, bả lớp thứ ba bằng bột thạch cao"
+     ],
+     [
+      "Thi công trét bả",
+      "Lỗ vít và lỗ bơm vữa cũng phải trét bả tương tự"
+     ],
+     [
+      "Xử lý mối nối",
+      "Khe hở giữa các tấm 3～5mm"
+     ],
+     [
+      "Xử lý mối nối",
+      "Góc lồi của tường dùng nẹp góc kim loại và trét bả"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Phải phẳng, không bị bẩn"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Sai lệch độ thẳng đứng phải nhỏ hơn 1cm"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Độ lồi lõm mặt tấm: trong 60cm không được lớn hơn 3mm"
+     ]
+    ]
+   },
+   "en": {
+    "title": "Drywall Partition (2) — Self-Inspection",
+    "sub": "Drywall Partition (2)",
+    "items": [
+     [
+      "Joint compound application",
+      "Screw spacing on boards: vertical @ 30 cm, horizontal @ 40.6 cm"
+     ],
+     [
+      "Joint compound application",
+      "First coat of flexible filler, embed fiberglass tape with a knife, then apply flexible filler over it"
+     ],
+     [
+      "Joint compound application",
+      "Apply second coat after the first coat of flexible filler is completely dry"
+     ],
+     [
+      "Joint compound application",
+      "Apply third coat (gypsum compound) after the second coat is completely dry"
+     ],
+     [
+      "Joint compound application",
+      "Screw holes and grout holes also filled"
+     ],
+     [
+      "Joint treatment",
+      "Gap between boards 3–5 mm"
+     ],
+     [
+      "Joint treatment",
+      "Metal corner beads at external corners, then finished with compound"
+     ],
+     [
+      "Finished surface",
+      "Flat and free of stains"
+     ],
+     [
+      "Finished surface",
+      "Plumbness deviation less than 1 cm"
+     ],
+     [
+      "Finished surface",
+      "Surface irregularity: not more than 3 mm within 60 cm"
+     ]
+    ]
+   }
+  },
+  "18": {
+   "category": "門窗及外牆工程",
+   "title": "清玻璃工程施工自主檢查表",
+   "sub": "清玻璃工程",
+   "items": [
+    [
+     "材料外觀",
+     "尺寸依設計圖說"
+    ],
+    [
+     "材料外觀",
+     "不可有明顯氣泡"
+    ],
+    [
+     "材料規格",
+     "厚度：詳設計圖說"
+    ],
+    [
+     "材料規格",
+     "顏色：依設計圖說"
+    ],
+    [
+     "材料規格",
+     "玻璃組合：單片或膠合"
+    ],
+    [
+     "材料規格",
+     "可視透光度：89％～91％"
+    ],
+    [
+     "安裝",
+     "將聚氯丁合成橡膠墊塊置於玻璃片底部1/4長度位置"
+    ],
+    [
+     "安裝",
+     "墊塊使玻璃與框架距離至少1.5mm以上"
+    ],
+    [
+     "安裝",
+     "須在氣溫高於5，且安裝前24小時內預測不下雨天氣完工"
+    ],
+    [
+     "完成面",
+     "玻璃板如有明顯損耗斑點、扭曲、波紋時，應將換新"
+    ],
+    [
+     "完成面",
+     "驗收前須徹底清除污漬、油漆、粉刷或其他有礙觀瞻之物，並擦拭乾淨"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công kính trong",
+    "sub": "Công tác kính trong",
+    "items": [
+     [
+      "Ngoại quan vật liệu",
+      "Kích thước theo bản vẽ thiết kế"
+     ],
+     [
+      "Ngoại quan vật liệu",
+      "Không được có bọt khí rõ rệt"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Chiều dày: xem bản vẽ thiết kế"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Màu sắc: theo bản vẽ thiết kế"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Cấu tạo kính: kính đơn hoặc kính dán"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Độ truyền sáng khả kiến: 89％～91％"
+     ],
+     [
+      "Lắp đặt",
+      "Đặt miếng đệm cao su tổng hợp polychloroprene tại vị trí 1/4 chiều dài đáy tấm kính"
+     ],
+     [
+      "Lắp đặt",
+      "Miếng đệm giữ cho kính cách khung ít nhất 1,5mm trở lên"
+     ],
+     [
+      "Lắp đặt",
+      "Phải hoàn thành khi nhiệt độ trên 5 độ và dự báo không mưa trong 24 giờ trước khi lắp đặt"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Tấm kính nếu có vết hư hao, cong vênh, gợn sóng rõ rệt phải thay mới"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Trước khi nghiệm thu phải làm sạch hoàn toàn vết bẩn, sơn, vữa trát hoặc các vật gây mất mỹ quan khác, và lau sạch"
+     ]
+    ]
+   },
+   "en": {
+    "title": "Clear Glass Glazing — Self-Inspection",
+    "sub": "Clear Glass Glazing",
+    "items": [
+     [
+      "Material appearance",
+      "Dimensions per design drawings"
+     ],
+     [
+      "Material appearance",
+      "No visible bubbles"
+     ],
+     [
+      "Material specifications",
+      "Thickness: see design drawings"
+     ],
+     [
+      "Material specifications",
+      "Color: per design drawings"
+     ],
+     [
+      "Material specifications",
+      "Glass make-up: monolithic or laminated"
+     ],
+     [
+      "Material specifications",
+      "Visible light transmittance: 89%–91%"
+     ],
+     [
+      "Installation",
+      "Neoprene setting blocks placed at the quarter points of the glass bottom edge"
+     ],
+     [
+      "Installation",
+      "Setting blocks keep at least 1.5 mm clearance between glass and frame"
+     ],
+     [
+      "Installation",
+      "Install when temperature is above 5 °C and no rain is forecast within 24 hours"
+     ],
+     [
+      "Finished surface",
+      "Replace glass with visible defects, spots, distortion or waviness"
+     ],
+     [
+      "Finished surface",
+      "Before acceptance, thoroughly remove stains, paint, plaster and other unsightly matter, and wipe clean"
+     ]
+    ]
+   }
+  },
+  "19": {
+   "category": "裝修工程",
+   "title": "抿石子工程施工自主檢查表",
+   "sub": "抿石子工程",
+   "items": [
+    [
+     "材料外觀",
+     "已進行選樣選色，並依選定之顏色施作"
+    ],
+    [
+     "分割縫規劃",
+     "依核定之施工圖放樣"
+    ],
+    [
+     "表面清潔",
+     "施工前有先潤濕，清潔雜物及粉塵"
+    ],
+    [
+     "色澤",
+     "色澤一致，無明顯色差"
+    ],
+    [
+     "露石均勻",
+     "無過禿或過密區域"
+    ],
+    [
+     "空鼓檢查",
+     "無空鼓現象"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công trát đá rửa",
+    "sub": "Công tác trát đá rửa",
+    "items": [
+     [
+      "Ngoại quan vật liệu",
+      "Đã chọn mẫu, chọn màu và thi công theo màu đã chọn"
+     ],
+     [
+      "Bố trí đường ron phân chia",
+      "Định vị theo bản vẽ thi công đã duyệt"
+     ],
+     [
+      "Vệ sinh bề mặt",
+      "Trước khi thi công đã làm ẩm, làm sạch vật lạ và bụi"
+     ],
+     [
+      "Màu sắc",
+      "Màu sắc đồng nhất, không chênh lệch màu rõ rệt"
+     ],
+     [
+      "Độ lộ đá đều",
+      "Không có vùng quá thưa hoặc quá dày"
+     ],
+     [
+      "Kiểm tra bộp rỗng",
+      "Không có hiện tượng bộp rỗng"
+     ]
+    ]
+   },
+   "hold": [
+    0
+   ],
+   "en": {
+    "title": "Washed Pebble (Exposed Aggregate) Finish — Self-Inspection",
+    "sub": "Washed Pebble (Exposed Aggregate) Finish",
+    "items": [
+     [
+      "Material appearance",
+      "Samples and colors selected; applied in the selected color"
+     ],
+     [
+      "Control joint layout",
+      "Set out per approved shop drawings"
+     ],
+     [
+      "Surface cleaning",
+      "Substrate dampened and cleaned of debris and dust before work"
+     ],
+     [
+      "Color",
+      "Uniform color, no visible color difference"
+     ],
+     [
+      "Even aggregate exposure",
+      "No areas too sparse or too dense"
+     ],
+     [
+      "Hollowness (debonding) check",
+      "No hollow areas"
+     ]
+    ]
+   }
+  },
+  "20": {
+   "category": "裝修工程",
+   "title": "磁磚工程施工自主檢查表",
+   "sub": "磁磚工程",
+   "items": [
+    [
+     "施工圖製作",
+     "已審核完成"
+    ],
+    [
+     "材料外觀",
+     "同一批號無明顯之色差"
+    ],
+    [
+     "材料規格",
+     "尺寸與設計相符"
+    ],
+    [
+     "鋪貼",
+     "外牆打底水泥砂漿及填縫建議使用防水劑或1：2防水砂漿打底"
+    ],
+    [
+     "鋪貼",
+     "平整、正直"
+    ],
+    [
+     "鋪貼",
+     "裁切面磚不足1塊者建議不小於半塊"
+    ],
+    [
+     "鋪貼",
+     "面磚裁切之切口平順整齊"
+    ],
+    [
+     "嵌縫處理",
+     "寬度不得小於3mm或大於12mm"
+    ],
+    [
+     "嵌縫處理",
+     "瓷磚面應清洗"
+    ],
+    [
+     "完成面",
+     "填縫在48小時內應禁止踩踏"
+    ],
+    [
+     "完成面",
+     "應保持乾淨，避免裂紋、缺口、破損、空隙或其他缺點"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công ốp lát gạch",
+    "sub": "Công tác ốp lát gạch",
+    "items": [
+     [
+      "Lập bản vẽ thi công",
+      "Đã duyệt xong"
+     ],
+     [
+      "Ngoại quan vật liệu",
+      "Cùng số lô không có chênh lệch màu rõ rệt"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Kích thước phù hợp với thiết kế"
+     ],
+     [
+      "Ốp lát",
+      "Vữa xi măng lót và chít mạch tường ngoài nên dùng phụ gia chống thấm, hoặc lót bằng vữa chống thấm 1:2"
+     ],
+     [
+      "Ốp lát",
+      "Phẳng, ngay thẳng"
+     ],
+     [
+      "Ốp lát",
+      "Viên gạch cắt không đủ 1 viên thì nên không nhỏ hơn nửa viên"
+     ],
+     [
+      "Ốp lát",
+      "Vết cắt gạch phẳng, gọn"
+     ],
+     [
+      "Xử lý chít mạch",
+      "Chiều rộng không được nhỏ hơn 3mm hoặc lớn hơn 12mm"
+     ],
+     [
+      "Xử lý chít mạch",
+      "Phải rửa sạch mặt gạch"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Cấm giẫm lên trong vòng 48 giờ sau khi chít mạch"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Phải giữ sạch, tránh nứt, mẻ, vỡ, rỗng hoặc các khuyết tật khác"
+     ]
+    ]
+   },
+   "hold": [
+    0
+   ],
+   "en": {
+    "title": "Tiling — Self-Inspection",
+    "sub": "Tiling",
+    "items": [
+     [
+      "Shop drawings",
+      "Reviewed and approved"
+     ],
+     [
+      "Material appearance",
+      "No visible color difference within the same batch"
+     ],
+     [
+      "Material specifications",
+      "Dimensions as designed"
+     ],
+     [
+      "Tile setting",
+      "For exterior walls, use waterproofing admixture or 1:2 waterproof mortar for the base coat and grout"
+     ],
+     [
+      "Tile setting",
+      "Flat and straight"
+     ],
+     [
+      "Tile setting",
+      "Cut tiles should preferably be not less than half a tile"
+     ],
+     [
+      "Tile setting",
+      "Cut edges smooth and neat"
+     ],
+     [
+      "Grouting",
+      "Joint width not less than 3 mm or more than 12 mm"
+     ],
+     [
+      "Grouting",
+      "Tile surfaces cleaned"
+     ],
+     [
+      "Finished surface",
+      "No foot traffic within 48 hours after grouting"
+     ],
+     [
+      "Finished surface",
+      "Keep clean; no cracks, chips, breakage, voids or other defects"
+     ]
+    ]
+   }
+  },
+  "21": {
+   "category": "裝修工程",
+   "title": "高壓磚工程施工自主檢查表",
+   "sub": "高壓磚工程",
+   "items": [
+    [
+     "施工圖製作",
+     "施工圖已審核完成"
+    ],
+    [
+     "材料外觀",
+     "是否破損"
+    ],
+    [
+     "材料尺寸",
+     "尺寸依設計圖說"
+    ],
+    [
+     "底層",
+     "土壤夯實度達85%以上"
+    ],
+    [
+     "鋪設",
+     "切割單元不得缺角破損"
+    ],
+    [
+     "鋪設",
+     "襯墊砂鋪設前厚度約3cm"
+    ],
+    [
+     "接縫處理",
+     "應將多餘之填縫砂清除"
+    ],
+    [
+     "平整度",
+     "3m長度小於5mm"
+    ],
+    [
+     "完成面",
+     "應立即清理鋪面表面"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công gạch block lát nền",
+    "sub": "Công tác gạch block lát nền",
+    "items": [
+     [
+      "Lập bản vẽ thi công",
+      "Bản vẽ thi công đã được duyệt xong"
+     ],
+     [
+      "Ngoại quan vật liệu",
+      "Có bị hư hỏng không"
+     ],
+     [
+      "Kích thước vật liệu",
+      "Kích thước theo bản vẽ thiết kế"
+     ],
+     [
+      "Lớp nền",
+      "Độ đầm chặt đất đạt 85% trở lên"
+     ],
+     [
+      "Lát gạch",
+      "Viên gạch cắt không được sứt góc, hư hỏng"
+     ],
+     [
+      "Lát gạch",
+      "Chiều dày lớp cát lót trước khi lát khoảng 3cm"
+     ],
+     [
+      "Xử lý mạch",
+      "Phải dọn sạch cát chèn mạch thừa"
+     ],
+     [
+      "Độ phẳng",
+      "Trên chiều dài 3m nhỏ hơn 5mm"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Phải lập tức vệ sinh bề mặt lát"
+     ]
+    ]
+   },
+   "hold": [
+    3
+   ],
+   "en": {
+    "title": "Interlocking Pavers — Self-Inspection",
+    "sub": "Interlocking Pavers",
+    "items": [
+     [
+      "Shop drawings",
+      "Shop drawings reviewed and approved"
+     ],
+     [
+      "Material appearance",
+      "Check for damage"
+     ],
+     [
+      "Material dimensions",
+      "Dimensions per design drawings"
+     ],
+     [
+      "Base layer",
+      "Soil compaction 85% or more"
+     ],
+     [
+      "Laying",
+      "Cut units free of chipped corners or damage"
+     ],
+     [
+      "Laying",
+      "Bedding sand approx. 3 cm thick before laying"
+     ],
+     [
+      "Joint treatment",
+      "Remove excess joint sand"
+     ],
+     [
+      "Flatness",
+      "Less than 5 mm over 3 m"
+     ],
+     [
+      "Finished surface",
+      "Clean paving surface immediately"
+     ]
+    ]
+   }
+  },
+  "22": {
+   "category": "裝修工程",
+   "title": "PVC踢腳板工程施工自主檢查表",
+   "sub": "PVC踢腳板工程",
+   "items": [
+    [
+     "材料外觀",
+     "是否破損"
+    ],
+    [
+     "材料高度",
+     "10cm±0.5cm(以選材為基準)"
+    ],
+    [
+     "材料厚度",
+     "厚度4±1mm(以選材為基準)"
+    ],
+    [
+     "材料特性",
+     "防火性：不自燃，不助燃"
+    ],
+    [
+     "安裝",
+     "內角、外角轉角部分，不可切斷，需一體連成型"
+    ],
+    [
+     "安裝",
+     "每隔約20cm，以無頭鋼釘固定"
+    ],
+    [
+     "安裝",
+     "不得產生鬆動及凹洞現象"
+    ],
+    [
+     "接縫處理",
+     "不可有明顯縫隙"
+    ],
+    [
+     "接縫處理",
+     "不可鬆動"
+    ],
+    [
+     "完成面",
+     "完工後須清潔乾淨"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công len chân tường PVC",
+    "sub": "Công tác len chân tường PVC",
+    "items": [
+     [
+      "Ngoại quan vật liệu",
+      "Có bị hư hỏng không"
+     ],
+     [
+      "Chiều cao vật liệu",
+      "10cm ±0,5cm (theo vật liệu đã chọn)"
+     ],
+     [
+      "Chiều dày vật liệu",
+      "Chiều dày 4±1mm (theo vật liệu đã chọn)"
+     ],
+     [
+      "Đặc tính vật liệu",
+      "Chống cháy: không tự cháy, không duy trì cháy"
+     ],
+     [
+      "Lắp đặt",
+      "Phần góc trong, góc ngoài không được cắt rời, phải liền một khối"
+     ],
+     [
+      "Lắp đặt",
+      "Khoảng mỗi 20cm cố định bằng đinh thép không mũ"
+     ],
+     [
+      "Lắp đặt",
+      "Không được lỏng lẻo hoặc lõm"
+     ],
+     [
+      "Xử lý mối nối",
+      "Không được có khe hở rõ rệt"
+     ],
+     [
+      "Xử lý mối nối",
+      "Không được lỏng lẻo"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Sau khi hoàn thành phải vệ sinh sạch sẽ"
+     ]
+    ]
+   },
+   "en": {
+    "title": "PVC Skirting — Self-Inspection",
+    "sub": "PVC Skirting",
+    "items": [
+     [
+      "Material appearance",
+      "Check for damage"
+     ],
+     [
+      "Material height",
+      "10 cm ±0.5 cm (based on selected product)"
+     ],
+     [
+      "Material thickness",
+      "4 ±1 mm (based on selected product)"
+     ],
+     [
+      "Material properties",
+      "Fire performance: non-combustible, does not support combustion"
+     ],
+     [
+      "Installation",
+      "Inside and outside corners formed in one piece, not cut"
+     ],
+     [
+      "Installation",
+      "Fixed with headless steel nails approx. every 20 cm"
+     ],
+     [
+      "Installation",
+      "No loosening or dents"
+     ],
+     [
+      "Joint treatment",
+      "No visible gaps"
+     ],
+     [
+      "Joint treatment",
+      "Not loose"
+     ],
+     [
+      "Finished surface",
+      "Clean after completion"
+     ]
+    ]
+   }
+  },
+  "23": {
+   "category": "假設及基礎工程",
+   "title": "鋼軌樁工程施工自主檢查表",
+   "sub": "鋼軌樁工程",
+   "items": [
+    [
+     "基地高程基準",
+     "工區內找的到基準線"
+    ],
+    [
+     "材料堆置區及重機械行進路線",
+     "不妨礙其他工項進行"
+    ],
+    [
+     "鋼軌樁材料進場（規格）",
+     "依施工圖規格：____ mm（高×寬，各工地自行填寫）"
+    ],
+    [
+     "鋼軌樁材料長度",
+     "L=12M"
+    ],
+    [
+     "鋼軌樁點位放樣（平面X、Y向依施工圖核對）",
+     "誤差≦10cm"
+    ],
+    [
+     "鋼軌豎立",
+     "@40CM，誤差≦10cm"
+    ],
+    [
+     "垂直度",
+     "因地質不同而異向基地外傾斜\n不得傾斜入結構體內"
+    ],
+    [
+     "現場樁頂高程齊平",
+     "誤差50mm以內(可順利拔樁為原則)"
+    ],
+    [
+     "鋼軌樁打設完成",
+     "符合圖說"
+    ],
+    [
+     "露明部分",
+     "平整無變形"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cọc ray thép",
+    "sub": "Công tác cọc ray thép",
+    "items": [
+     [
+      "Mốc cao độ chuẩn của công trường",
+      "Tìm được đường chuẩn trong khu vực thi công"
+     ],
+     [
+      "Khu vực tập kết vật liệu và tuyến di chuyển của máy móc hạng nặng",
+      "Không cản trở các hạng mục khác"
+     ],
+     [
+      "Vật liệu cọc ray thép nhập công trường (quy cách)",
+      "Theo quy cách bản vẽ thi công: ____ mm (cao×rộng, mỗi công trường tự điền)"
+     ],
+     [
+      "Chiều dài vật liệu cọc ray thép",
+      "L=12M"
+     ],
+     [
+      "Định vị điểm cọc ray thép (đối chiếu phương X, Y trên mặt bằng với bản vẽ thi công)",
+      "Sai số ≦ 10cm"
+     ],
+     [
+      "Dựng ray thép",
+      "@40CM, sai số ≦ 10cm"
+     ],
+     [
+      "Độ thẳng đứng",
+      "Thay đổi tùy địa chất, nghiêng ra phía ngoài khu đất\nKhông được nghiêng vào trong kết cấu"
+     ],
+     [
+      "Cao độ đầu cọc tại hiện trường bằng nhau",
+      "Sai số trong phạm vi 50mm (nguyên tắc là nhổ cọc thuận lợi)"
+     ],
+     [
+      "Hoàn thành đóng cọc ray thép",
+      "Đúng bản vẽ"
+     ],
+     [
+      "Phần lộ ra ngoài",
+      "Phẳng, không biến dạng"
+     ]
+    ]
+   },
+   "hold": [
+    4,
+    6
+   ],
+   "safety": [
+    1
+   ],
+   "en": {
+    "title": "Steel Rail Piles — Self-Inspection",
+    "sub": "Steel Rail Piles",
+    "items": [
+     [
+      "Site elevation benchmark",
+      "Reference lines can be found within the work area"
+     ],
+     [
+      "Material storage area and heavy equipment routes",
+      "Do not obstruct other work"
+     ],
+     [
+      "Steel rail pile delivery (specifications)",
+      "Per shop drawings: ____ mm (height × width; filled in by each site)"
+     ],
+     [
+      "Steel rail pile length",
+      "L = 12 m"
+     ],
+     [
+      "Setting out of pile locations (X and Y checked against shop drawings)",
+      "Error ≦ 10 cm"
+     ],
+     [
+      "Rail pile installation",
+      "@ 40 cm, error ≦ 10 cm"
+     ],
+     [
+      "Plumbness",
+      "May lean outward from the site depending on soil conditions\nMust not lean into the structure"
+     ],
+     [
+      "Pile tops level",
+      "Within 50 mm (so piles can be extracted smoothly)"
+     ],
+     [
+      "Rail pile driving completed",
+      "Conforms to drawings"
+     ],
+     [
+      "Exposed portions",
+      "Even, not deformed"
+     ]
+    ]
+   }
+  },
+  "24": {
+   "category": "裝修工程",
+   "title": "水泥粉刷施工自主檢查表",
+   "sub": "水泥粉刷",
+   "items": [
+    [
+     "吊線時重錘是否自然落下，不被風吹動",
+     "自然落下，不被風吹動"
+    ],
+    [
+     "線溝應清除完整，吊線處是否有阻礙物",
+     "牆面須清除乾淨"
+    ],
+    [
+     "牆面打石處應噴漆",
+     "以任一顏色表示"
+    ],
+    [
+     "牆面貼灰誌",
+     "每隔150cm作一灰誌"
+    ],
+    [
+     "砂漿拌合配比",
+     "一般粉刷1:3\n防水粉刷1:2"
+    ],
+    [
+     "粉刷底層打底",
+     "使用黏著劑"
+    ],
+    [
+     "粉刷面應平整且無裂縫",
+     "以尺貼牆面150cm不得大於3mm"
+    ],
+    [
+     "面層粉光底層品質",
+     "底層須無鼓脹龜裂現象"
+    ],
+    [
+     "門窗邊角線及牆之內外線",
+     "內外線須平直"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công trát vữa xi măng",
+    "sub": "Trát vữa xi măng",
+    "items": [
+     [
+      "Quả dọi khi thả dây có rơi tự nhiên, không bị gió thổi lệch không",
+      "Rơi tự nhiên, không bị gió thổi lệch"
+     ],
+     [
+      "Rãnh dây phải được dọn sạch, chỗ thả dây có vật cản không",
+      "Mặt tường phải được dọn sạch"
+     ],
+     [
+      "Chỗ đục tường phải phun sơn đánh dấu",
+      "Dùng màu bất kỳ để đánh dấu"
+     ],
+     [
+      "Gắn mốc trát trên tường",
+      "Cứ mỗi 150cm làm 1 mốc trát"
+     ],
+     [
+      "Tỷ lệ trộn vữa",
+      "Trát thông thường 1:3\nTrát chống thấm 1:2"
+     ],
+     [
+      "Lớp lót trát",
+      "Sử dụng chất kết dính"
+     ],
+     [
+      "Mặt trát phải phẳng và không nứt",
+      "Áp thước vào tường 150cm, khe hở không lớn hơn 3mm"
+     ],
+     [
+      "Chất lượng lớp lót trước khi xoa mặt",
+      "Lớp lót không bị phồng rộp, nứt chân chim"
+     ],
+     [
+      "Đường cạnh góc cửa đi, cửa sổ và đường góc trong ngoài của tường",
+      "Đường góc trong ngoài phải thẳng"
+     ]
+    ]
+   },
+   "hold": [
+    3,
+    7
+   ],
+   "en": {
+    "title": "Cement Plastering — Self-Inspection",
+    "sub": "Cement Plastering",
+    "items": [
+     [
+      "Plumb bob hangs freely, not moved by wind",
+      "Hangs freely, not moved by wind"
+     ],
+     [
+      "Plumb line paths cleared; no obstructions at plumb line locations",
+      "Wall surfaces cleared"
+     ],
+     [
+      "Mark high spots to be chipped on walls with spray paint",
+      "Any color"
+     ],
+     [
+      "Plaster dots (screed pads) on walls",
+      "One dot every 150 cm"
+     ],
+     [
+      "Mortar mix ratio",
+      "General plastering 1:3\nWaterproof plastering 1:2"
+     ],
+     [
+      "Plaster base coat",
+      "Use bonding agent"
+     ],
+     [
+      "Plastered surface flat and free of cracks",
+      "Not more than 3 mm under a 150 cm straightedge"
+     ],
+     [
+      "Quality of base coat before finish coat",
+      "Base coat free of bulging or cracking"
+     ],
+     [
+      "Arrises at door/window edges and internal/external wall corners",
+      "Corners straight and true"
+     ]
+    ]
+   }
+  },
+  "25": {
+   "category": "裝修工程",
+   "title": "油漆工程施工自主檢查表",
+   "sub": "油漆工程",
+   "items": [
+    [
+     "底面清潔",
+     "裂縫、釘孔等缺口，應用彈性材批土填補磨平"
+    ],
+    [
+     "底面清潔",
+     "表面殘餘泥渣、灰塵、污物等需以鐵片輕刮去除"
+    ],
+    [
+     "底面清潔",
+     "五金、電器裝備及其他物品，於塗裝前應妥善保護以免污染"
+    ],
+    [
+     "底面清潔",
+     "材料應為選定廠商原裝固封貨品"
+    ],
+    [
+     "材料規格",
+     "油漆廠牌與合約相符，顏色與選色會議決定之色樣相符"
+    ],
+    [
+     "牆面含水率",
+     "不得高於10%"
+    ],
+    [
+     "空氣相對濕度",
+     "不得高於80%"
+    ],
+    [
+     "表面溫度",
+     "不得高於40℃"
+    ],
+    [
+     "油漆總乾膜厚度",
+     "膜厚= ≧100um"
+    ],
+    [
+     "塗刷品質",
+     "均勻平滑"
+    ],
+    [
+     "塗刷品質",
+     "無氣泡"
+    ],
+    [
+     "塗刷品質",
+     "無流痕"
+    ],
+    [
+     "塗刷品質",
+     "無高低不平等現象"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công sơn",
+    "sub": "Công tác sơn",
+    "items": [
+     [
+      "Vệ sinh bề mặt nền",
+      "Các khuyết tật như vết nứt, lỗ đinh phải trét bả bằng vật liệu đàn hồi và chà phẳng"
+     ],
+     [
+      "Vệ sinh bề mặt nền",
+      "Cặn vữa, bụi, vết bẩn còn sót trên bề mặt phải cạo nhẹ bằng bay thép để loại bỏ"
+     ],
+     [
+      "Vệ sinh bề mặt nền",
+      "Phụ kiện kim loại, thiết bị điện và các vật khác phải được che chắn cẩn thận trước khi sơn để tránh bị bẩn"
+     ],
+     [
+      "Vệ sinh bề mặt nền",
+      "Vật liệu phải là hàng nguyên đai nguyên kiện của nhà sản xuất đã chọn"
+     ],
+     [
+      "Quy cách vật liệu",
+      "Nhãn hiệu sơn đúng hợp đồng, màu sắc đúng mẫu màu đã quyết định tại cuộc họp chọn màu"
+     ],
+     [
+      "Độ ẩm mặt tường",
+      "Không được cao hơn 10%"
+     ],
+     [
+      "Độ ẩm tương đối của không khí",
+      "Không được cao hơn 80%"
+     ],
+     [
+      "Nhiệt độ bề mặt",
+      "Không được cao hơn 40℃"
+     ],
+     [
+      "Tổng chiều dày màng sơn khô",
+      "Chiều dày màng = ≧100um"
+     ],
+     [
+      "Chất lượng sơn",
+      "Đều, láng mịn"
+     ],
+     [
+      "Chất lượng sơn",
+      "Không có bọt khí"
+     ],
+     [
+      "Chất lượng sơn",
+      "Không có vết chảy"
+     ],
+     [
+      "Chất lượng sơn",
+      "Không lồi lõm không đều"
+     ]
+    ]
+   },
+   "hold": [
+    5
+   ],
+   "en": {
+    "title": "Painting — Self-Inspection",
+    "sub": "Painting",
+    "items": [
+     [
+      "Surface preparation",
+      "Fill cracks, nail holes and other defects with flexible filler and sand smooth"
+     ],
+     [
+      "Surface preparation",
+      "Lightly scrape off residual mortar, dust and dirt with a metal scraper"
+     ],
+     [
+      "Surface preparation",
+      "Protect hardware, electrical equipment and other items before painting to avoid contamination"
+     ],
+     [
+      "Surface preparation",
+      "Materials in the selected manufacturer's original sealed containers"
+     ],
+     [
+      "Material specifications",
+      "Paint brand per contract; color matches samples approved at the color selection meeting"
+     ],
+     [
+      "Wall moisture content",
+      "Not more than 10%"
+     ],
+     [
+      "Relative humidity",
+      "Not more than 80%"
+     ],
+     [
+      "Surface temperature",
+      "Not more than 40 °C"
+     ],
+     [
+      "Total dry film thickness",
+      "DFT ≧ 100 μm"
+     ],
+     [
+      "Application quality",
+      "Even and smooth"
+     ],
+     [
+      "Application quality",
+      "No bubbles"
+     ],
+     [
+      "Application quality",
+      "No runs or sags"
+     ],
+     [
+      "Application quality",
+      "No uneven surfaces"
+     ]
+    ]
+   }
+  },
+  "26": {
+   "category": "門窗及外牆工程",
+   "title": "門扇及門樘工程施工自主檢查表",
+   "sub": "門扇及門樘工程",
+   "items": [
+    [
+     "開口尺寸",
+     "以核對建築與結構圖，確認開口尺寸與門窗表相符"
+    ],
+    [
+     "門框扇尺寸",
+     "與門窗表相符"
+    ],
+    [
+     "清潔",
+     "若沾上灰漿，應在未乾前拭除"
+    ],
+    [
+     "門樘安裝",
+     "垂直方整、排列整齊"
+    ],
+    [
+     "鋼門框四周填塞水泥砂漿",
+     "不可過份用力擠壓，避免門框變形"
+    ],
+    [
+     "四周淺溝打設矽利康",
+     "平整無破損"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cánh cửa và khung cửa",
+    "sub": "Công tác cánh cửa và khung cửa",
+    "items": [
+     [
+      "Kích thước lỗ mở",
+      "Đối chiếu bản vẽ kiến trúc và kết cấu, xác nhận kích thước lỗ mở phù hợp với bảng thống kê cửa"
+     ],
+     [
+      "Kích thước khung và cánh cửa",
+      "Phù hợp với bảng thống kê cửa"
+     ],
+     [
+      "Vệ sinh",
+      "Nếu dính vữa phải lau sạch trước khi khô"
+     ],
+     [
+      "Lắp đặt khung cửa",
+      "Thẳng đứng, vuông vắn, xếp hàng ngay ngắn"
+     ],
+     [
+      "Chèn vữa xi măng xung quanh khung cửa thép",
+      "Không được ép quá mạnh, tránh làm biến dạng khung cửa"
+     ],
+     [
+      "Bơm silicone rãnh nông xung quanh",
+      "Phẳng, không hư hỏng"
+     ]
+    ]
+   },
+   "hold": [
+    0,
+    3
+   ],
+   "en": {
+    "title": "Doors & Door Frames — Self-Inspection",
+    "sub": "Doors & Door Frames",
+    "items": [
+     [
+      "Opening size",
+      "Check architectural and structural drawings; opening sizes match the door and window schedule"
+     ],
+     [
+      "Door frame and leaf sizes",
+      "Match the door and window schedule"
+     ],
+     [
+      "Cleaning",
+      "Wipe off mortar before it dries"
+     ],
+     [
+      "Door frame installation",
+      "Plumb and square, neatly aligned"
+     ],
+     [
+      "Cement mortar fill around steel door frames",
+      "Do not pack too hard, to avoid frame distortion"
+     ],
+     [
+      "Silicone sealant in perimeter grooves",
+      "Smooth and unbroken"
+     ]
+    ]
+   }
+  },
+  "27": {
+   "category": "門窗及外牆工程",
+   "title": "帷幕牆工程施工自主檢查表",
+   "sub": "帷幕牆工程",
+   "items": [
+    [
+     "鋁料",
+     "鋁骨料"
+    ],
+    [
+     "鋁料",
+     "材料尺寸"
+    ],
+    [
+     "預埋鐵件or固定件",
+     "預埋鐵件型式"
+    ],
+    [
+     "預埋鐵件or固定件",
+     "施作位置"
+    ],
+    [
+     "安裝鋁板帷幕",
+     "鋁直料垂直度"
+    ],
+    [
+     "安裝鋁板帷幕",
+     "橫料水平度"
+    ],
+    [
+     "安裝鋁板帷幕",
+     "固定螺絲"
+    ],
+    [
+     "安裝玻璃",
+     "玻璃完整性"
+    ],
+    [
+     "安裝玻璃",
+     "矽利康"
+    ],
+    [
+     "拆除清洗",
+     "剔除保護膜"
+    ],
+    [
+     "拆除清洗",
+     "清洗"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công vách kính mặt dựng",
+    "sub": "Công tác vách kính mặt dựng",
+    "items": [
+     [
+      "Vật liệu nhôm",
+      "Khung xương nhôm"
+     ],
+     [
+      "Vật liệu nhôm",
+      "Kích thước vật liệu"
+     ],
+     [
+      "Bản mã chôn sẵn hoặc chi tiết cố định",
+      "Kiểu bản mã chôn sẵn"
+     ],
+     [
+      "Bản mã chôn sẵn hoặc chi tiết cố định",
+      "Vị trí thi công"
+     ],
+     [
+      "Lắp đặt mặt dựng tấm nhôm",
+      "Độ thẳng đứng của thanh nhôm đứng"
+     ],
+     [
+      "Lắp đặt mặt dựng tấm nhôm",
+      "Độ nằm ngang của thanh ngang"
+     ],
+     [
+      "Lắp đặt mặt dựng tấm nhôm",
+      "Vít cố định"
+     ],
+     [
+      "Lắp đặt kính",
+      "Độ nguyên vẹn của kính"
+     ],
+     [
+      "Lắp đặt kính",
+      "Silicone"
+     ],
+     [
+      "Tháo dỡ, vệ sinh",
+      "Bóc màng bảo vệ"
+     ],
+     [
+      "Tháo dỡ, vệ sinh",
+      "Vệ sinh"
+     ]
+    ]
+   },
+   "hold": [
+    2,
+    3
+   ],
+   "en": {
+    "title": "Curtain Wall — Self-Inspection",
+    "sub": "Curtain Wall",
+    "items": [
+     [
+      "Aluminum members",
+      "Aluminum framing members"
+     ],
+     [
+      "Aluminum members",
+      "Member dimensions"
+     ],
+     [
+      "Embedded steel plates or anchors",
+      "Type of embedded plates"
+     ],
+     [
+      "Embedded steel plates or anchors",
+      "Installation location"
+     ],
+     [
+      "Aluminum panel curtain wall installation",
+      "Plumbness of aluminum mullions"
+     ],
+     [
+      "Aluminum panel curtain wall installation",
+      "Levelness of transoms"
+     ],
+     [
+      "Aluminum panel curtain wall installation",
+      "Fixing screws"
+     ],
+     [
+      "Glass installation",
+      "Glass integrity (no damage)"
+     ],
+     [
+      "Glass installation",
+      "Silicone sealant"
+     ],
+     [
+      "Removal and cleaning",
+      "Remove protective film"
+     ],
+     [
+      "Removal and cleaning",
+      "Cleaning"
+     ]
+    ]
+   }
+  },
+  "28": {
+   "category": "機電設備工程",
+   "title": "電梯工程施工自主檢查表-1",
+   "sub": "電梯工程",
+   "items": [
+    [
+     "電梯井",
+     "OH及PIT"
+    ],
+    [
+     "電梯井",
+     "機房樓板開孔"
+    ],
+    [
+     "電梯井",
+     "防水工程"
+    ],
+    [
+     "電梯井",
+     "清潔度"
+    ],
+    [
+     "電梯井",
+     "管線外露"
+    ],
+    [
+     "外門",
+     "開關盒高度"
+    ],
+    [
+     "外門",
+     "開關及指示功能"
+    ],
+    [
+     "外門",
+     "開關門是否平順或有異聲"
+    ],
+    [
+     "外門",
+     "門框垂直"
+    ],
+    [
+     "外門",
+     "門板間隙"
+    ],
+    [
+     "外門",
+     "組裝牢固"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công thang máy -1",
+    "sub": "Công tác thang máy",
+    "items": [
+     [
+      "Giếng thang",
+      "OH và hố PIT"
+     ],
+     [
+      "Giếng thang",
+      "Lỗ mở sàn phòng máy"
+     ],
+     [
+      "Giếng thang",
+      "Công tác chống thấm"
+     ],
+     [
+      "Giếng thang",
+      "Độ sạch sẽ"
+     ],
+     [
+      "Giếng thang",
+      "Đường ống, dây lộ ra ngoài"
+     ],
+     [
+      "Cửa tầng",
+      "Chiều cao hộp nút bấm"
+     ],
+     [
+      "Cửa tầng",
+      "Chức năng nút bấm và chỉ báo"
+     ],
+     [
+      "Cửa tầng",
+      "Đóng mở cửa có êm, có tiếng lạ không"
+     ],
+     [
+      "Cửa tầng",
+      "Khung cửa thẳng đứng"
+     ],
+     [
+      "Cửa tầng",
+      "Khe hở cánh cửa"
+     ],
+     [
+      "Cửa tầng",
+      "Lắp ráp chắc chắn"
+     ]
+    ]
+   },
+   "hold": [
+    0
+   ],
+   "en": {
+    "title": "Elevator (1) — Self-Inspection",
+    "sub": "Elevator (1)",
+    "items": [
+     [
+      "Hoistway",
+      "Overhead (OH) and pit"
+     ],
+     [
+      "Hoistway",
+      "Machine room floor openings"
+     ],
+     [
+      "Hoistway",
+      "Waterproofing"
+     ],
+     [
+      "Hoistway",
+      "Cleanliness"
+     ],
+     [
+      "Hoistway",
+      "Exposed conduits"
+     ],
+     [
+      "Landing doors",
+      "Height of call button box"
+     ],
+     [
+      "Landing doors",
+      "Call buttons and indicators working"
+     ],
+     [
+      "Landing doors",
+      "Doors open and close smoothly without abnormal noise"
+     ],
+     [
+      "Landing doors",
+      "Door frames plumb"
+     ],
+     [
+      "Landing doors",
+      "Door panel clearance"
+     ],
+     [
+      "Landing doors",
+      "Securely assembled"
+     ]
+    ]
+   }
+  },
+  "29": {
+   "category": "機電設備工程",
+   "title": "電梯工程施工自主檢查表-2",
+   "sub": "電梯工程",
+   "items": [
+    [
+     "電梯車廂",
+     "樓層準確度"
+    ],
+    [
+     "電梯車廂",
+     "電梯門防夾裝置"
+    ],
+    [
+     "電梯車廂",
+     "顯示器"
+    ],
+    [
+     "電梯車廂",
+     "照明與通風"
+    ],
+    [
+     "電梯車廂",
+     "警報系統"
+    ],
+    [
+     "電梯車廂",
+     "停電應變"
+    ],
+    [
+     "外觀",
+     "電梯外門"
+    ],
+    [
+     "外觀",
+     "電梯車廂"
+    ],
+    [
+     "外觀",
+     "保護"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công thang máy -2",
+    "sub": "Công tác thang máy",
+    "items": [
+     [
+      "Cabin thang máy",
+      "Độ chính xác dừng tầng"
+     ],
+     [
+      "Cabin thang máy",
+      "Thiết bị chống kẹp cửa thang"
+     ],
+     [
+      "Cabin thang máy",
+      "Màn hình hiển thị"
+     ],
+     [
+      "Cabin thang máy",
+      "Chiếu sáng và thông gió"
+     ],
+     [
+      "Cabin thang máy",
+      "Hệ thống báo động"
+     ],
+     [
+      "Cabin thang máy",
+      "Xử lý khi mất điện"
+     ],
+     [
+      "Ngoại quan",
+      "Cửa tầng thang máy"
+     ],
+     [
+      "Ngoại quan",
+      "Cabin thang máy"
+     ],
+     [
+      "Ngoại quan",
+      "Bảo vệ"
+     ]
+    ]
+   },
+   "hold": [
+    1,
+    4,
+    5
+   ],
+   "en": {
+    "title": "Elevator (2) — Self-Inspection",
+    "sub": "Elevator (2)",
+    "items": [
+     [
+      "Elevator car",
+      "Leveling accuracy at floors"
+     ],
+     [
+      "Elevator car",
+      "Door safety edge (anti-trap device)"
+     ],
+     [
+      "Elevator car",
+      "Indicator display"
+     ],
+     [
+      "Elevator car",
+      "Lighting and ventilation"
+     ],
+     [
+      "Elevator car",
+      "Alarm system"
+     ],
+     [
+      "Elevator car",
+      "Power failure response (emergency operation)"
+     ],
+     [
+      "Appearance",
+      "Landing doors"
+     ],
+     [
+      "Appearance",
+      "Elevator car"
+     ],
+     [
+      "Appearance",
+      "Protection"
+     ]
+    ]
+   }
+  },
+  "30": {
+   "category": "防水工程",
+   "title": "防水工程施工自主檢查表-1",
+   "sub": "防水工程",
+   "items": [
+    [
+     "材料規格",
+     "彈性水泥、PU防水膜、EP防水膜"
+    ],
+    [
+     "施工面",
+     "清潔無雜物、基層含水率≤6%\n大氣相對溼度≤85%"
+    ],
+    [
+     "塗佈",
+     "底層塗佈≧0.2kg/m²"
+    ],
+    [
+     "塗佈",
+     "依各類材料規定\n中層塗佈≧1.5〜2.5kg/m²"
+    ],
+    [
+     "塗佈",
+     "面層塗佈依設計詳圖規定"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công chống thấm -1",
+    "sub": "Công tác chống thấm",
+    "items": [
+     [
+      "Quy cách vật liệu",
+      "Xi măng đàn hồi, màng chống thấm PU, màng chống thấm EP"
+     ],
+     [
+      "Bề mặt thi công",
+      "Sạch sẽ, không có vật lạ, độ ẩm lớp nền ≤ 6%\nĐộ ẩm tương đối không khí ≤ 85%"
+     ],
+     [
+      "Quét phủ",
+      "Lớp lót quét ≧ 0,2kg/m²"
+     ],
+     [
+      "Quét phủ",
+      "Theo quy định của từng loại vật liệu\nLớp giữa quét ≧ 1,5〜2,5kg/m²"
+     ],
+     [
+      "Quét phủ",
+      "Lớp mặt quét theo quy định của bản vẽ chi tiết thiết kế"
+     ]
+    ]
+   },
+   "hold": [
+    1
+   ],
+   "en": {
+    "title": "Waterproofing (1) — Self-Inspection",
+    "sub": "Waterproofing (1)",
+    "items": [
+     [
+      "Material specifications",
+      "Flexible cementitious, PU waterproofing membrane, epoxy (EP) waterproofing membrane"
+     ],
+     [
+      "Substrate",
+      "Clean and free of debris; substrate moisture content ≤ 6%\nRelative humidity ≤ 85%"
+     ],
+     [
+      "Application",
+      "Primer coat ≧ 0.2 kg/m²"
+     ],
+     [
+      "Application",
+      "Per each material's requirements\nIntermediate coat ≧ 1.5–2.5 kg/m²"
+     ],
+     [
+      "Application",
+      "Top coat per design details"
+     ]
+    ]
+   }
+  },
+  "31": {
+   "category": "防水工程",
+   "title": "防水工程施工自主檢查表-2",
+   "sub": "防水工程",
+   "items": [
+    [
+     "完成厚度",
+     "≧1mm ±0.2mm"
+    ],
+    [
+     "防水層高度",
+     "120cm(乾區)、180cm(濕區)、30cm(陽台)(依圖面高度)"
+    ],
+    [
+     "複合式防水材+聚脂纖維布補強",
+     "寬度20cm"
+    ],
+    [
+     "混凝土施工縫及陰角處理",
+     "是否滾圓角或加強處理"
+    ],
+    [
+     "完成面層",
+     "是否破損、針孔狀、空隙及裂縫"
+    ],
+    [
+     "完成面層",
+     "是否已將防水層全部覆蓋且黏結牢固"
+    ],
+    [
+     "清理",
+     "潑濺之材料是否清除乾淨"
+    ],
+    [
+     "保護",
+     "是否施作面層保護"
+    ],
+    [
+     "試水",
+     "放水72小時觀察有無漏水"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công chống thấm -2",
+    "sub": "Công tác chống thấm",
+    "items": [
+     [
+      "Chiều dày hoàn thiện",
+      "≧1mm ±0,2mm"
+     ],
+     [
+      "Chiều cao lớp chống thấm",
+      "120cm (khu khô), 180cm (khu ướt), 30cm (ban công) (theo chiều cao trên bản vẽ)"
+     ],
+     [
+      "Gia cường bằng vật liệu chống thấm composite + vải sợi polyester",
+      "Chiều rộng 20cm"
+     ],
+     [
+      "Xử lý mạch ngừng bê tông và góc trong",
+      "Có bo tròn góc hoặc xử lý gia cường không"
+     ],
+     [
+      "Lớp bề mặt hoàn thiện",
+      "Có hư hỏng, lỗ kim, khe hở và vết nứt không"
+     ],
+     [
+      "Lớp bề mặt hoàn thiện",
+      "Đã phủ kín toàn bộ lớp chống thấm và bám dính chắc chắn chưa"
+     ],
+     [
+      "Dọn dẹp",
+      "Vật liệu bắn vương vãi đã được dọn sạch chưa"
+     ],
+     [
+      "Bảo vệ",
+      "Đã làm lớp bảo vệ bề mặt chưa"
+     ],
+     [
+      "Thử nước",
+      "Ngâm nước 72 giờ, quan sát có rò rỉ không"
+     ]
+    ]
+   },
+   "hold": [
+    8
+   ],
+   "en": {
+    "title": "Waterproofing (2) — Self-Inspection",
+    "sub": "Waterproofing (2)",
+    "items": [
+     [
+      "Finished thickness",
+      "≧ 1 mm ±0.2 mm"
+     ],
+     [
+      "Waterproofing height (upturn)",
+      "120 cm (dry areas), 180 cm (wet areas), 30 cm (balconies) (per drawings)"
+     ],
+     [
+      "Composite waterproofing + polyester fabric reinforcement",
+      "Width 20 cm"
+     ],
+     [
+      "Treatment of concrete construction joints and internal corners",
+      "Coved (rounded) or reinforced"
+     ],
+     [
+      "Finished membrane",
+      "Check for damage, pinholes, voids and cracks"
+     ],
+     [
+      "Finished membrane",
+      "Waterproofing fully covered and well bonded"
+     ],
+     [
+      "Cleaning",
+      "Splashed material removed"
+     ],
+     [
+      "Protection",
+      "Protective layer applied over the membrane"
+     ],
+     [
+      "Flood test",
+      "Pond water for 72 hours and check for leaks"
+     ]
+    ]
+   }
+  },
+  "32": {
+   "category": "金屬工程",
+   "title": "不銹鋼扶手欄杆工程施工自主檢查表",
+   "sub": "不銹鋼扶手欄杆工程",
+   "items": [
+    [
+     "支柱規格及間距",
+     "支柱規格50mm*6mmt\n間距=@120cm"
+    ],
+    [
+     "扶手規格及間距",
+     "圓管∮38mm，\n方管30mm*30mm 、60mm*30mm\n間距=@18cm"
+    ],
+    [
+     "支柱固定方式",
+     "預埋T型鋼板5cm*0.5cm"
+    ],
+    [
+     "扶手離地高度",
+     "H=80cm、90cm、120cm(依圖面)"
+    ],
+    [
+     "無障礙扶手高度",
+     "65cm、85cm"
+    ],
+    [
+     "固定方式",
+     "是否穩固"
+    ],
+    [
+     "焊接",
+     "焊接處磨平處理"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công tay vịn lan can inox",
+    "sub": "Công tác tay vịn lan can inox",
+    "items": [
+     [
+      "Quy cách và khoảng cách trụ",
+      "Quy cách trụ 50mm*6mmt\nKhoảng cách = @120cm"
+     ],
+     [
+      "Quy cách và khoảng cách tay vịn",
+      "Ống tròn ∮38mm,\nỐng vuông 30mm*30mm, 60mm*30mm\nKhoảng cách = @18cm"
+     ],
+     [
+      "Cách cố định trụ",
+      "Bản thép chữ T chôn sẵn 5cm*0,5cm"
+     ],
+     [
+      "Chiều cao tay vịn so với mặt sàn",
+      "H=80cm, 90cm, 120cm (theo bản vẽ)"
+     ],
+     [
+      "Chiều cao tay vịn cho người khuyết tật",
+      "65cm, 85cm"
+     ],
+     [
+      "Cách cố định",
+      "Có chắc chắn không"
+     ],
+     [
+      "Hàn",
+      "Mối hàn được mài phẳng"
+     ]
+    ]
+   },
+   "hold": [
+    3,
+    5
+   ],
+   "en": {
+    "title": "Stainless Steel Handrails & Railings — Self-Inspection",
+    "sub": "Stainless Steel Handrails & Railings",
+    "items": [
+     [
+      "Post size and spacing",
+      "Post size 50 mm × 6 mm thick\nSpacing @ 120 cm"
+     ],
+     [
+      "Rail size and spacing",
+      "Round tube Ø38 mm\nSquare tube 30 × 30 mm, 60 × 30 mm\nSpacing @ 18 cm"
+     ],
+     [
+      "Post fixing method",
+      "Embedded T-shaped steel plate 5 cm × 0.5 cm"
+     ],
+     [
+      "Handrail height above floor",
+      "H = 80, 90, 120 cm (per drawings)"
+     ],
+     [
+      "Accessible handrail height",
+      "65 cm, 85 cm"
+     ],
+     [
+      "Fixing",
+      "Secure"
+     ],
+     [
+      "Welding",
+      "Welds ground smooth"
+     ]
+    ]
+   }
+  },
+  "33": {
+   "category": "金屬工程",
+   "title": "不銹鋼爬梯工程施工自主檢查表",
+   "sub": "不銹鋼爬梯工程",
+   "items": [
+    [
+     "垂直鋼管直徑",
+     "2”ψ*3mm\n(依圖面)"
+    ],
+    [
+     "水平鋼管直徑",
+     "1 1/2”ψ*3mm\n(依圖面)"
+    ],
+    [
+     "水平鋼管間距",
+     "@30cm"
+    ],
+    [
+     "固定方式",
+     "是否穩固"
+    ],
+    [
+     "焊接",
+     "焊接處磨平處理"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công thang leo inox",
+    "sub": "Công tác thang leo inox",
+    "items": [
+     [
+      "Đường kính ống thép đứng",
+      "2”ψ*3mm\n(theo bản vẽ)"
+     ],
+     [
+      "Đường kính ống thép ngang",
+      "1 1/2”ψ*3mm\n(theo bản vẽ)"
+     ],
+     [
+      "Khoảng cách ống thép ngang",
+      "@30cm"
+     ],
+     [
+      "Cách cố định",
+      "Có chắc chắn không"
+     ],
+     [
+      "Hàn",
+      "Mối hàn được mài phẳng"
+     ]
+    ]
+   },
+   "hold": [
+    3
+   ],
+   "en": {
+    "title": "Stainless Steel Ladder — Self-Inspection",
+    "sub": "Stainless Steel Ladder",
+    "items": [
+     [
+      "Vertical rail (stile) tube diameter",
+      "2-in. Ø × 3 mm\n(per drawings)"
+     ],
+     [
+      "Rung tube diameter",
+      "1-1/2-in. Ø × 3 mm\n(per drawings)"
+     ],
+     [
+      "Rung spacing",
+      "@ 30 cm"
+     ],
+     [
+      "Fixing",
+      "Secure"
+     ],
+     [
+      "Welding",
+      "Welds ground smooth"
+     ]
+    ]
+   }
+  },
+  "35": {
+   "category": "景觀工程",
+   "title": "景觀燈具工程施工自主檢查表",
+   "sub": "景觀照明燈具工程",
+   "items": [
+    [
+     "預埋管規格是否符合施工圖說",
+     "PVC1/2\"＝18mm、PVC3/4\"＝22mm、PVC1\"＝28mm、PVC1 1/4\"＝35mm、PVC1 1/2\"＝41mm"
+    ],
+    [
+     "預埋暗管迴路及路徑與施工圖是否相符",
+     "依核定之施工圖"
+    ],
+    [
+     "預埋管是否已固定於樓板或二層鋼筋中間",
+     "每1.5-2.0米固定1處"
+    ],
+    [
+     "預埋管施工深度否符合施工圖說",
+     "依核定之施工圖"
+    ],
+    [
+     "配管及接線盒引出口是否有封閉",
+     "有封閉"
+    ],
+    [
+     "回填土及澆灌混凝土前，現場配管及零料、材料是否清理完成",
+     "整理完成"
+    ],
+    [
+     "預埋管配置樓板保護層",
+     "使用管塞/盒塞，防止異物及砂漿阻塞出口"
+    ],
+    [
+     "燈具基礎座位置是否符合施工圖說",
+     "依核定之施工圖"
+    ],
+    [
+     "燈具規格",
+     "與選樣之樣式及尺寸相符"
+    ],
+    [
+     "運作狀況",
+     "燈具開關連動正確"
+    ],
+    [
+     "完成面",
+     "完工後須清潔乾淨。"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công đèn cảnh quan",
+    "sub": "Công tác đèn chiếu sáng cảnh quan",
+    "items": [
+     [
+      "Quy cách ống chôn sẵn có đúng bản vẽ thi công không",
+      "PVC1/2\"＝18mm, PVC3/4\"＝22mm, PVC1\"＝28mm, PVC1 1/4\"＝35mm, PVC1 1/2\"＝41mm"
+     ],
+     [
+      "Mạch và tuyến ống ngầm chôn sẵn có đúng bản vẽ thi công không",
+      "Theo bản vẽ thi công đã duyệt"
+     ],
+     [
+      "Ống chôn sẵn đã được cố định giữa sàn hoặc giữa 2 lớp thép chưa",
+      "Cứ 1,5-2,0 mét cố định 1 điểm"
+     ],
+     [
+      "Độ sâu chôn ống có đúng bản vẽ thi công không",
+      "Theo bản vẽ thi công đã duyệt"
+     ],
+     [
+      "Đầu ra của ống và hộp nối dây đã được bịt kín chưa",
+      "Đã bịt kín"
+     ],
+     [
+      "Trước khi lấp đất và đổ bê tông, ống, phụ kiện và vật liệu tại hiện trường đã dọn dẹp xong chưa",
+      "Đã dọn dẹp xong"
+     ],
+     [
+      "Lớp bảo vệ của ống chôn sẵn trong sàn",
+      "Dùng nút bịt ống / nút bịt hộp, tránh vật lạ và vữa làm tắc đầu ra"
+     ],
+     [
+      "Vị trí đế móng đèn có đúng bản vẽ thi công không",
+      "Theo bản vẽ thi công đã duyệt"
+     ],
+     [
+      "Quy cách đèn",
+      "Phù hợp với kiểu dáng và kích thước mẫu đã chọn"
+     ],
+     [
+      "Tình trạng vận hành",
+      "Công tắc và đèn liên động chính xác"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Sau khi hoàn thành phải vệ sinh sạch sẽ."
+     ]
+    ]
+   },
+   "hold": [
+    5
+   ],
+   "en": {
+    "title": "Landscape Lighting — Self-Inspection",
+    "sub": "Landscape Lighting",
+    "items": [
+     [
+      "Embedded conduit sizes per shop drawings",
+      "PVC 1/2\" = 18 mm, PVC 3/4\" = 22 mm, PVC 1\" = 28 mm, PVC 1-1/4\" = 35 mm, PVC 1-1/2\" = 41 mm"
+     ],
+     [
+      "Embedded conduit circuits and routes match shop drawings",
+      "Per approved shop drawings"
+     ],
+     [
+      "Embedded conduits fixed to slab or between the two layers of rebar",
+      "Fixed every 1.5–2.0 m"
+     ],
+     [
+      "Conduit embedment depth per shop drawings",
+      "Per approved shop drawings"
+     ],
+     [
+      "Conduit ends and junction box openings sealed",
+      "Sealed"
+     ],
+     [
+      "Conduits, scrap and materials cleaned up before backfilling or concreting",
+      "Cleaned up"
+     ],
+     [
+      "Protection of conduits embedded in slabs",
+      "Use conduit plugs/box covers to keep debris and mortar out"
+     ],
+     [
+      "Light fixture base locations per shop drawings",
+      "Per approved shop drawings"
+     ],
+     [
+      "Light fixture specifications",
+      "Match the approved sample in style and size"
+     ],
+     [
+      "Operation",
+      "Fixtures switch correctly"
+     ],
+     [
+      "Finished surface",
+      "Clean after completion."
+     ]
+    ]
+   }
+  },
+  "36": {
+   "category": "機電設備工程",
+   "title": "接地系統工程施工自主檢查表",
+   "sub": "接地系統工程",
+   "items": [
+    [
+     "接地材料設備是否經進場材料查驗合格",
+     "ψ3/4”、ψ5/8”\n依合約規定"
+    ],
+    [
+     "接地銅棒頭端埋設深度是否合乎規定",
+     "銅棒頂端在PC層內"
+    ],
+    [
+     "各銅棒之連接線深度是否符合規定",
+     "連接銅線埋設於PC層，且不得碰觸建築物鋼筋及地下水電、瓦斯等管"
+    ],
+    [
+     "接地線是否未直接接觸鋼筋",
+     "未接觸"
+    ],
+    [
+     "接地極與測試點之間距是否合乎規定",
+     "3米以上"
+    ],
+    [
+     "電阻值是否合乎規定",
+     "避雷系統接地≦10歐姆"
+    ],
+    [
+     "電阻值是否合乎規定",
+     "台電配電場所接地≦50歐姆"
+    ],
+    [
+     "電阻值是否合乎規定",
+     "系統與設備共同接地≦50歐姆"
+    ],
+    [
+     "電阻值是否合乎規定",
+     "發電機系統接地≦10歐姆"
+    ],
+    [
+     "電阻值是否合乎規定",
+     "電信室系統接地≦10歐姆"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công hệ thống tiếp địa",
+    "sub": "Công tác hệ thống tiếp địa",
+    "items": [
+     [
+      "Vật liệu, thiết bị tiếp địa đã qua nghiệm thu vật liệu đầu vào chưa",
+      "ψ3/4”, ψ5/8”\nTheo quy định hợp đồng"
+     ],
+     [
+      "Độ sâu chôn đầu cọc đồng tiếp địa có đúng quy định không",
+      "Đỉnh cọc đồng nằm trong lớp bê tông lót (PC)"
+     ],
+     [
+      "Độ sâu dây nối giữa các cọc đồng có đúng quy định không",
+      "Dây đồng nối chôn trong lớp bê tông lót (PC), không được chạm vào cốt thép công trình và các ống điện nước, gas ngầm"
+     ],
+     [
+      "Dây tiếp địa có tránh tiếp xúc trực tiếp với cốt thép không",
+      "Không tiếp xúc"
+     ],
+     [
+      "Khoảng cách giữa cực tiếp địa và điểm đo có đúng quy định không",
+      "Từ 3 mét trở lên"
+     ],
+     [
+      "Trị số điện trở có đúng quy định không",
+      "Tiếp địa hệ thống chống sét ≦ 10 ohm"
+     ],
+     [
+      "Trị số điện trở có đúng quy định không",
+      "Tiếp địa tại trạm phân phối điện lực ≦ 50 ohm"
+     ],
+     [
+      "Trị số điện trở có đúng quy định không",
+      "Tiếp địa chung hệ thống và thiết bị ≦ 50 ohm"
+     ],
+     [
+      "Trị số điện trở có đúng quy định không",
+      "Tiếp địa hệ thống máy phát điện ≦ 10 ohm"
+     ],
+     [
+      "Trị số điện trở có đúng quy định không",
+      "Tiếp địa hệ thống phòng viễn thông ≦ 10 ohm"
+     ]
+    ]
+   },
+   "hold": [
+    1,
+    2
+   ],
+   "en": {
+    "title": "Grounding System — Self-Inspection",
+    "sub": "Grounding System",
+    "items": [
+     [
+      "Grounding materials passed incoming material inspection",
+      "Ø3/4\", Ø5/8\"\nPer contract"
+     ],
+     [
+      "Burial depth of ground rod tops per requirements",
+      "Rod tops within the lean concrete layer"
+     ],
+     [
+      "Depth of conductors connecting ground rods per requirements",
+      "Copper conductors buried in the lean concrete layer, not touching building rebar, underground water, power or gas pipes"
+     ],
+     [
+      "Grounding conductor not in direct contact with rebar",
+      "No contact"
+     ],
+     [
+      "Distance between ground electrode and test point per requirements",
+      "3 m or more"
+     ],
+     [
+      "Resistance per requirements",
+      "Lightning protection grounding ≦ 10 Ω"
+     ],
+     [
+      "Resistance per requirements",
+      "Utility (Taipower) substation room grounding ≦ 50 Ω"
+     ],
+     [
+      "Resistance per requirements",
+      "Common system and equipment grounding ≦ 50 Ω"
+     ],
+     [
+      "Resistance per requirements",
+      "Generator system grounding ≦ 10 Ω"
+     ],
+     [
+      "Resistance per requirements",
+      "Telecom room grounding ≦ 10 Ω"
+     ]
+    ]
+   }
+  },
+  "37": {
+   "category": "機電設備工程",
+   "title": "RC水電配管施工自主檢查表",
+   "sub": "RC水電配管",
+   "items": [
+    [
+     "BOX放樣、配置",
+     "放樣間距與圖面誤差不得大於10CM"
+    ],
+    [
+     "BOX放樣、配置",
+     "不可歪斜不正、鬆動"
+    ],
+    [
+     "管、管件之材質、尺寸、接法及位置",
+     "雙層筋內"
+    ],
+    [
+     "管、管件之材質、尺寸、接法及位置",
+     "樓板內配管管路相交時不可超過3層(板厚15CM以上)、2層(板厚15CM以下)"
+    ],
+    [
+     "管、管件之材質、尺寸、接法及位置",
+     "管與管最小淨間隙為2倍管徑"
+    ],
+    [
+     "穿牆管線",
+     "牆配管外徑須有3cm以上混凝土保護層"
+    ],
+    [
+     "管路出口是否封口",
+     "封口"
+    ],
+    [
+     "水電管穿梁",
+     "水電管穿越梁位時各管相距3倍管徑以上\n離柱2倍梁深範圍不可穿管\n穿梁須在梁中央1/3深度處"
+    ],
+    [
+     "水電管穿梁",
+     "水電管穿越地下室外牆時需施作防水處理"
+    ],
+    [
+     "柱邊上之接線盒其配管",
+     "須位於柱箍筋內側"
+    ],
+    [
+     "柱邊上之接線盒其配管",
+     "PVC管至接線盒管口應設盒接頭"
+    ],
+    [
+     "柱內配管",
+     "柱內埋管及其配件所佔面積不得超過柱設計斷面積4%，內徑不得大於5cm(2吋管)"
+    ],
+    [
+     "出線盒材質、厚度",
+     "鍍鋅鐵製厚度2.0mm以上，不鏽鋼製厚度1.2mm以上"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công đi ống điện nước trong bê tông cốt thép",
+    "sub": "Đi ống điện nước trong bê tông cốt thép",
+    "items": [
+     [
+      "Định vị, bố trí hộp BOX",
+      "Sai số khoảng cách định vị so với bản vẽ không được lớn hơn 10CM"
+     ],
+     [
+      "Định vị, bố trí hộp BOX",
+      "Không được lệch, nghiêng, lỏng lẻo"
+     ],
+     [
+      "Vật liệu, kích thước, cách nối và vị trí của ống, phụ kiện ống",
+      "Nằm trong 2 lớp thép"
+     ],
+     [
+      "Vật liệu, kích thước, cách nối và vị trí của ống, phụ kiện ống",
+      "Ống đi trong sàn khi giao nhau không được quá 3 lớp (sàn dày từ 15CM trở lên), 2 lớp (sàn dày dưới 15CM)"
+     ],
+     [
+      "Vật liệu, kích thước, cách nối và vị trí của ống, phụ kiện ống",
+      "Khe hở thông thủy tối thiểu giữa các ống bằng 2 lần đường kính ống"
+     ],
+     [
+      "Đường ống xuyên tường",
+      "Đường kính ngoài ống đi trong tường phải có lớp bê tông bảo vệ từ 3cm trở lên"
+     ],
+     [
+      "Đầu ra đường ống đã được bịt kín chưa",
+      "Đã bịt kín"
+     ],
+     [
+      "Ống điện nước xuyên dầm",
+      "Khi ống điện nước xuyên qua dầm, các ống cách nhau từ 3 lần đường kính ống trở lên\nTrong phạm vi 2 lần chiều cao dầm tính từ cột không được xuyên ống\nXuyên dầm phải ở vị trí 1/3 chiều cao giữa dầm"
+     ],
+     [
+      "Ống điện nước xuyên dầm",
+      "Ống điện nước xuyên qua tường ngoài tầng hầm phải xử lý chống thấm"
+     ],
+     [
+      "Ống nối vào hộp nối dây cạnh cột",
+      "Phải nằm phía trong đai cột"
+     ],
+     [
+      "Ống nối vào hộp nối dây cạnh cột",
+      "Đầu ống PVC vào hộp nối dây phải có đầu nối hộp"
+     ],
+     [
+      "Ống đi trong cột",
+      "Diện tích ống chôn trong cột và phụ kiện không được vượt quá 4% diện tích tiết diện thiết kế của cột, đường kính trong không được lớn hơn 5cm (ống 2 inch)"
+     ],
+     [
+      "Vật liệu, chiều dày hộp đầu ra",
+      "Hộp sắt mạ kẽm dày từ 2,0mm trở lên, hộp inox dày từ 1,2mm trở lên"
+     ]
+    ]
+   },
+   "hold": [
+    7,
+    11
+   ],
+   "en": {
+    "title": "Conduits in RC — Self-Inspection",
+    "sub": "Conduits in RC",
+    "items": [
+     [
+      "Box layout and placement",
+      "Deviation from drawings not more than 10 cm"
+     ],
+     [
+      "Box layout and placement",
+      "Not tilted, misaligned or loose"
+     ],
+     [
+      "Conduit and fitting material, size, connection and location",
+      "Between the two layers of rebar"
+     ],
+     [
+      "Conduit and fitting material, size, connection and location",
+      "Crossing conduits in slabs: max 3 layers (slab 15 cm or thicker), 2 layers (thinner than 15 cm)"
+     ],
+     [
+      "Conduit and fitting material, size, connection and location",
+      "Minimum clear spacing between conduits = 2 × conduit diameter"
+     ],
+     [
+      "Conduits through walls",
+      "Concrete cover of at least 3 cm over conduits in walls"
+     ],
+     [
+      "Conduit ends sealed",
+      "Sealed"
+     ],
+     [
+      "MEP pipes through beams",
+      "Pipes through beams spaced at least 3 × pipe diameter apart\nNo penetrations within 2 × beam depth of column face\nPenetrations in the middle 1/3 of beam depth"
+     ],
+     [
+      "MEP pipes through beams",
+      "Waterproofing required where pipes pass through basement exterior walls"
+     ],
+     [
+      "Conduits to junction boxes at column faces",
+      "Inside the column ties"
+     ],
+     [
+      "Conduits to junction boxes at column faces",
+      "Box connectors provided where PVC conduits enter boxes"
+     ],
+     [
+      "Conduits in columns",
+      "Area of embedded conduits and fittings ≦ 4% of column design section; inner diameter ≦ 5 cm (2-in. conduit)"
+     ],
+     [
+      "Outlet box material and thickness",
+      "Galvanized steel 2.0 mm or thicker; stainless steel 1.2 mm or thicker"
+     ]
+    ]
+   }
+  },
+  "38": {
+   "category": "假設及基礎工程",
+   "title": "土方開挖施工自主檢查表",
+   "sub": "土方開挖",
+   "items": [
+    [
+     "埋設物遷移",
+     "知會主管機關遷移"
+    ],
+    [
+     "安全防護設施",
+     "設置安全欄杆及照明"
+    ],
+    [
+     "地下水位控制",
+     "應至少低於開挖完成面(GL-____)·100cm"
+    ],
+    [
+     "運土卡車",
+     "車輛離場前須覆蓋防塵網及清理車輪"
+    ],
+    [
+     "開挖深度",
+     "GL-____m ±5cm"
+    ],
+    [
+     "開挖安全",
+     "開挖面有無湧水、隆起、沉陷或滑動現象"
+    ],
+    [
+     "開挖面平整",
+     "超挖 <5cm"
+    ],
+    [
+     "開挖面排水",
+     "開挖面四周應設置導溝及集水坑"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công đào đất",
+    "sub": "Đào đất",
+    "items": [
+     [
+      "Di dời công trình ngầm",
+      "Thông báo cơ quan quản lý để di dời"
+     ],
+     [
+      "Thiết bị an toàn bảo hộ",
+      "Lắp đặt lan can an toàn và chiếu sáng"
+     ],
+     [
+      "Kiểm soát mực nước ngầm",
+      "Phải thấp hơn mặt đáy hố đào (GL-____) ít nhất 100cm"
+     ],
+     [
+      "Xe tải chở đất",
+      "Trước khi xe rời công trường phải phủ lưới chống bụi và rửa sạch bánh xe"
+     ],
+     [
+      "Độ sâu đào",
+      "GL-____m ±5cm"
+     ],
+     [
+      "An toàn hố đào",
+      "Mặt hố đào có hiện tượng nước phun trào, đẩy trồi, lún hoặc trượt không"
+     ],
+     [
+      "Độ phẳng mặt hố đào",
+      "Đào quá < 5cm"
+     ],
+     [
+      "Thoát nước hố đào",
+      "Xung quanh hố đào phải làm rãnh dẫn nước và hố thu nước"
+     ]
+    ]
+   },
+   "hold": [
+    0,
+    4
+   ],
+   "safety": [
+    1,
+    5
+   ],
+   "en": {
+    "title": "Excavation — Self-Inspection",
+    "sub": "Excavation",
+    "items": [
+     [
+      "Relocation of buried utilities",
+      "Relocated after notifying the authorities"
+     ],
+     [
+      "Safety protection",
+      "Safety barriers and lighting installed"
+     ],
+     [
+      "Groundwater level control",
+      "At least 100 cm below the final excavation level (GL- ____)"
+     ],
+     [
+      "Soil haul trucks",
+      "Cover with dust nets and wash wheels before leaving site"
+     ],
+     [
+      "Excavation depth",
+      "GL- ____ m ±5 cm"
+     ],
+     [
+      "Excavation safety",
+      "Check excavation face for water inflow, heave, settlement or sliding"
+     ],
+     [
+      "Excavation bottom level",
+      "Over-excavation < 5 cm"
+     ],
+     [
+      "Drainage of excavation",
+      "Perimeter ditches and sump pits provided"
+     ]
+    ]
+   }
+  },
+  "01": {
+   "category": "假設及基礎工程",
+   "title": "放樣工程施工自主檢查表",
+   "sub": "放樣工程",
+   "items": [
+    [
+     "放樣圖是否核對完成",
+     "核對完成"
+    ],
+    [
+     "基準雙十字線距離誤差",
+     "誤差5mm以內"
+    ],
+    [
+     "高程之垂直引點誤差",
+     "誤差5mm以內"
+    ],
+    [
+     "柱位置及斷面尺寸",
+     "依放樣圖，誤差10mm以內"
+    ],
+    [
+     "牆位置及斷面尺寸",
+     "依放樣圖，誤差10mm以內"
+    ],
+    [
+     "梁位置及斷面尺寸",
+     "依放樣圖，誤差10mm以內"
+    ],
+    [
+     "板位置及厚度",
+     "板厚____cm，誤差6mm以內"
+    ],
+    [
+     "牆面開口尺寸，台度是否詳標於樓板上",
+     "標於樓板上，誤差13mm以內"
+    ],
+    [
+     "樓梯放樣是否無誤",
+     "級高=____cm、級深=____cm\n寬度=____cm，誤差10mm以內"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công định vị (trắc đạc)",
+    "sub": "Công tác định vị (trắc đạc)",
+    "items": [
+     [
+      "Bản vẽ định vị đã được đối chiếu xong chưa",
+      "Đã đối chiếu xong"
+     ],
+     [
+      "Sai số khoảng cách đường chữ thập kép chuẩn",
+      "Sai số trong phạm vi 5mm"
+     ],
+     [
+      "Sai số điểm dẫn cao độ theo phương đứng",
+      "Sai số trong phạm vi 5mm"
+     ],
+     [
+      "Vị trí và kích thước tiết diện cột",
+      "Theo bản vẽ định vị, sai số trong phạm vi 10mm"
+     ],
+     [
+      "Vị trí và kích thước tiết diện vách",
+      "Theo bản vẽ định vị, sai số trong phạm vi 10mm"
+     ],
+     [
+      "Vị trí và kích thước tiết diện dầm",
+      "Theo bản vẽ định vị, sai số trong phạm vi 10mm"
+     ],
+     [
+      "Vị trí và chiều dày sàn",
+      "Chiều dày sàn ____cm, sai số trong phạm vi 6mm"
+     ],
+     [
+      "Kích thước lỗ mở trên tường, bệ cửa sổ đã được đánh dấu rõ trên sàn chưa",
+      "Đánh dấu trên sàn, sai số trong phạm vi 13mm"
+     ],
+     [
+      "Định vị cầu thang có chính xác không",
+      "Chiều cao bậc=____cm, chiều sâu bậc=____cm\nChiều rộng=____cm, sai số trong phạm vi 10mm"
+     ]
+    ]
+   },
+   "hold": [
+    1,
+    2
+   ],
+   "en": {
+    "title": "Setting Out — Self-Inspection",
+    "sub": "Setting Out",
+    "items": [
+     [
+      "Setting-out drawing checked",
+      "Checked"
+     ],
+     [
+      "Distance error of reference double-cross lines",
+      "Within 5 mm"
+     ],
+     [
+      "Error of vertically transferred elevation points",
+      "Within 5 mm"
+     ],
+     [
+      "Column location and section size",
+      "Per setting-out drawing, within 10 mm"
+     ],
+     [
+      "Wall location and section size",
+      "Per setting-out drawing, within 10 mm"
+     ],
+     [
+      "Beam location and section size",
+      "Per setting-out drawing, within 10 mm"
+     ],
+     [
+      "Slab location and thickness",
+      "Slab thickness ____ cm, within 6 mm"
+     ],
+     [
+      "Wall opening sizes and sill heights clearly marked on the slab",
+      "Marked on the slab, within 13 mm"
+     ],
+     [
+      "Stair setting-out correct",
+      "Riser height = ____ cm, tread depth = ____ cm\nWidth = ____ cm, within 10 mm"
+     ]
+    ]
+   }
+  },
+  "02": {
+   "category": "模板工程",
+   "title": "柱模板工程施工自主檢查表",
+   "sub": "柱模板工程",
+   "items": [
+    [
+     "施工圖是否核對完成",
+     "核對完成"
+    ],
+    [
+     "模板板面",
+     "清潔無雜物"
+    ],
+    [
+     "斷面尺寸精度",
+     "±15mm"
+    ],
+    [
+     "模板支撐材",
+     "3層模(含背撐角材)以上"
+    ],
+    [
+     "模板繫結材",
+     "每面兩路2.5分螺桿，第一支離地30cm，其餘間距@50cm以內，且螺帽有鎖緊。"
+    ],
+    [
+     "模板支撐面",
+     "穩固無沈陷之虞"
+    ],
+    [
+     "清潔口",
+     "長度30cm，兩側"
+    ],
+    [
+     "顧模人員",
+     "有派駐人員現場顧模"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cốp pha cột",
+    "sub": "Công tác cốp pha cột",
+    "items": [
+     [
+      "Bản vẽ thi công đã được đối chiếu xong chưa",
+      "Đã đối chiếu xong"
+     ],
+     [
+      "Bề mặt ván cốp pha",
+      "Sạch sẽ, không có vật lạ"
+     ],
+     [
+      "Độ chính xác kích thước tiết diện",
+      "±15mm"
+     ],
+     [
+      "Vật liệu chống đỡ cốp pha",
+      "Từ 3 lớp cốp pha trở lên (gồm cả thanh gỗ chống lưng)"
+     ],
+     [
+      "Vật liệu liên kết cốp pha",
+      "Mỗi mặt 2 hàng ty ren 2,5 phân, thanh đầu tiên cách mặt đất 30cm, các thanh còn lại khoảng cách @50cm trở xuống, đai ốc phải siết chặt."
+     ],
+     [
+      "Mặt tựa chống đỡ cốp pha",
+      "Vững chắc, không có nguy cơ lún"
+     ],
+     [
+      "Cửa vệ sinh",
+      "Dài 30cm, hai bên"
+     ],
+     [
+      "Người trực cốp pha",
+      "Có bố trí người túc trực tại hiện trường để theo dõi cốp pha"
+     ]
+    ]
+   },
+   "hold": [
+    2,
+    4
+   ],
+   "safety": [
+    5
+   ],
+   "en": {
+    "title": "Column Formwork — Self-Inspection",
+    "sub": "Column Formwork",
+    "items": [
+     [
+      "Shop drawings checked",
+      "Checked"
+     ],
+     [
+      "Form face",
+      "Clean and free of debris"
+     ],
+     [
+      "Cross-section dimensional accuracy",
+      "±15 mm"
+     ],
+     [
+      "Formwork backing members",
+      "At least 3 layers (including backing timbers)"
+     ],
+     [
+      "Form ties",
+      "Two rows of 5/16-in. (approx. 8 mm) tie rods per face; first rod 30 cm above floor, others @ 50 cm max; nuts tightened"
+     ],
+     [
+      "Formwork bearing surface",
+      "Firm, no risk of settlement"
+     ],
+     [
+      "Cleanout openings",
+      "30 cm long, on both sides"
+     ],
+     [
+      "Form watchers",
+      "Form watcher assigned on site"
+     ]
+    ]
+   }
+  },
+  "03": {
+   "category": "模板工程",
+   "title": "牆模板工程施工自主檢查表",
+   "sub": "牆模板工程",
+   "items": [
+    [
+     "模板面清潔",
+     "清潔無雜物"
+    ],
+    [
+     "放樣",
+     "牆厚15、20cm"
+    ],
+    [
+     "線型平順度",
+     "平直、曲線平順"
+    ],
+    [
+     "垂直精度",
+     "清水模板1/450以下\n普通模板1/300以下"
+    ],
+    [
+     "角材支撐材",
+     "3層模(含背撐角材)以上"
+    ],
+    [
+     "繫結材",
+     "每面兩路2.5分螺桿，第一支離地30cm，其餘間距@50cm以內，且螺帽有鎖緊。"
+    ],
+    [
+     "外牆繫結材",
+     "不得使用可回收式螺桿"
+    ],
+    [
+     "模板支撐面",
+     "穩固無沈陷之虞"
+    ],
+    [
+     "清潔口",
+     "高6cm，單側"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cốp pha vách",
+    "sub": "Công tác cốp pha vách",
+    "items": [
+     [
+      "Vệ sinh bề mặt cốp pha",
+      "Sạch sẽ, không có vật lạ"
+     ],
+     [
+      "Định vị",
+      "Chiều dày vách 15, 20cm"
+     ],
+     [
+      "Độ thẳng, độ trơn của tuyến",
+      "Thẳng, đường cong trơn đều"
+     ],
+     [
+      "Độ chính xác thẳng đứng",
+      "Cốp pha bê tông trần: 1/450 trở xuống\nCốp pha thông thường: 1/300 trở xuống"
+     ],
+     [
+      "Thanh gỗ, vật liệu chống đỡ",
+      "Từ 3 lớp cốp pha trở lên (gồm cả thanh gỗ chống lưng)"
+     ],
+     [
+      "Vật liệu liên kết",
+      "Mỗi mặt 2 hàng ty ren 2,5 phân, thanh đầu tiên cách mặt đất 30cm, các thanh còn lại khoảng cách @50cm trở xuống, đai ốc phải siết chặt."
+     ],
+     [
+      "Vật liệu liên kết tường ngoài",
+      "Không được dùng loại ty ren thu hồi"
+     ],
+     [
+      "Mặt tựa chống đỡ cốp pha",
+      "Vững chắc, không có nguy cơ lún"
+     ],
+     [
+      "Cửa vệ sinh",
+      "Cao 6cm, một bên"
+     ]
+    ]
+   },
+   "hold": [
+    3,
+    5
+   ],
+   "safety": [
+    7
+   ],
+   "en": {
+    "title": "Wall Formwork — Self-Inspection",
+    "sub": "Wall Formwork",
+    "items": [
+     [
+      "Form face cleanliness",
+      "Clean and free of debris"
+     ],
+     [
+      "Setting out",
+      "Wall thickness 15 or 20 cm"
+     ],
+     [
+      "Line smoothness",
+      "Straight; curves smooth"
+     ],
+     [
+      "Plumbness tolerance",
+      "Architectural (fair-faced) concrete: 1/450 or less\nOrdinary formwork: 1/300 or less"
+     ],
+     [
+      "Timber backing members",
+      "At least 3 layers (including backing timbers)"
+     ],
+     [
+      "Form ties",
+      "Two rows of 5/16-in. (approx. 8 mm) tie rods per face; first rod 30 cm above floor, others @ 50 cm max; nuts tightened"
+     ],
+     [
+      "Form ties for exterior walls",
+      "Reusable (removable) tie rods not allowed"
+     ],
+     [
+      "Formwork bearing surface",
+      "Firm, no risk of settlement"
+     ],
+     [
+      "Cleanout openings",
+      "6 cm high, on one side"
+     ]
+    ]
+   }
+  },
+  "04": {
+   "category": "模板工程",
+   "title": "梁模板工程施工自主檢查表",
+   "sub": "梁模板工程",
+   "items": [
+    [
+     "放樣尺寸",
+     "依模板施工圖"
+    ],
+    [
+     "線型平順度",
+     "平直、平順"
+    ],
+    [
+     "高程控制",
+     "梁底模高依樓層高扣除梁深 ____ cm"
+    ],
+    [
+     "寬度、深度精度(斷面尺寸)",
+     "+13mm/-6mm"
+    ],
+    [
+     "高程精度",
+     "長度3m以內，±0.6cm\n長度3~12m，±1.2cm\n長度12m以上，±2.5cm"
+    ],
+    [
+     "模板繫結材",
+     "每面兩路2.5分螺桿，間距@50cm內，且螺帽鎖緊"
+    ],
+    [
+     "鋼管支撐插銷",
+     "皆有安裝，不得使用鋼筋代替"
+    ],
+    [
+     "水平繫材",
+     "樓高超過3.6m須以水平繫材加固"
+    ],
+    [
+     "鋼管支撐",
+     "第一支距柱邊不得大於30cm，梁寬30cm以下(含)單排@60cm，30cm以上雙排@60cm，支撐不可搖動"
+    ],
+    [
+     "中央預拱值",
+     "每公尺0.4cm之坡度"
+    ],
+    [
+     "模板面清潔",
+     "清潔無雜物"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cốp pha dầm",
+    "sub": "Công tác cốp pha dầm",
+    "items": [
+     [
+      "Kích thước định vị",
+      "Theo bản vẽ thi công cốp pha"
+     ],
+     [
+      "Độ thẳng, độ trơn của tuyến",
+      "Thẳng, trơn đều"
+     ],
+     [
+      "Kiểm soát cao độ",
+      "Cao độ ván đáy dầm = chiều cao tầng trừ chiều cao dầm ____ cm"
+     ],
+     [
+      "Độ chính xác chiều rộng, chiều cao (kích thước tiết diện)",
+      "+13mm/-6mm"
+     ],
+     [
+      "Độ chính xác cao độ",
+      "Chiều dài trong phạm vi 3m: ±0,6cm\nChiều dài 3~12m: ±1,2cm\nChiều dài trên 12m: ±2,5cm"
+     ],
+     [
+      "Vật liệu liên kết cốp pha",
+      "Mỗi mặt 2 hàng ty ren 2,5 phân, khoảng cách @50cm trở xuống, đai ốc siết chặt"
+     ],
+     [
+      "Chốt cây chống thép ống",
+      "Đều đã lắp đặt, không được dùng cốt thép thay thế"
+     ],
+     [
+      "Thanh giằng ngang",
+      "Chiều cao tầng trên 3,6m phải gia cố bằng thanh giằng ngang"
+     ],
+     [
+      "Cây chống thép ống",
+      "Cây đầu tiên cách mép cột không quá 30cm; dầm rộng từ 30cm trở xuống dùng 1 hàng @60cm, trên 30cm dùng 2 hàng @60cm; cây chống không được lung lay"
+     ],
+     [
+      "Độ vồng trước ở giữa nhịp",
+      "Độ dốc 0,4cm cho mỗi mét"
+     ],
+     [
+      "Vệ sinh bề mặt cốp pha",
+      "Sạch sẽ, không có vật lạ"
+     ]
+    ]
+   },
+   "hold": [
+    3,
+    4
+   ],
+   "safety": [
+    6,
+    7,
+    8
+   ],
+   "en": {
+    "title": "Beam Formwork — Self-Inspection",
+    "sub": "Beam Formwork",
+    "items": [
+     [
+      "Setting-out dimensions",
+      "Per formwork shop drawings"
+     ],
+     [
+      "Line smoothness",
+      "Straight and smooth"
+     ],
+     [
+      "Elevation control",
+      "Beam soffit form level = floor height minus beam depth ____ cm"
+     ],
+     [
+      "Width and depth tolerance (section size)",
+      "+13 mm / -6 mm"
+     ],
+     [
+      "Elevation tolerance",
+      "Length up to 3 m: ±0.6 cm\nLength 3–12 m: ±1.2 cm\nLength over 12 m: ±2.5 cm"
+     ],
+     [
+      "Form ties",
+      "Two rows of 5/16-in. (approx. 8 mm) tie rods per face, @ 50 cm max; nuts tightened"
+     ],
+     [
+      "Locking pins of steel pipe shores",
+      "All installed; rebar must not be used as a substitute"
+     ],
+     [
+      "Horizontal bracing",
+      "Story height over 3.6 m: strengthen with horizontal bracing"
+     ],
+     [
+      "Steel pipe shores",
+      "First shore not more than 30 cm from column face; beam width 30 cm or less: single row @ 60 cm; over 30 cm: double row @ 60 cm; shores must not wobble"
+     ],
+     [
+      "Camber at midspan",
+      "Camber slope of 0.4 cm per meter"
+     ],
+     [
+      "Form face cleanliness",
+      "Clean and free of debris"
+     ]
+    ]
+   }
+  },
+  "05": {
+   "category": "模板工程",
+   "title": "板模板工程施工自主檢查表",
+   "sub": "模板工程",
+   "items": [
+    [
+     "模板面清潔",
+     "清潔無雜物"
+    ],
+    [
+     "高程控制",
+     "依樓層高扣除板厚 ____ cm"
+    ],
+    [
+     "高程精度",
+     "±0.6cm"
+    ],
+    [
+     "板面是否有孔隙",
+     "目視無孔隙"
+    ],
+    [
+     "板底加勁角材",
+     "2層(板底加勁角材)，端部距梁側不得大於30cm"
+    ],
+    [
+     "鋼管支撐",
+     "第一支距柱邊不得大於30cm，間距@90cm，支撐不可搖動"
+    ],
+    [
+     "板釘數",
+     "3尺*6尺每片最少10支"
+    ],
+    [
+     "開孔位置是否正確",
+     "核對設計圖位置"
+    ],
+    [
+     "模板支撐面",
+     "穩固無沈陷之虞"
+    ],
+    [
+     "是否降板",
+     "否、是(降5、10、20cm)"
+    ],
+    [
+     "鋼管支撐插銷",
+     "皆有安裝，不得使用鋼筋代替"
+    ],
+    [
+     "水平繫材",
+     "樓高超過3.6m須以水平繫材加固"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cốp pha sàn",
+    "sub": "Công tác cốp pha",
+    "items": [
+     [
+      "Vệ sinh bề mặt cốp pha",
+      "Sạch sẽ, không có vật lạ"
+     ],
+     [
+      "Kiểm soát cao độ",
+      "Theo chiều cao tầng trừ chiều dày sàn ____ cm"
+     ],
+     [
+      "Độ chính xác cao độ",
+      "±0,6cm"
+     ],
+     [
+      "Mặt ván sàn có khe hở không",
+      "Quan sát bằng mắt không có khe hở"
+     ],
+     [
+      "Thanh gỗ gia cường đáy sàn",
+      "2 lớp (thanh gỗ gia cường đáy sàn), đầu thanh cách mép dầm không quá 30cm"
+     ],
+     [
+      "Cây chống thép ống",
+      "Cây đầu tiên cách mép cột không quá 30cm, khoảng cách @90cm, cây chống không được lung lay"
+     ],
+     [
+      "Số đinh trên ván",
+      "Tấm 3 thước × 6 thước tối thiểu 10 cây đinh"
+     ],
+     [
+      "Vị trí lỗ mở có chính xác không",
+      "Đối chiếu vị trí trên bản vẽ thiết kế"
+     ],
+     [
+      "Mặt tựa chống đỡ cốp pha",
+      "Vững chắc, không có nguy cơ lún"
+     ],
+     [
+      "Có hạ cốt sàn không",
+      "Không / Có (hạ 5, 10, 20cm)"
+     ],
+     [
+      "Chốt cây chống thép ống",
+      "Đều đã lắp đặt, không được dùng cốt thép thay thế"
+     ],
+     [
+      "Thanh giằng ngang",
+      "Chiều cao tầng trên 3,6m phải gia cố bằng thanh giằng ngang"
+     ]
+    ]
+   },
+   "hold": [
+    2
+   ],
+   "safety": [
+    5,
+    8,
+    10,
+    11
+   ],
+   "en": {
+    "title": "Slab Formwork — Self-Inspection",
+    "sub": "Slab Formwork",
+    "items": [
+     [
+      "Form face cleanliness",
+      "Clean and free of debris"
+     ],
+     [
+      "Elevation control",
+      "Floor height minus slab thickness ____ cm"
+     ],
+     [
+      "Elevation tolerance",
+      "±0.6 cm"
+     ],
+     [
+      "Gaps in form deck",
+      "No visible gaps"
+     ],
+     [
+      "Stiffening joists under slab forms",
+      "2 layers (joists under slab form); ends not more than 30 cm from beam side"
+     ],
+     [
+      "Steel pipe shores",
+      "First shore not more than 30 cm from column face, spacing @ 90 cm; shores must not wobble"
+     ],
+     [
+      "Number of nails per panel",
+      "At least 10 nails per 3 ft × 6 ft panel"
+     ],
+     [
+      "Opening locations correct",
+      "Checked against design drawings"
+     ],
+     [
+      "Formwork bearing surface",
+      "Firm, no risk of settlement"
+     ],
+     [
+      "Depressed (dropped) slab",
+      "No / Yes (dropped 5, 10, 20 cm)"
+     ],
+     [
+      "Locking pins of steel pipe shores",
+      "All installed; rebar must not be used as a substitute"
+     ],
+     [
+      "Horizontal bracing",
+      "Story height over 3.6 m: strengthen with horizontal bracing"
+     ]
+    ]
+   }
+  },
+  "06": {
+   "category": "模板工程",
+   "title": "模板拆模工程施工自主檢查表",
+   "sub": "拆模工程",
+   "items": [
+    [
+     "拆模時間",
+     "1.不受外力之柱、牆、墩側模12小時。\n2.板底淨跨3m以下4天，淨跨3~6m 10天，淨跨6m以上10天。\n3.梁底淨跨3m以下7天，淨跨3~6m 14天，淨跨6m以上21天。"
+    ],
+    [
+     "表面是否清除乾淨",
+     "木屑、夾板確實清除"
+    ],
+    [
+     "金屬件是否清除",
+     "拆模後需全部清除"
+    ],
+    [
+     "蜂巢現象",
+     "如有蜂巢須以無收縮混凝土修補"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công tháo dỡ cốp pha",
+    "sub": "Công tác tháo dỡ cốp pha",
+    "items": [
+     [
+      "Thời gian tháo cốp pha",
+      "1. Cốp pha thành cột, vách, trụ không chịu lực: 12 giờ.\n2. Đáy sàn nhịp thông thủy dưới 3m: 4 ngày; nhịp 3~6m: 10 ngày; nhịp trên 6m: 10 ngày.\n3. Đáy dầm nhịp thông thủy dưới 3m: 7 ngày; nhịp 3~6m: 14 ngày; nhịp trên 6m: 21 ngày."
+     ],
+     [
+      "Bề mặt đã được dọn sạch chưa",
+      "Đã dọn sạch mùn cưa, ván ép"
+     ],
+     [
+      "Chi tiết kim loại đã được loại bỏ chưa",
+      "Sau khi tháo cốp pha phải loại bỏ toàn bộ"
+     ],
+     [
+      "Hiện tượng rỗ tổ ong",
+      "Nếu có rỗ tổ ong phải sửa bằng bê tông không co ngót"
+     ]
+    ]
+   },
+   "hold": [
+    0
+   ],
+   "en": {
+    "title": "Formwork Removal — Self-Inspection",
+    "sub": "Formwork Removal",
+    "items": [
+     [
+      "Form stripping time",
+      "1. Side forms of columns, walls and piers not carrying load: 12 hours.\n2. Slab soffits: clear span up to 3 m, 4 days; 3–6 m, 10 days; over 6 m, 10 days.\n3. Beam soffits: clear span up to 3 m, 7 days; 3–6 m, 14 days; over 6 m, 21 days."
+     ],
+     [
+      "Surfaces cleaned",
+      "Sawdust and plywood pieces fully removed"
+     ],
+     [
+      "Metal pieces removed",
+      "All removed after stripping"
+     ],
+     [
+      "Honeycombing",
+      "Repair honeycombing with non-shrink concrete"
+     ]
+    ]
+   }
+  },
+  "07": {
+   "category": "鋼筋工程",
+   "title": "柱鋼筋工程施工自主檢查表",
+   "sub": "柱鋼筋工程",
+   "items": [
+    [
+     "主筋號數、支數、錨定長度檢視",
+     "依結構圖彙整之料單\n主筋彎折斜率 1:6\n柱底及頂層末端彎鉤錨定長度≧Ldh"
+    ],
+    [
+     "柱箍筋直徑、型式、間距檢視",
+     "依結構圖彙整之料單\n第一組箍筋距樓版面 5cm 以內\n圍束區長度取柱長邊、柱淨高 1/6、45cm 的最大值\n135° 彎鉤延伸≧6db 且≧7.5cm"
+    ],
+    [
+     "箍筋排紮方式",
+     "箍筋四向排紮、#20鐵絲每目綁紮\n上下相鄰箍筋彎鉤位置相互錯開\n彎鉤與主筋緊密相接、綁紮無鬆動"
+    ],
+    [
+     "繫筋號數、支數、型式、排紮方式",
+     "依結構圖彙整之料單\n90°+135°、交錯綁紮\n#20鐵絲每支綁紮\n一端 135°、另一端 90° 標準彎鉤，延伸≧6db 且≧7.5cm"
+    ],
+    [
+     "柱間距是否平均",
+     "柱筋間距平均"
+    ],
+    [
+     "保護層是否合乎規定",
+     "柱 4cm，與土壤及水接觸 7.5cm\n保護層墊塊 @100cm(四向)\n主筋直立、無彎曲傾倒"
+    ],
+    [
+     "續接器相鄰鋼筋互相錯開",
+     "非圍束區內，相鄰錯開 75cm 以上\n續接位置在柱中段（避開上下圍束區）\n同一斷面續接數≦1/2"
+    ],
+    [
+     "續接器扭力值",
+     "#10：216N-m\n續接後外觀目視 100%；扭力抽驗每接合處至少 1 支或 5%\n無歪斜、螺牙外露≦1 牙"
+    ],
+    [
+     "續接器螺牙是否保護",
+     "須有護套保護"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cốt thép cột",
+    "sub": "Công tác cốt thép cột",
+    "items": [
+     [
+      "Kiểm tra số hiệu, số thanh, chiều dài neo của thép chủ",
+      "Theo bảng thống kê thép lập từ bản vẽ kết cấu\nĐộ dốc uốn thép chủ 1:6\nChiều dài neo móc cuối ở chân cột và tầng trên cùng ≧Ldh"
+     ],
+     [
+      "Kiểm tra đường kính, kiểu dáng, khoảng cách đai cột",
+      "Theo bảng thống kê thép lập từ bản vẽ kết cấu\nĐai cột đầu tiên cách mặt sàn trong phạm vi 5cm\nChiều dài vùng đai dày lấy giá trị lớn nhất của cạnh dài cột, 1/6 chiều cao thông thủy cột và 45cm\nMóc 135° kéo dài ≧6db và ≧7,5cm"
+     ],
+     [
+      "Cách bố trí và buộc thép đai",
+      "Thép đai bố trí theo 4 hướng, buộc từng mắt bằng dây thép #20\nMóc của các thép đai liền kề trên dưới đặt so le nhau\nMóc ôm sát thép chủ, buộc chặt không lỏng"
+     ],
+     [
+      "Số hiệu, số thanh, kiểu dáng, cách bố trí thép giằng",
+      "Theo bảng thống kê thép lập từ bản vẽ kết cấu\nMóc 90°+135°, buộc so le\nBuộc từng thanh bằng dây thép #20\nMột đầu móc chuẩn 135°, đầu kia 90°, kéo dài ≧6db và ≧7,5cm"
+     ],
+     [
+      "Khoảng cách thép cột có đều không",
+      "Khoảng cách thép cột đều nhau"
+     ],
+     [
+      "Lớp bê tông bảo vệ có đúng quy định không",
+      "Cột 4cm, tiếp xúc với đất và nước 7,5cm\nCon kê lớp bảo vệ @100cm (4 hướng)\nThép chủ thẳng đứng, không cong vênh, không nghiêng đổ"
+     ],
+     [
+      "Khớp nối ren của các thanh thép liền kề phải so le nhau",
+      "Ngoài vùng bó đai cột, các thanh liền kề so le từ 75cm trở lên\nVị trí nối ở đoạn giữa cột (tránh vùng đai dày trên và dưới)\nSố thanh nối trên cùng một mặt cắt ≦1/2"
+     ],
+     [
+      "Lực siết khớp nối ren",
+      "#10: 216N-m\nSau khi nối kiểm tra ngoại quan 100%; thử lực xiết mỗi vị trí nối ít nhất 1 thanh hoặc 5%\nKhông lệch, ren lộ ra ≦1 ren"
+     ],
+     [
+      "Ren khớp nối có được bảo vệ không",
+      "Phải có nắp chụp bảo vệ"
+     ]
+    ]
+   },
+   "hold": [
+    0,
+    1,
+    5
+   ],
+   "en": {
+    "title": "Column Rebar — Self-Inspection",
+    "sub": "Column Rebar",
+    "items": [
+     [
+      "Main bars: size, number and anchorage length",
+      "Per bar schedule compiled from structural drawings\nOffset bend slope of main bars 1:6\nHooked anchorage at column base and top-story ends ≧ Ldh"
+     ],
+     [
+      "Column ties: diameter, type and spacing",
+      "Per bar schedule compiled from structural drawings\nFirst set of ties within 5 cm of slab surface\nConfinement zone length = greatest of column long side, 1/6 of clear height, 45 cm\n135° hook extension ≧ 6db and ≧ 7.5 cm"
+     ],
+     [
+      "Tie placing and tying",
+      "Ties tied on all four faces; #20 tie wire at every intersection\nHooks of adjacent ties staggered (alternated) vertically\nHooks bear tightly on main bars; ties secure, not loose"
+     ],
+     [
+      "Crossties: size, number, type and tying",
+      "Per bar schedule compiled from structural drawings\n90° + 135° hooks, alternated\nEach crosstie tied with #20 tie wire\n135° standard hook on one end and 90° on the other, extension ≧ 6db and ≧ 7.5 cm"
+     ],
+     [
+      "Even spacing of column bars",
+      "Column bars evenly spaced"
+     ],
+     [
+      "Concrete cover per requirements",
+      "Columns 4 cm; in contact with soil or water 7.5 cm\nCover spacers @ 100 cm (all four faces)\nMain bars plumb, not bent or leaning"
+     ],
+     [
+      "Mechanical couplers of adjacent bars staggered",
+      "Outside confinement zones; adjacent splices staggered ≧ 75 cm\nSplices located at column mid-height (away from top and bottom confinement zones)\nNo more than 1/2 of bars spliced at one section"
+     ],
+     [
+      "Coupler torque",
+      "#10: 216 N·m\nVisual check of 100% after splicing; torque spot check at least 1 or 5% per splice location\nNo misalignment; exposed threads ≦ 1 thread"
+     ],
+     [
+      "Coupler threads protected",
+      "Protected with thread protector caps"
+     ]
+    ]
+   }
+  },
+  "08": {
+   "category": "鋼筋工程",
+   "title": "牆鋼筋工程施工自主檢查表",
+   "sub": "牆鋼筋工程",
+   "items": [
+    [
+     "主筋位置、直徑、間距、錨定長度之檢視",
+     "直徑：#3\n水平間距：15、20cm\n垂直間距：15、20cm\n錨定：#3-11.4 cm\n直向第一支距柱邊或牆轉角 5cm 內\n橫向第一支距樓版或梁面 5cm 內"
+    ],
+    [
+     "排紮方式、固定方式",
+     "單層單向、#20鐵絲每目綁紮\n雙層雙向、#20鐵絲跳一目綁紮\n雙層配筋時橫向筋在內側\n固定寬止筋依圖說間距設置"
+    ],
+    [
+     "柱、梁處錨定",
+     "柱、梁處錨定入柱、梁深度\n伸入柱、梁長度≧伸展長度 Ldt\n轉角處採遠端錨定（Ldh＋12db 彎鉤）\n轉角處依圖說加大一號補強筋"
+    ],
+    [
+     "保護層是否合乎規定",
+     "牆 2cm，與土壤及水接觸 7.5cm\n保護層墊塊(車輪)@150cm(雙層雙向)"
+    ],
+    [
+     "預埋筋直徑、形式",
+     "與原牆配筋同間距及號數，須留兩倍伸展長度，一半澆置於混凝土內"
+    ],
+    [
+     "開口補強筋",
+     "45°斜向各2支同號數長≧2倍伸展長度\n垂直與水平向各2支同號數突出開口長≧1倍伸展長度"
+    ],
+    [
+     "附屬設施位置(水電預留套管)設置補強筋",
+     "鋼筋未截斷，且開口≦10cm以下(含)免補\n開口介於10～30cm補45°斜向2支同號數長≧50cm\n開口≧30cm以上另依開口補強施作"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cốt thép vách",
+    "sub": "Công tác cốt thép vách",
+    "items": [
+     [
+      "Kiểm tra vị trí, đường kính, khoảng cách, chiều dài neo của thép chủ",
+      "Đường kính: #3\nKhoảng cách ngang: 15, 20cm\nKhoảng cách dọc: 15, 20cm\nNeo: #3-11,4 cm\nThanh đứng đầu tiên cách mép cột hoặc góc tường trong 5cm\nThanh ngang đầu tiên cách mặt sàn hoặc mặt dầm trong 5cm"
+     ],
+     [
+      "Cách bố trí, cách cố định",
+      "1 lớp 1 phương: buộc từng mắt bằng dây thép #20\n2 lớp 2 phương: buộc cách 1 mắt bằng dây thép #20\nKhi bố trí 2 lớp, thép ngang đặt ở phía trong\nThép giữ khoảng cách 2 lớp đặt theo khoảng cách trong bản vẽ"
+     ],
+     [
+      "Neo tại cột, dầm",
+      "Neo vào cột, dầm đủ chiều sâu\nChiều dài neo vào cột, dầm ≧ chiều dài phát triển Ldt\nTại góc neo về phía xa (Ldh + móc 12db)\nTại góc bổ sung thép tăng cường lớn hơn 1 cỡ theo bản vẽ"
+     ],
+     [
+      "Lớp bê tông bảo vệ có đúng quy định không",
+      "Vách 2cm, tiếp xúc với đất và nước 7,5cm\nCon kê lớp bảo vệ (dạng bánh xe) @150cm (2 lớp 2 phương)"
+     ],
+     [
+      "Đường kính, kiểu thép chờ",
+      "Cùng khoảng cách và số hiệu với thép vách hiện hữu, chừa 2 lần chiều dài phát triển, một nửa đổ trong bê tông"
+     ],
+     [
+      "Thép gia cường lỗ mở",
+      "Theo phương chéo 45°, mỗi phía 2 thanh cùng số hiệu, dài ≧ 2 lần chiều dài phát triển\nTheo phương đứng và ngang mỗi phía 2 thanh cùng số hiệu, nhô ra khỏi lỗ mở ≧ 1 lần chiều dài phát triển"
+     ],
+     [
+      "Thép gia cường tại vị trí thiết bị phụ (ống lồng chờ điện nước)",
+      "Cốt thép không bị cắt và lỗ mở ≦ 10cm (bao gồm 10cm) thì không cần bổ sung\nLỗ mở từ 10～30cm bổ sung 2 thanh chéo 45° cùng số hiệu dài ≧ 50cm\nLỗ mở ≧ 30cm thì gia cường theo quy định gia cường lỗ mở"
+     ]
+    ]
+   },
+   "hold": [
+    0,
+    3
+   ],
+   "en": {
+    "title": "Wall Rebar — Self-Inspection",
+    "sub": "Wall Rebar",
+    "items": [
+     [
+      "Main bars: location, diameter, spacing and anchorage length",
+      "Diameter: #3\nHorizontal spacing: 15, 20 cm\nVertical spacing: 15, 20 cm\nAnchorage: #3 – 11.4 cm\nFirst vertical bar within 5 cm of column face or wall corner\nFirst horizontal bar within 5 cm of slab or beam surface"
+     ],
+     [
+      "Placing and securing",
+      "Single layer, one way: #20 tie wire at every intersection\nTwo layers, both ways: #20 tie wire at alternate intersections\nWith two layers, horizontal bars on the inside\nWall spacer bars (holding layer spacing) at spacing per drawings"
+     ],
+     [
+      "Anchorage at columns and beams",
+      "Embedment depth into columns and beams\nExtension into column/beam ≧ development length Ldt\nAt corners, anchor at far side (Ldh + 12db hook)\nAt corners, add corner bars one size larger per drawings"
+     ],
+     [
+      "Concrete cover per requirements",
+      "Walls 2 cm; in contact with soil or water 7.5 cm\nWheel spacers @ 150 cm (two layers, both ways)"
+     ],
+     [
+      "Dowels: diameter and type",
+      "Same spacing and size as wall reinforcement; length 2 × development length, half embedded in concrete"
+     ],
+     [
+      "Opening reinforcement (trim bars)",
+      "2 diagonal bars at 45° each corner, same size, length ≧ 2 × development length\n2 vertical and 2 horizontal bars each side, same size, extending ≧ 1 development length beyond opening"
+     ],
+     [
+      "Reinforcement at service openings (MEP sleeves)",
+      "No bars cut and opening ≦ 10 cm: no added bars\nOpening 10–30 cm: 2 diagonal bars at 45°, same size, length ≧ 50 cm\nOpening ≧ 30 cm: reinforce as for openings"
+     ]
+    ]
+   }
+  },
+  "09": {
+   "category": "鋼筋工程",
+   "title": "梁鋼筋工程施工自主檢查表",
+   "sub": "梁鋼筋工程",
+   "items": [
+    [
+     "主筋位置、直徑、支數、錨定長度",
+     "依結構圖彙整之料單（上、下層左中右支數）\n端部標準彎鉤 12db，錨定≧Ldh 且伸入柱核心區至對面\n主筋淨間距≧1db 且≧2.5cm"
+    ],
+    [
+     "加筋直徑、支數、長度",
+     "依結構圖彙整之料單\n腰筋號數、伸展長度≧Ldt"
+    ],
+    [
+     "搭接長度(依設計圖面)",
+     "#8上層202cm、下層155cm\n#10上層256cm、下層197cm\n上層筋在跨度中央 1/3 範圍搭接\n下層筋：大梁在柱邊 2 倍梁深以外、小梁在梁端 1/5 跨度內搭接"
+    ],
+    [
+     "箍筋直徑、型式、間距",
+     "依結構圖彙整之料單\n第一組箍筋距柱邊 5cm 以內，兩端加密區間距依圖說\n梁柱接頭箍筋平均分配，間距≦10cm\n135° 彎鉤在外側並相互錯開（獨立梁兩側皆 135°）\n大小梁交接處大梁箍筋貫穿"
+    ],
+    [
+     "保護層是否合乎規定",
+     "梁 4cm，與土壤及水接觸 7.5cm"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cốt thép dầm",
+    "sub": "Công tác cốt thép dầm",
+    "items": [
+     [
+      "Vị trí, đường kính, số thanh, chiều dài neo của thép chủ",
+      "Theo bảng thống kê thép lập từ bản vẽ kết cấu (số thanh lớp trên, lớp dưới tại trái, giữa, phải)\nĐầu dầm móc chuẩn 12db, neo ≧Ldh và vào lõi cột tới mặt đối diện\nKhoảng hở giữa các thép chủ ≧1db và ≧2,5cm"
+     ],
+     [
+      "Đường kính, số thanh, chiều dài thép tăng cường",
+      "Theo bảng thống kê thép lập từ bản vẽ kết cấu\nThép bụng dầm: số hiệu, chiều dài phát triển ≧Ldt"
+     ],
+     [
+      "Chiều dài nối chồng (theo bản vẽ thiết kế)",
+      "#8: lớp trên 202cm, lớp dưới 155cm\n#10: lớp trên 256cm, lớp dưới 197cm\nThép lớp trên nối trong phạm vi 1/3 giữa nhịp\nThép lớp dưới: dầm chính nối ngoài khoảng 2 lần chiều cao dầm tính từ mép cột; dầm phụ nối trong phạm vi 1/5 nhịp ở đầu dầm"
+     ],
+     [
+      "Đường kính, kiểu dáng, khoảng cách đai dầm",
+      "Theo bảng thống kê thép lập từ bản vẽ kết cấu\nĐai dầm đầu tiên cách mép cột trong 5cm, khoảng cách vùng đai dày hai đầu theo bản vẽ\nĐai trong nút dầm - cột phân bố đều, khoảng cách ≦10cm\nMóc 135° đặt phía ngoài và so le nhau (dầm độc lập cả hai bên đều 135°)\nTại chỗ giao dầm chính và dầm phụ, đai dầm chính chạy xuyên qua"
+     ],
+     [
+      "Lớp bê tông bảo vệ có đúng quy định không",
+      "Dầm 4cm, tiếp xúc với đất và nước 7,5cm"
+     ]
+    ]
+   },
+   "hold": [
+    0,
+    3,
+    4
+   ],
+   "en": {
+    "title": "Beam Rebar — Self-Inspection",
+    "sub": "Beam Rebar",
+    "items": [
+     [
+      "Main bars: location, diameter, number and anchorage length",
+      "Per bar schedule compiled from structural drawings (top/bottom bars at left, middle, right)\nStandard hook 12db at ends; anchorage ≧ Ldh and extending into column core to the far face\nClear spacing of main bars ≧ 1db and ≧ 2.5 cm"
+     ],
+     [
+      "Additional bars: diameter, number and length",
+      "Per bar schedule compiled from structural drawings\nSkin (side face) reinforcement size; development length ≧ Ldt"
+     ],
+     [
+      "Lap length (per design drawings)",
+      "#8: top 202 cm, bottom 155 cm\n#10: top 256 cm, bottom 197 cm\nTop bars spliced within the middle 1/3 of span\nBottom bars: girders beyond 2 × beam depth from column face; secondary beams within 1/5 of span from beam end"
+     ],
+     [
+      "Stirrups: diameter, type and spacing",
+      "Per bar schedule compiled from structural drawings\nFirst stirrup within 5 cm of column face; spacing in end (confinement) zones per drawings\nStirrups in beam-column joint evenly distributed, spacing ≦ 10 cm\n135° hooks on the outer side and alternated (isolated beams: 135° on both sides)\nAt girder-beam intersections, girder stirrups continuous"
+     ],
+     [
+      "Concrete cover per requirements",
+      "Beams 4 cm; in contact with soil or water 7.5 cm"
+     ]
+    ]
+   }
+  },
+  "39": {
+   "category": "假設及基礎工程",
+   "title": "基礎工程施工自主檢查表",
+   "sub": "基礎工程",
+   "items": [
+    [
+     "開挖底面高程",
+     "依設計圖說 GL- ____ m，不得超挖；超挖部分不得以土方回填"
+    ],
+    [
+     "基底土壤",
+     "浮土、積水清除，無軟弱土層"
+    ],
+    [
+     "開挖面排水",
+     "抽排水設施運作正常，基底無積水"
+    ],
+    [
+     "基礎放樣位置",
+     "依基礎平面圖，軸線位置正確"
+    ],
+    [
+     "PC層(打底混凝土)",
+     "厚度 ____ cm，fc'= ____ kgf/cm²\n表面平整、無積水"
+    ],
+    [
+     "基礎鋼筋規格、間距",
+     "依結構設計圖說"
+    ],
+    [
+     "鋼筋保護層",
+     "直接澆置於土壤上者 7.5cm\n墊塊、馬椅設置穩固"
+    ],
+    [
+     "柱、牆插筋",
+     "位置、支數、錨定長度依設計圖說"
+    ],
+    [
+     "止水帶",
+     "施工縫處設置，連續無斷裂，搭接確實"
+    ],
+    [
+     "集水坑、機坑",
+     "尺寸、高程依設計圖說"
+    ],
+    [
+     "人孔、通氣孔、連通管",
+     "位置、尺寸、數量依設計圖說"
+    ],
+    [
+     "預埋管、套管",
+     "位置、數量依水電圖說，固定牢靠"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công móng",
+    "sub": "Công tác móng",
+    "items": [
+     [
+      "Cao độ đáy hố đào",
+      "Theo bản vẽ thiết kế GL- ____ m, không được đào quá; phần đào quá không được lấp lại bằng đất"
+     ],
+     [
+      "Đất nền đáy móng",
+      "Đã dọn đất xốp, nước đọng, không có lớp đất yếu"
+     ],
+     [
+      "Thoát nước hố đào",
+      "Thiết bị bơm thoát nước hoạt động bình thường, đáy móng không đọng nước"
+     ],
+     [
+      "Vị trí định vị móng",
+      "Theo bản vẽ mặt bằng móng, vị trí trục chính xác"
+     ],
+     [
+      "Lớp PC (bê tông lót)",
+      "Chiều dày ____ cm, fc'= ____ kgf/cm²\nBề mặt phẳng, không đọng nước"
+     ],
+     [
+      "Quy cách, khoảng cách cốt thép móng",
+      "Theo bản vẽ thiết kế kết cấu"
+     ],
+     [
+      "Lớp bê tông bảo vệ cốt thép",
+      "Đổ trực tiếp trên đất 7,5cm\nCon kê, ghế thép đặt chắc chắn"
+     ],
+     [
+      "Thép chờ cột, vách",
+      "Vị trí, số thanh, chiều dài neo theo bản vẽ thiết kế"
+     ],
+     [
+      "Băng cản nước",
+      "Đặt tại mạch ngừng thi công, liên tục không đứt, nối chồng chắc chắn"
+     ],
+     [
+      "Hố thu nước, hố thang máy",
+      "Kích thước, cao độ theo bản vẽ thiết kế"
+     ],
+     [
+      "Lỗ thăm, lỗ thông hơi, ống thông nhau",
+      "Vị trí, kích thước, số lượng theo bản vẽ thiết kế"
+     ],
+     [
+      "Ống chôn sẵn, ống lồng",
+      "Vị trí, số lượng theo bản vẽ điện nước, cố định chắc chắn"
+     ]
+    ]
+   },
+   "hold": [
+    0,
+    5,
+    6
+   ],
+   "en": {
+    "title": "Foundation — Self-Inspection",
+    "sub": "Foundation",
+    "items": [
+     [
+      "Excavation bottom elevation",
+      "Per design drawings GL- ____ m; no over-excavation; over-excavated areas must not be backfilled with soil"
+     ],
+     [
+      "Subgrade soil",
+      "Loose soil and standing water removed; no soft soil layers"
+     ],
+     [
+      "Drainage of excavation",
+      "Dewatering equipment working properly; no standing water on subgrade"
+     ],
+     [
+      "Foundation setting out",
+      "Per foundation plan; grid line locations correct"
+     ],
+     [
+      "Lean concrete (blinding) layer",
+      "Thickness ____ cm, fc' = ____ kgf/cm²\nSurface level, no standing water"
+     ],
+     [
+      "Foundation rebar size and spacing",
+      "Per structural design drawings"
+     ],
+     [
+      "Concrete cover of reinforcement",
+      "Cast directly against soil: 7.5 cm\nSpacer blocks and chairs securely placed"
+     ],
+     [
+      "Column and wall dowels (starter bars)",
+      "Location, number and anchorage length per design drawings"
+     ],
+     [
+      "Waterstops",
+      "Installed at construction joints; continuous, unbroken, properly lapped"
+     ],
+     [
+      "Sump pits and elevator pits",
+      "Dimensions and elevations per design drawings"
+     ],
+     [
+      "Manholes, vent holes and connecting pipes",
+      "Location, size and number per design drawings"
+     ],
+     [
+      "Embedded pipes and sleeves",
+      "Location and number per MEP drawings; securely fixed"
+     ]
+    ]
+   }
+  },
+  "40": {
+   "category": "假設及基礎工程",
+   "title": "回填夯實施工自主檢查表",
+   "sub": "回填夯實",
+   "items": [
+    [
+     "回填時機",
+     "結構體達設計強度，外牆防水層及保護層完成後始可回填"
+    ],
+    [
+     "回填前清理",
+     "積水抽乾，木料、垃圾等雜物清除"
+    ],
+    [
+     "回填材料",
+     "依設計圖說，不得含有機物、垃圾、混凝土塊\n最大粒徑 ≦ ____ cm"
+    ],
+    [
+     "分層厚度",
+     "每層鬆方厚度 ≦ ____ cm"
+    ],
+    [
+     "含水量",
+     "接近最佳含水量 ____ %"
+    ],
+    [
+     "夯實機具",
+     "結構物旁使用小型夯實機，不得以重機具衝擊結構物"
+    ],
+    [
+     "夯實度",
+     "依規範 ≧ ____ %（改良式普氏試驗）"
+    ],
+    [
+     "工地密度試驗",
+     "依規範頻率辦理，記錄試驗位置及結果"
+    ],
+    [
+     "防水層保護",
+     "回填時不得損壞外牆防水層及保護板"
+    ],
+    [
+     "埋設管線保護",
+     "管線周圍以細砂或細料回填"
+    ],
+    [
+     "完成面高程、坡度",
+     "依設計圖說，排水坡度正確"
+    ],
+    [
+     "完成面",
+     "平整，無明顯沉陷、龜裂"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công lấp đất và đầm nén",
+    "sub": "Lấp đất và đầm nén",
+    "items": [
+     [
+      "Thời điểm lấp đất",
+      "Kết cấu đạt cường độ thiết kế, lớp chống thấm và lớp bảo vệ tường ngoài hoàn thành mới được lấp đất"
+     ],
+     [
+      "Dọn dẹp trước khi lấp",
+      "Bơm hết nước đọng, dọn sạch gỗ, rác và vật lạ"
+     ],
+     [
+      "Vật liệu lấp",
+      "Theo bản vẽ thiết kế, không được lẫn chất hữu cơ, rác, khối bê tông\nCỡ hạt lớn nhất ≦ ____ cm"
+     ],
+     [
+      "Chiều dày mỗi lớp",
+      "Chiều dày đất tơi mỗi lớp ≦ ____ cm"
+     ],
+     [
+      "Độ ẩm",
+      "Gần độ ẩm tối ưu ____ %"
+     ],
+     [
+      "Máy đầm",
+      "Cạnh công trình dùng máy đầm nhỏ, không được dùng máy móc hạng nặng va đập vào kết cấu"
+     ],
+     [
+      "Độ chặt",
+      "Theo quy chuẩn ≧ ____ % (thí nghiệm Proctor cải tiến)"
+     ],
+     [
+      "Thí nghiệm dung trọng hiện trường",
+      "Thực hiện theo tần suất quy chuẩn, ghi lại vị trí và kết quả thí nghiệm"
+     ],
+     [
+      "Bảo vệ lớp chống thấm",
+      "Khi lấp không được làm hỏng lớp chống thấm và tấm bảo vệ tường ngoài"
+     ],
+     [
+      "Bảo vệ đường ống chôn ngầm",
+      "Xung quanh đường ống lấp bằng cát mịn hoặc vật liệu hạt mịn"
+     ],
+     [
+      "Cao độ, độ dốc bề mặt hoàn thiện",
+      "Theo bản vẽ thiết kế, độ dốc thoát nước chính xác"
+     ],
+     [
+      "Bề mặt hoàn thiện",
+      "Phẳng, không có lún, nứt rõ rệt"
+     ]
+    ]
+   },
+   "hold": [
+    0,
+    6
+   ],
+   "en": {
+    "title": "Backfill & Compaction — Self-Inspection",
+    "sub": "Backfill & Compaction",
+    "items": [
+     [
+      "Backfill timing",
+      "Backfill only after the structure reaches design strength and the exterior wall waterproofing and protection layer are completed"
+     ],
+     [
+      "Cleaning before backfill",
+      "Standing water pumped out; timber, trash and debris removed"
+     ],
+     [
+      "Backfill material",
+      "Per design drawings; free of organic matter, trash and concrete pieces\nMaximum particle size ≦ ____ cm"
+     ],
+     [
+      "Lift thickness",
+      "Loose lift thickness ≦ ____ cm"
+     ],
+     [
+      "Moisture content",
+      "Near optimum moisture content ____ %"
+     ],
+     [
+      "Compaction equipment",
+      "Use small compactors next to structures; heavy equipment must not impact the structure"
+     ],
+     [
+      "Degree of compaction",
+      "Per specifications ≧ ____ % (modified Proctor test)"
+     ],
+     [
+      "Field density test",
+      "At the specified frequency; record test locations and results"
+     ],
+     [
+      "Protection of waterproofing",
+      "Backfilling must not damage exterior wall waterproofing or protection boards"
+     ],
+     [
+      "Protection of buried pipes",
+      "Backfill around pipes with fine sand or fine material"
+     ],
+     [
+      "Finished elevation and slope",
+      "Per design drawings; drainage slope correct"
+     ],
+     [
+      "Finished surface",
+      "Level; no visible settlement or cracking"
+     ]
+    ]
+   }
+  },
+  "41": {
+   "category": "模板工程",
+   "title": "樓梯模板工程施工自主檢查表",
+   "sub": "樓梯模板工程",
+   "items": [
+    [
+     "放樣",
+     "依樓梯施工圖，起迄點及平台位置正確"
+    ],
+    [
+     "梯板厚度",
+     "依設計圖說 ____ cm"
+    ],
+    [
+     "樓梯淨寬",
+     "依設計圖說 ____ cm"
+    ],
+    [
+     "級高",
+     "依設計圖說 ____ cm，同一梯段各級一致"
+    ],
+    [
+     "級深",
+     "依設計圖說 ____ cm，同一梯段各級一致"
+    ],
+    [
+     "平台高程",
+     "依樓層高程及設計圖說"
+    ],
+    [
+     "底模支撐",
+     "鋼管支撐間距 ____ cm，設斜撐，基腳穩固"
+    ],
+    [
+     "踏步側模",
+     "固定牢靠，垂直平順"
+    ],
+    [
+     "模板接縫",
+     "接縫密合，無漏漿之虞"
+    ],
+    [
+     "預埋件",
+     "扶手、欄杆預埋件位置及數量依設計圖說"
+    ],
+    [
+     "施工縫位置",
+     "依設計圖說或監造指示"
+    ],
+    [
+     "模板面清潔",
+     "清潔無雜物，脫模劑塗佈均勻"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cốp pha cầu thang",
+    "sub": "Công tác cốp pha cầu thang",
+    "items": [
+     [
+      "Định vị",
+      "Theo bản vẽ thi công cầu thang, vị trí điểm đầu, điểm cuối và chiếu nghỉ chính xác"
+     ],
+     [
+      "Chiều dày bản thang",
+      "Theo bản vẽ thiết kế ____ cm"
+     ],
+     [
+      "Chiều rộng thông thủy cầu thang",
+      "Theo bản vẽ thiết kế ____ cm"
+     ],
+     [
+      "Chiều cao bậc",
+      "Theo bản vẽ thiết kế ____ cm, các bậc trong cùng một vế thang đồng đều"
+     ],
+     [
+      "Chiều sâu bậc",
+      "Theo bản vẽ thiết kế ____ cm, các bậc trong cùng một vế thang đồng đều"
+     ],
+     [
+      "Cao độ chiếu nghỉ",
+      "Theo cao độ tầng và bản vẽ thiết kế"
+     ],
+     [
+      "Chống đỡ ván đáy",
+      "Khoảng cách cây chống thép ống ____ cm, có giằng chéo, chân chống vững chắc"
+     ],
+     [
+      "Cốp pha thành bậc",
+      "Cố định chắc chắn, thẳng đứng, phẳng đều"
+     ],
+     [
+      "Mối nối cốp pha",
+      "Mối nối khít, không có nguy cơ rò rỉ vữa"
+     ],
+     [
+      "Chi tiết chôn sẵn",
+      "Vị trí và số lượng chi tiết chôn sẵn cho tay vịn, lan can theo bản vẽ thiết kế"
+     ],
+     [
+      "Vị trí mạch ngừng thi công",
+      "Theo bản vẽ thiết kế hoặc chỉ dẫn của tư vấn giám sát"
+     ],
+     [
+      "Vệ sinh bề mặt cốp pha",
+      "Sạch sẽ, không có vật lạ, chất chống dính quét đều"
+     ]
+    ]
+   },
+   "hold": [
+    3,
+    4
+   ],
+   "safety": [
+    6
+   ],
+   "en": {
+    "title": "Stair Formwork — Self-Inspection",
+    "sub": "Stair Formwork",
+    "items": [
+     [
+      "Setting out",
+      "Per stair shop drawings; start, end and landing locations correct"
+     ],
+     [
+      "Waist slab thickness",
+      "Per design drawings ____ cm"
+     ],
+     [
+      "Clear stair width",
+      "Per design drawings ____ cm"
+     ],
+     [
+      "Riser height",
+      "Per design drawings ____ cm; uniform within each flight"
+     ],
+     [
+      "Tread depth",
+      "Per design drawings ____ cm; uniform within each flight"
+     ],
+     [
+      "Landing elevation",
+      "Per floor elevations and design drawings"
+     ],
+     [
+      "Soffit shoring",
+      "Steel pipe shores @ ____ cm, with diagonal braces, firm footing"
+     ],
+     [
+      "Riser side forms",
+      "Securely fixed, plumb and even"
+     ],
+     [
+      "Form joints",
+      "Tight joints, no risk of grout leakage"
+     ],
+     [
+      "Embedded items",
+      "Location and number of handrail and railing embeds per design drawings"
+     ],
+     [
+      "Construction joint location",
+      "Per design drawings or as directed by the supervising engineer"
+     ],
+     [
+      "Form face cleanliness",
+      "Clean and free of debris; form release agent applied evenly"
+     ]
+    ]
+   }
+  },
+  "42": {
+   "category": "鋼筋工程",
+   "title": "樓梯鋼筋工程施工自主檢查表",
+   "sub": "樓梯鋼筋工程",
+   "items": [
+    [
+     "鋼筋規格",
+     "號數、材質依設計圖說"
+    ],
+    [
+     "梯板主筋",
+     "直徑、間距、錨定長度依設計圖說"
+    ],
+    [
+     "分佈筋",
+     "直徑、間距依設計圖說"
+    ],
+    [
+     "轉折處鋼筋",
+     "梯板與平台內轉折處鋼筋應分開彎折錨定，不得連續彎折"
+    ],
+    [
+     "平台鋼筋",
+     "直徑、間距依設計圖說"
+    ],
+    [
+     "搭接長度",
+     "依設計圖說"
+    ],
+    [
+     "錨定入梁、板",
+     "錨定長度依設計圖說"
+    ],
+    [
+     "保護層",
+     "樓梯板 2cm\n墊塊設置穩固"
+    ],
+    [
+     "綁紮",
+     "交點綁紮牢固，無鬆脫位移"
+    ],
+    [
+     "預埋件",
+     "扶手、欄杆預埋件位置正確，不影響鋼筋"
+    ],
+    [
+     "鋼筋清潔",
+     "無油污、泥土及浮鏽"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cốt thép cầu thang",
+    "sub": "Công tác cốt thép cầu thang",
+    "items": [
+     [
+      "Quy cách cốt thép",
+      "Số hiệu, mác thép theo bản vẽ thiết kế"
+     ],
+     [
+      "Thép chủ bản thang",
+      "Đường kính, khoảng cách, chiều dài neo theo bản vẽ thiết kế"
+     ],
+     [
+      "Thép phân bố",
+      "Đường kính, khoảng cách theo bản vẽ thiết kế"
+     ],
+     [
+      "Cốt thép tại chỗ gãy khúc",
+      "Cốt thép tại góc gãy trong giữa bản thang và chiếu nghỉ phải bẻ và neo riêng, không được bẻ liên tục"
+     ],
+     [
+      "Cốt thép chiếu nghỉ",
+      "Đường kính, khoảng cách theo bản vẽ thiết kế"
+     ],
+     [
+      "Chiều dài nối chồng",
+      "Theo bản vẽ thiết kế"
+     ],
+     [
+      "Neo vào dầm, sàn",
+      "Chiều dài neo theo bản vẽ thiết kế"
+     ],
+     [
+      "Lớp bê tông bảo vệ",
+      "Bản thang 2cm\nCon kê đặt chắc chắn"
+     ],
+     [
+      "Buộc thép",
+      "Các điểm giao buộc chắc chắn, không lỏng, không xê dịch"
+     ],
+     [
+      "Chi tiết chôn sẵn",
+      "Vị trí chi tiết chôn sẵn cho tay vịn, lan can chính xác, không ảnh hưởng đến cốt thép"
+     ],
+     [
+      "Vệ sinh cốt thép",
+      "Không dính dầu mỡ, bùn đất và gỉ bề mặt"
+     ]
+    ]
+   },
+   "hold": [
+    1,
+    3,
+    7
+   ],
+   "en": {
+    "title": "Stair Rebar — Self-Inspection",
+    "sub": "Stair Rebar",
+    "items": [
+     [
+      "Bar specifications",
+      "Size and grade per design drawings"
+     ],
+     [
+      "Main bars of waist slab",
+      "Diameter, spacing and anchorage length per design drawings"
+     ],
+     [
+      "Distribution bars",
+      "Diameter and spacing per design drawings"
+     ],
+     [
+      "Bars at bends (kinks)",
+      "At inside bends between waist slab and landing, bars bent and anchored separately; no continuous bending"
+     ],
+     [
+      "Landing bars",
+      "Diameter and spacing per design drawings"
+     ],
+     [
+      "Lap length",
+      "Per design drawings"
+     ],
+     [
+      "Anchorage into beams and slabs",
+      "Anchorage length per design drawings"
+     ],
+     [
+      "Concrete cover",
+      "Stair slab 2 cm\nSpacer blocks securely placed"
+     ],
+     [
+      "Tying",
+      "Intersections tied securely; no loosening or displacement"
+     ],
+     [
+      "Embedded items",
+      "Handrail and railing embeds correctly located without disturbing rebar"
+     ],
+     [
+      "Rebar cleanliness",
+      "Free of oil, mud and loose rust"
+     ]
+    ]
+   }
+  },
+  "43": {
+   "category": "機電設備工程",
+   "title": "給水管試壓施工自主檢查表",
+   "sub": "給水管試壓",
+   "items": [
+    [
+     "管材規格",
+     "材質、管徑、廠牌依核定送審資料"
+    ],
+    [
+     "配管路徑",
+     "依給水施工圖"
+    ],
+    [
+     "管路固定",
+     "吊架、支架間距 ____ cm，固定牢靠"
+    ],
+    [
+     "接頭",
+     "接合確實，無鬆動、無滲漏"
+    ],
+    [
+     "套管",
+     "穿梁、穿牆套管預留，位置正確"
+    ],
+    [
+     "防火填塞",
+     "穿越防火區劃處以防火材料填塞"
+    ],
+    [
+     "管口封閉",
+     "施工中管口封閉，防止異物進入"
+    ],
+    [
+     "冷熱水管位置",
+     "依設計圖說，左熱右冷"
+    ],
+    [
+     "試壓時機",
+     "混凝土澆置或封牆前試壓；粉刷或貼磚前再次試壓"
+    ],
+    [
+     "試壓壓力及時間",
+     "≧10 kg/cm²，保持60分鐘無滲漏\n起始 ____ / 終止 ____ kg/cm²"
+    ],
+    [
+     "壓力錶",
+     "經校正且於有效期限內"
+    ],
+    [
+     "保溫及標示",
+     "熱水管保溫依設計圖說，管路標示用途及流向"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công thử áp ống cấp nước",
+    "sub": "Thử áp ống cấp nước",
+    "items": [
+     [
+      "Quy cách ống",
+      "Vật liệu, đường kính, nhãn hiệu theo hồ sơ trình duyệt đã phê duyệt"
+     ],
+     [
+      "Tuyến đi ống",
+      "Theo bản vẽ thi công cấp nước"
+     ],
+     [
+      "Cố định đường ống",
+      "Khoảng cách giá treo, giá đỡ ____ cm, cố định chắc chắn"
+     ],
+     [
+      "Mối nối",
+      "Nối chắc chắn, không lỏng, không rò rỉ"
+     ],
+     [
+      "Ống lồng",
+      "Đã chừa ống lồng xuyên dầm, xuyên tường, vị trí chính xác"
+     ],
+     [
+      "Chèn chống cháy",
+      "Chỗ xuyên qua ranh giới khoang chống cháy được chèn bằng vật liệu chống cháy"
+     ],
+     [
+      "Bịt miệng ống",
+      "Trong thi công bịt kín miệng ống, tránh vật lạ lọt vào"
+     ],
+     [
+      "Vị trí ống nước nóng, lạnh",
+      "Theo bản vẽ thiết kế, nóng bên trái, lạnh bên phải"
+     ],
+     [
+      "Thời điểm thử áp",
+      "Thử áp trước khi đổ bê tông hoặc bít tường; thử áp lại trước khi trát hoặc ốp gạch"
+     ],
+     [
+      "Áp lực và thời gian thử",
+      "≧10 kg/cm², giữ 60 phút không rò rỉ\nBan đầu ____ / Kết thúc ____ kg/cm²"
+     ],
+     [
+      "Đồng hồ áp lực",
+      "Đã hiệu chuẩn và còn trong thời hạn hiệu lực"
+     ],
+     [
+      "Bảo ôn và đánh dấu",
+      "Bảo ôn ống nước nóng theo bản vẽ thiết kế, ghi rõ công dụng và chiều dòng chảy trên đường ống"
+     ]
+    ]
+   },
+   "hold": [
+    9
+   ],
+   "en": {
+    "title": "Water Supply Pipe Pressure Test — Self-Inspection",
+    "sub": "Water Supply Pipe Pressure Test",
+    "items": [
+     [
+      "Pipe specifications",
+      "Material, size and brand per approved submittals"
+     ],
+     [
+      "Pipe routing",
+      "Per water supply shop drawings"
+     ],
+     [
+      "Pipe supports",
+      "Hangers and supports @ ____ cm, securely fixed"
+     ],
+     [
+      "Joints",
+      "Properly made; not loose, no leaks"
+     ],
+     [
+      "Sleeves",
+      "Sleeves provided through beams and walls, correctly located"
+     ],
+     [
+      "Firestopping",
+      "Penetrations through fire compartments sealed with firestop material"
+     ],
+     [
+      "Pipe ends sealed",
+      "Pipe ends capped during construction to keep out debris"
+     ],
+     [
+      "Hot and cold water pipe positions",
+      "Per design drawings; hot on the left, cold on the right"
+     ],
+     [
+      "Test timing",
+      "Test before concreting or closing walls; test again before plastering or tiling"
+     ],
+     [
+      "Test pressure and duration",
+      "≧ 10 kg/cm², held 60 minutes with no leaks\nStart ____ / end ____ kg/cm²"
+     ],
+     [
+      "Pressure gauge",
+      "Calibrated and within validity period"
+     ],
+     [
+      "Insulation and labeling",
+      "Hot water pipe insulation per design drawings; pipes labeled with service and flow direction"
+     ]
+    ]
+   }
+  },
+  "44": {
+   "category": "機電設備工程",
+   "title": "排水管試水施工自主檢查表",
+   "sub": "排水管試水",
+   "items": [
+    [
+     "管材規格",
+     "材質、管徑、廠牌依核定送審資料"
+    ],
+    [
+     "配管路徑",
+     "依排水施工圖"
+    ],
+    [
+     "排水坡度",
+     "依設計圖說 1/ ____"
+    ],
+    [
+     "存水彎",
+     "封水深度 5~10cm"
+    ],
+    [
+     "通氣管",
+     "連接位置及管徑依設計圖說"
+    ],
+    [
+     "清潔口",
+     "設置位置依設計圖說，便於清理"
+    ],
+    [
+     "管路固定",
+     "吊架、支架間距 ____ cm，固定牢靠"
+    ],
+    [
+     "穿樓板處理",
+     "套管預留，周邊防水處理確實"
+    ],
+    [
+     "落水頭",
+     "高程低於完成面，周邊防水收邊確實"
+    ],
+    [
+     "滿水試驗",
+     "灌水至最高開口，保持60分鐘無滲漏"
+    ],
+    [
+     "通水試驗",
+     "排水順暢，無阻塞、無倒灌"
+    ],
+    [
+     "管口封閉",
+     "施工中管口封閉，防止異物進入"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công thử nước ống thoát nước",
+    "sub": "Thử nước ống thoát nước",
+    "items": [
+     [
+      "Quy cách ống",
+      "Vật liệu, đường kính, nhãn hiệu theo hồ sơ trình duyệt đã phê duyệt"
+     ],
+     [
+      "Tuyến đi ống",
+      "Theo bản vẽ thi công thoát nước"
+     ],
+     [
+      "Độ dốc thoát nước",
+      "Theo bản vẽ thiết kế 1/ ____"
+     ],
+     [
+      "Bẫy nước (xi phông)",
+      "Chiều sâu nước bịt 5~10cm"
+     ],
+     [
+      "Ống thông hơi",
+      "Vị trí đấu nối và đường kính ống theo bản vẽ thiết kế"
+     ],
+     [
+      "Lỗ thông tắc",
+      "Vị trí lắp đặt theo bản vẽ thiết kế, thuận tiện vệ sinh"
+     ],
+     [
+      "Cố định đường ống",
+      "Khoảng cách giá treo, giá đỡ ____ cm, cố định chắc chắn"
+     ],
+     [
+      "Xử lý chỗ xuyên sàn",
+      "Đã chừa ống lồng, xử lý chống thấm xung quanh chắc chắn"
+     ],
+     [
+      "Phễu thu nước sàn",
+      "Cao độ thấp hơn mặt hoàn thiện, xử lý viền chống thấm xung quanh chắc chắn"
+     ],
+     [
+      "Thử nước đầy ống",
+      "Đổ nước đến miệng ống cao nhất, giữ 60 phút không rò rỉ"
+     ],
+     [
+      "Thử thông nước",
+      "Thoát nước thông suốt, không tắc, không chảy ngược"
+     ],
+     [
+      "Bịt miệng ống",
+      "Trong thi công bịt kín miệng ống, tránh vật lạ lọt vào"
+     ]
+    ]
+   },
+   "hold": [
+    2,
+    9
+   ],
+   "en": {
+    "title": "Drain Pipe Water Test — Self-Inspection",
+    "sub": "Drain Pipe Water Test",
+    "items": [
+     [
+      "Pipe specifications",
+      "Material, size and brand per approved submittals"
+     ],
+     [
+      "Pipe routing",
+      "Per drainage shop drawings"
+     ],
+     [
+      "Drainage slope",
+      "Per design drawings 1/ ____"
+     ],
+     [
+      "Traps",
+      "Trap seal depth 5–10 cm"
+     ],
+     [
+      "Vent pipes",
+      "Connection locations and sizes per design drawings"
+     ],
+     [
+      "Cleanouts",
+      "Located per design drawings, accessible for cleaning"
+     ],
+     [
+      "Pipe supports",
+      "Hangers and supports @ ____ cm, securely fixed"
+     ],
+     [
+      "Floor penetrations",
+      "Sleeves provided; waterproofing around them done properly"
+     ],
+     [
+      "Floor drains",
+      "Set below finished floor level; waterproofing properly finished around them"
+     ],
+     [
+      "Water (fill) test",
+      "Fill to the highest opening and hold 60 minutes with no leaks"
+     ],
+     [
+      "Flow test",
+      "Drains freely; no blockage or backflow"
+     ],
+     [
+      "Pipe ends sealed",
+      "Pipe ends capped during construction to keep out debris"
+     ]
+    ]
+   }
+  },
+  "45": {
+   "category": "機電設備工程",
+   "title": "配線及絕緣電阻測試施工自主檢查表",
+   "sub": "配線及絕緣電阻測試",
+   "items": [
+    [
+     "電線規格",
+     "線徑、材質、廠牌依核定送審資料"
+    ],
+    [
+     "穿線前管路",
+     "管內清理，無積水、雜物"
+    ],
+    [
+     "管內線數",
+     "導線總截面積不超過管截面積40%"
+    ],
+    [
+     "接頭位置",
+     "管內不得有接頭，接頭應於出線盒內"
+    ],
+    [
+     "線色區分",
+     "接地線綠色，中性線白色或灰色"
+    ],
+    [
+     "接地線連接",
+     "依設計圖說，連接確實"
+    ],
+    [
+     "迴路標示",
+     "配電盤迴路編號與單線圖一致"
+    ],
+    [
+     "漏電斷路器",
+     "浴室、潮濕場所等依規定裝設"
+    ],
+    [
+     "開關、插座安裝",
+     "高度、位置依設計圖說"
+    ],
+    [
+     "絕緣電阻測試儀器",
+     "500V 高阻計，經校正且於有效期限內"
+    ],
+    [
+     "絕緣電阻值",
+     "對地150V以下 ≧0.1MΩ\n對地151~300V ≧0.2MΩ\n300V以上 ≧0.4MΩ"
+    ],
+    [
+     "測試紀錄",
+     "逐迴路記錄實測值 ____ MΩ"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công đi dây và đo điện trở cách điện",
+    "sub": "Đi dây và đo điện trở cách điện",
+    "items": [
+     [
+      "Quy cách dây điện",
+      "Tiết diện dây, vật liệu, nhãn hiệu theo hồ sơ trình duyệt đã phê duyệt"
+     ],
+     [
+      "Đường ống trước khi kéo dây",
+      "Đã làm sạch trong ống, không đọng nước, không có vật lạ"
+     ],
+     [
+      "Số dây trong ống",
+      "Tổng tiết diện dây dẫn không vượt quá 40% tiết diện ống"
+     ],
+     [
+      "Vị trí mối nối",
+      "Trong ống không được có mối nối, mối nối phải nằm trong hộp đầu ra"
+     ],
+     [
+      "Phân biệt màu dây",
+      "Dây tiếp địa màu xanh lá, dây trung tính màu trắng hoặc xám"
+     ],
+     [
+      "Đấu nối dây tiếp địa",
+      "Theo bản vẽ thiết kế, đấu nối chắc chắn"
+     ],
+     [
+      "Ghi nhãn mạch",
+      "Số mạch trên tủ điện khớp với sơ đồ một sợi"
+     ],
+     [
+      "Cầu dao chống rò điện (ELCB)",
+      "Lắp đặt theo quy định tại phòng tắm, nơi ẩm ướt"
+     ],
+     [
+      "Lắp đặt công tắc, ổ cắm",
+      "Chiều cao, vị trí theo bản vẽ thiết kế"
+     ],
+     [
+      "Thiết bị đo điện trở cách điện",
+      "Megohm kế 500V, đã hiệu chuẩn và còn trong thời hạn hiệu lực"
+     ],
+     [
+      "Trị số điện trở cách điện",
+      "Điện áp so với đất từ 150V trở xuống ≧ 0,1MΩ\nĐiện áp so với đất 151~300V ≧ 0,2MΩ\nTrên 300V ≧ 0,4MΩ"
+     ],
+     [
+      "Biên bản đo",
+      "Ghi trị số đo thực tế cho từng mạch ____ MΩ"
+     ]
+    ]
+   },
+   "hold": [
+    10
+   ],
+   "en": {
+    "title": "Wiring & Insulation Resistance Test — Self-Inspection",
+    "sub": "Wiring & Insulation Resistance Test",
+    "items": [
+     [
+      "Cable specifications",
+      "Conductor size, material and brand per approved submittals"
+     ],
+     [
+      "Conduits before pulling wire",
+      "Conduits cleaned, free of water and debris"
+     ],
+     [
+      "Number of conductors in conduit",
+      "Total conductor cross-section not more than 40% of conduit area"
+     ],
+     [
+      "Splice locations",
+      "No splices inside conduits; splices made in outlet or junction boxes"
+     ],
+     [
+      "Conductor color coding",
+      "Grounding conductor green; neutral white or gray"
+     ],
+     [
+      "Grounding conductor connections",
+      "Per design drawings, properly connected"
+     ],
+     [
+      "Circuit labeling",
+      "Panel circuit numbers match the single-line diagram"
+     ],
+     [
+      "Ground-fault circuit interrupters (GFCI/RCD)",
+      "Installed in bathrooms, damp locations, etc. as required"
+     ],
+     [
+      "Switch and receptacle installation",
+      "Height and location per design drawings"
+     ],
+     [
+      "Insulation resistance tester",
+      "500 V megohmmeter, calibrated and within validity period"
+     ],
+     [
+      "Insulation resistance values",
+      "150 V or less to ground: ≧ 0.1 MΩ\n151–300 V to ground: ≧ 0.2 MΩ\nOver 300 V: ≧ 0.4 MΩ"
+     ],
+     [
+      "Test records",
+      "Measured value recorded for each circuit ____ MΩ"
+     ]
+    ]
+   }
+  },
+  "46": {
+   "category": "假設及基礎工程",
+   "title": "中間樁及構台樁施工自主檢查表",
+   "sub": "中間樁及構台樁工程",
+   "items": [
+    [
+     "中間樁材料長度",
+     "H350*350*12*19，L=11.5M"
+    ],
+    [
+     "構台樁材料長度",
+     "H350*350*12*19，L=11.5M"
+    ],
+    [
+     "中間樁點位放樣",
+     "誤差≦5cm"
+    ],
+    [
+     "中間樁打設深度",
+     "符合圖說"
+    ],
+    [
+     "垂直度",
+     "因地質不同而異"
+    ],
+    [
+     "構台樁打設深度",
+     "符合圖說"
+    ],
+    [
+     "構台樁續接",
+     "平整及滿銲"
+    ],
+    [
+     "接樁後垂直度",
+     "保持平整"
+    ],
+    [
+     "完成樁頂高程",
+     "符合圖說"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công cọc trung gian và cọc sàn công tác",
+    "sub": "Công tác cọc trung gian và cọc sàn công tác",
+    "items": [
+     [
+      "Chiều dài vật liệu cọc trung gian",
+      "H350*350*12*19, L=11,5M"
+     ],
+     [
+      "Chiều dài vật liệu cọc sàn công tác",
+      "H350*350*12*19, L=11,5M"
+     ],
+     [
+      "Định vị điểm cọc trung gian",
+      "Sai số ≦ 5cm"
+     ],
+     [
+      "Chiều sâu đóng cọc trung gian",
+      "Đúng bản vẽ"
+     ],
+     [
+      "Độ thẳng đứng",
+      "Thay đổi tùy theo địa chất"
+     ],
+     [
+      "Chiều sâu đóng cọc sàn công tác",
+      "Đúng bản vẽ"
+     ],
+     [
+      "Nối cọc sàn công tác",
+      "Phẳng và hàn kín đầy"
+     ],
+     [
+      "Độ thẳng đứng sau khi nối cọc",
+      "Giữ phẳng"
+     ],
+     [
+      "Cao độ đỉnh cọc hoàn thành",
+      "Đúng bản vẽ"
+     ]
+    ]
+   },
+   "hold": [
+    2,
+    4
+   ],
+   "en": {
+    "title": "King Posts & Platform Piles — Self-Inspection",
+    "sub": "King Posts & Platform Piles",
+    "items": [
+     [
+      "King post material and length",
+      "H350×350×12×19, L = 11.5 m"
+     ],
+     [
+      "Platform pile material and length",
+      "H350×350×12×19, L = 11.5 m"
+     ],
+     [
+      "Setting out of king post locations",
+      "Error ≦ 5 cm"
+     ],
+     [
+      "King post embedment depth",
+      "Conforms to drawings"
+     ],
+     [
+      "Plumbness",
+      "Varies with soil conditions"
+     ],
+     [
+      "Platform pile embedment depth",
+      "Conforms to drawings"
+     ],
+     [
+      "Platform pile splices",
+      "Flush and fully welded"
+     ],
+     [
+      "Plumbness after splicing",
+      "Kept true"
+     ],
+     [
+      "Pile top elevation after completion",
+      "Conforms to drawings"
+     ]
+    ]
+   }
+  },
+  "47": {
+   "category": "假設及基礎工程",
+   "title": "構台施工自主檢查表",
+   "sub": "構台工程",
+   "items": [
+    [
+     "型鋼材料進場",
+     "主樑 H400*400*13*21\n副樑 H350*350*12*19"
+    ],
+    [
+     "覆工板材料進場",
+     "MD-200×100×20"
+    ],
+    [
+     "構台高程",
+     "依設計圖說，並不影響第一層支撐架設"
+    ],
+    [
+     "構台主副樑架設",
+     "符合設計圖說"
+    ],
+    [
+     "覆工板架設",
+     "符合設計圖說"
+    ],
+    [
+     "覆工鈑固定",
+     "角鐵擋燒焊"
+    ],
+    [
+     "安全欄杆設置",
+     "依勞工安全規定設置"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công sàn công tác",
+    "sub": "Công tác sàn công tác",
+    "items": [
+     [
+      "Thép hình vật liệu nhập công trường",
+      "Dầm chính H400*400*13*21\nDầm phụ H350*350*12*19"
+     ],
+     [
+      "Tấm sàn phủ (tấm lót đường) nhập công trường",
+      "MD-200×100×20"
+     ],
+     [
+      "Cao độ sàn công tác",
+      "Theo bản vẽ thiết kế, không ảnh hưởng việc lắp đặt thanh chống tầng thứ nhất"
+     ],
+     [
+      "Lắp dựng dầm chính, dầm phụ sàn công tác",
+      "Đúng bản vẽ thiết kế"
+     ],
+     [
+      "Lắp đặt tấm sàn phủ",
+      "Đúng bản vẽ thiết kế"
+     ],
+     [
+      "Cố định tấm sàn phủ",
+      "Hàn thép góc chặn"
+     ],
+     [
+      "Lắp đặt lan can an toàn",
+      "Lắp đặt theo quy định an toàn lao động"
+     ]
+    ]
+   },
+   "hold": [
+    3
+   ],
+   "safety": [
+    5,
+    6
+   ],
+   "en": {
+    "title": "Working Platform — Self-Inspection",
+    "sub": "Working Platform",
+    "items": [
+     [
+      "Steel section delivery",
+      "Main beams H400×400×13×21\nSecondary beams H350×350×12×19"
+     ],
+     [
+      "Deck plate delivery",
+      "MD-200×100×20"
+     ],
+     [
+      "Platform elevation",
+      "Per design drawings; must not interfere with installing the first level of struts"
+     ],
+     [
+      "Erection of main and secondary beams",
+      "Conforms to design drawings"
+     ],
+     [
+      "Deck plate installation",
+      "Conforms to design drawings"
+     ],
+     [
+      "Deck plate restraint",
+      "Angle stoppers welded"
+     ],
+     [
+      "Guardrails",
+      "Installed per occupational safety regulations"
+     ]
+    ]
+   }
+  },
+  "48": {
+   "category": "假設及基礎工程",
+   "title": "水平支撐施工自主檢查表",
+   "sub": "水平支撐工程",
+   "items": [
+    [
+     "水平支撐材料規格",
+     "H350*350*12*19"
+    ],
+    [
+     "三角托架高程放樣",
+     "誤差≦5cm"
+    ],
+    [
+     "三角托架固定",
+     "需鎖固"
+    ],
+    [
+     "支撐安裝軸線",
+     "需無歪斜"
+    ],
+    [
+     "支撐與支撐接合處",
+     "需以連接鈑及螺栓接合"
+    ],
+    [
+     "圍苓吊放水平度",
+     "≦5cm"
+    ],
+    [
+     "圍苓與支撐接合",
+     "是否補強、緊固"
+    ],
+    [
+     "圍苓與鋼鈑樁接觸面",
+     "使用fc'280kgf/cm2背填"
+    ],
+    [
+     "支撐與中間樁三角架",
+     "U型螺栓接合"
+    ],
+    [
+     "土壓計及油壓計設置位置及固定方式",
+     "依設計圖說"
+    ],
+    [
+     "土壓計及支撐應變計之觀測",
+     "依監測警戒值管理"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công thanh chống ngang",
+    "sub": "Công tác thanh chống ngang",
+    "items": [
+     [
+      "Quy cách vật liệu thanh chống ngang",
+      "H350*350*12*19"
+     ],
+     [
+      "Định vị cao độ giá đỡ tam giác",
+      "Sai số ≦ 5cm"
+     ],
+     [
+      "Cố định giá đỡ tam giác",
+      "Phải bắt bu lông chắc chắn"
+     ],
+     [
+      "Trục lắp đặt thanh chống",
+      "Không được lệch, nghiêng"
+     ],
+     [
+      "Chỗ nối giữa các thanh chống",
+      "Phải nối bằng bản mã và bu lông"
+     ],
+     [
+      "Độ ngang bằng khi cẩu lắp dầm vành (wale)",
+      "≦ 5cm"
+     ],
+     [
+      "Liên kết dầm vành với thanh chống",
+      "Đã gia cường, siết chặt chưa"
+     ],
+     [
+      "Mặt tiếp xúc dầm vành với cọc ván thép",
+      "Chèn lấp phía sau bằng bê tông fc'280kgf/cm2"
+     ],
+     [
+      "Thanh chống với giá tam giác cọc trung gian",
+      "Liên kết bằng bu lông chữ U"
+     ],
+     [
+      "Vị trí lắp đặt và cách cố định áp kế đất, áp kế dầu",
+      "Theo bản vẽ thiết kế"
+     ],
+     [
+      "Quan trắc áp kế đất và đồng hồ đo biến dạng thanh chống",
+      "Quản lý theo giá trị cảnh báo quan trắc"
+     ]
+    ]
+   },
+   "hold": [
+    4,
+    6
+   ],
+   "safety": [
+    10
+   ],
+   "en": {
+    "title": "Horizontal Struts — Self-Inspection",
+    "sub": "Horizontal Struts",
+    "items": [
+     [
+      "Strut material specifications",
+      "H350×350×12×19"
+     ],
+     [
+      "Setting out of bracket elevations",
+      "Error ≦ 5 cm"
+     ],
+     [
+      "Bracket fixing",
+      "Bolted tight"
+     ],
+     [
+      "Strut alignment",
+      "Not skewed"
+     ],
+     [
+      "Strut-to-strut connections",
+      "Connected with splice plates and bolts"
+     ],
+     [
+      "Levelness of wales when hoisted into place",
+      "≦ 5 cm"
+     ],
+     [
+      "Wale-to-strut connections",
+      "Stiffened and tightened"
+     ],
+     [
+      "Contact between wales and sheet piles",
+      "Back-filled with fc' 280 kgf/cm² concrete"
+     ],
+     [
+      "Strut-to-king post bracket connection",
+      "Connected with U-bolts"
+     ],
+     [
+      "Locations and fixing of earth pressure cells and hydraulic jacks (gauges)",
+      "Per design drawings"
+     ],
+     [
+      "Monitoring of earth pressure cells and strut strain gauges",
+      "Managed against monitoring alert levels"
+     ]
+    ]
+   }
+  },
+  "50": {
+   "category": "假設及基礎工程",
+   "title": "施工圍籬工程施工自主檢查表",
+   "sub": "施工圍籬工程",
+   "items": [
+    [
+     "圍籬位置及範圍",
+     "依圍籬配置圖，不得占用道路及人行道"
+    ],
+    [
+     "圍籬高度",
+     "依當地建管規定：____ m\n（常見：臨 8m 以上道路≧2.4m，其餘≧1.8m）"
+    ],
+    [
+     "立柱規格及間距",
+     "依施工圖：____（各工地自行填寫）"
+    ],
+    [
+     "斜撐、基座及固定",
+     "斜撐、配重或基座牢固，強風不傾倒"
+    ],
+    [
+     "圍籬板材",
+     "鋼板平整、無破損鏽蝕，接縫密合"
+    ],
+    [
+     "底部防溢座",
+     "底部連續設置，泥水不外流"
+    ],
+    [
+     "大門及出入口",
+     "開關順暢、門擋固定；出入口設洗車台"
+    ],
+    [
+     "警示設施",
+     "轉角及出入口設警示燈、反光標誌，夜間清楚可見"
+    ],
+    [
+     "工程告示牌",
+     "內容齊全、設於明顯位置"
+    ],
+    [
+     "綠美化或帆布",
+     "依核定計畫（無則免填）"
+    ],
+    [
+     "日常維護",
+     "無傾斜、破損，無違規張貼"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công hàng rào công trường",
+    "sub": "Công tác hàng rào công trường",
+    "items": [
+     [
+      "Vị trí và phạm vi hàng rào",
+      "Theo bản vẽ bố trí hàng rào, không lấn chiếm đường và vỉa hè"
+     ],
+     [
+      "Chiều cao hàng rào",
+      "Theo quy định xây dựng địa phương: ____ m\n(thường gặp: giáp đường rộng từ 8m ≧2,4m, còn lại ≧1,8m)"
+     ],
+     [
+      "Quy cách và khoảng cách cột",
+      "Theo bản vẽ thi công: ____ (mỗi công trường tự điền)"
+     ],
+     [
+      "Thanh chống xiên, đế và cố định",
+      "Thanh chống xiên, đối trọng hoặc đế chắc chắn, không bị đổ khi gió mạnh"
+     ],
+     [
+      "Tấm hàng rào",
+      "Tôn phẳng, không thủng, không gỉ sét, mối nối khít"
+     ],
+     [
+      "Gờ chắn tràn chân hàng rào",
+      "Làm liên tục ở chân hàng rào, nước bùn không chảy ra ngoài"
+     ],
+     [
+      "Cổng và lối ra vào",
+      "Đóng mở trơn tru, chặn cổng cố định; lối ra vào có bệ rửa xe"
+     ],
+     [
+      "Thiết bị cảnh báo",
+      "Góc và lối ra vào có đèn cảnh báo, biển phản quang, ban đêm nhìn rõ"
+     ],
+     [
+      "Biển thông báo công trình",
+      "Nội dung đầy đủ, đặt ở vị trí dễ thấy"
+     ],
+     [
+      "Phủ xanh hoặc bạt che",
+      "Theo kế hoạch được duyệt (không có thì bỏ trống)"
+     ],
+     [
+      "Bảo trì hằng ngày",
+      "Không nghiêng, không hư hỏng, không dán quảng cáo trái phép"
+     ]
+    ]
+   },
+   "hold": [
+    0
+   ],
+   "safety": [
+    3,
+    7
+   ],
+   "en": {
+    "title": "Site Hoarding — Self-Inspection",
+    "sub": "Site Hoarding",
+    "items": [
+     [
+      "Hoarding location and extent",
+      "Per hoarding layout plan; must not occupy roads or sidewalks"
+     ],
+     [
+      "Hoarding height",
+      "Per local building regulations: ____ m\n(Typical: ≧ 2.4 m facing roads 8 m wide or wider, ≧ 1.8 m elsewhere)"
+     ],
+     [
+      "Post size and spacing",
+      "Per shop drawings: ____ (filled in by each site)"
+     ],
+     [
+      "Raking braces, bases and anchoring",
+      "Braces, counterweights or bases secure; will not topple in strong wind"
+     ],
+     [
+      "Hoarding panels",
+      "Steel sheets flat, undamaged, not rusted; joints tight"
+     ],
+     [
+      "Bottom curb (anti-overflow base)",
+      "Continuous along the bottom; no muddy water flowing out"
+     ],
+     [
+      "Gates and entrances",
+      "Open and close smoothly, door stops fixed; wheel wash at entrances"
+     ],
+     [
+      "Warning devices",
+      "Warning lights and reflective signs at corners and entrances, clearly visible at night"
+     ],
+     [
+      "Project information board",
+      "Complete information, posted in a conspicuous location"
+     ],
+     [
+      "Greening or fabric covering",
+      "Per approved plan (leave blank if not applicable)"
+     ],
+     [
+      "Routine maintenance",
+      "Not leaning or damaged; no unauthorized posters"
+     ]
+    ]
+   }
+  },
+  "51": {
+   "category": "金屬工程",
+   "title": "鋼結構安裝工程施工自主檢查表",
+   "sub": "鋼結構安裝工程",
+   "items": [
+    [
+     "鋼材進場",
+     "材質證明齊全，型號、厚度符合設計圖"
+    ],
+    [
+     "錨栓位置及高程",
+     "位置誤差≦±3mm，突出長度依圖說"
+    ],
+    [
+     "柱底板及無收縮水泥",
+     "底板高程誤差≦±3mm，無收縮砂漿填實無空隙"
+    ],
+    [
+     "柱垂直度",
+     "≦柱高 1/500（依設計圖說）"
+    ],
+    [
+     "高強度螺栓鎖固",
+     "規格依圖說，由中央往外鎖，扭斷型梅花頭已斷除"
+    ],
+    [
+     "螺栓扭力抽驗",
+     "抽驗合格並留紀錄"
+    ],
+    [
+     "現場銲接",
+     "銲工具合格證並報備；銲材、電流電壓依銲接程序書\n銲條烘乾後放保溫筒；銲接面清潔無鏽、無油污\n下雨、濕度＞85% 或風速＞2m/s 不可銲接；預熱及層間溫度依程序書\n每層清除銲渣；完成後無裂縫、氣孔、咬邊、融合不良、重疊"
+    ],
+    [
+     "銲道非破壞檢測",
+     "超音波（UT）／磁粒（MT）依規定比例檢驗合格\n第三方檢驗人員依規定頻率到場檢驗"
+    ],
+    [
+     "剪力釘",
+     "間距、數量依圖，敲彎試驗合格"
+    ],
+    [
+     "防鏽塗裝",
+     "膜厚計檢測符合規定，銲接及碰傷處補漆"
+    ],
+    [
+     "高處作業防墜",
+     "設安全母索、安全網，確實使用安全帶"
+    ],
+    [
+     "吊裝作業",
+     "吊掛用具檢查、吊掛半徑內管制人員、專人指揮"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công lắp dựng kết cấu thép",
+    "sub": "Công tác lắp dựng kết cấu thép",
+    "items": [
+     [
+      "Thép nhập công trường",
+      "Đủ chứng chỉ vật liệu, quy cách và độ dày đúng bản vẽ thiết kế"
+     ],
+     [
+      "Vị trí và cao độ bu lông neo",
+      "Sai số vị trí ≦ ±3mm, chiều dài nhô lên theo bản vẽ"
+     ],
+     [
+      "Bản đế cột và vữa không co ngót",
+      "Sai số cao độ bản đế ≦ ±3mm, vữa không co ngót chèn đặc, không rỗng"
+     ],
+     [
+      "Độ thẳng đứng của cột",
+      "≦ 1/500 chiều cao cột (theo bản vẽ thiết kế)"
+     ],
+     [
+      "Siết bu lông cường độ cao",
+      "Quy cách theo bản vẽ, siết từ giữa ra ngoài, đầu hoa mai loại vặn đứt đã đứt"
+     ],
+     [
+      "Kiểm tra xác suất lực siết bu lông",
+      "Kiểm tra đạt và có lưu biên bản"
+     ],
+     [
+      "Hàn tại công trường",
+      "Thợ hàn có chứng chỉ và đã đăng ký; vật liệu hàn, dòng điện, điện áp theo quy trình hàn\nQue hàn sấy khô rồi để trong hộp giữ nhiệt; bề mặt hàn sạch, không gỉ, không dầu mỡ\nKhông hàn khi trời mưa, độ ẩm >85% hoặc gió >2m/s; nhiệt độ gia nhiệt trước và giữa các lớp theo quy trình hàn\nMỗi lớp làm sạch xỉ hàn; sau khi hàn không nứt, rỗ khí, cháy cạnh, không ngấu, chồng mép"
+     ],
+     [
+      "Kiểm tra không phá hủy đường hàn",
+      "Siêu âm (UT) / từ tính (MT) kiểm tra theo tỷ lệ quy định, đạt yêu cầu\nĐơn vị kiểm định bên thứ ba đến kiểm tra theo tần suất quy định"
+     ],
+     [
+      "Đinh chống cắt (shear stud)",
+      "Khoảng cách, số lượng theo bản vẽ, thử uốn đạt"
+     ],
+     [
+      "Sơn chống gỉ",
+      "Đo bằng máy đo độ dày màng sơn đạt quy định, chỗ hàn và trầy xước được sơn dặm"
+     ],
+     [
+      "Chống rơi khi làm việc trên cao",
+      "Có dây cứu sinh, lưới an toàn, sử dụng đúng dây đai an toàn"
+     ],
+     [
+      "Công tác cẩu lắp",
+      "Kiểm tra dụng cụ cẩu, cấm người trong bán kính cẩu, có người chuyên chỉ huy"
+     ]
+    ]
+   },
+   "hold": [
+    0,
+    1,
+    4,
+    7
+   ],
+   "safety": [
+    10,
+    11
+   ],
+   "en": {
+    "title": "Steel Structure Erection — Self-Inspection",
+    "sub": "Steel Structure Erection",
+    "items": [
+     [
+      "Steel delivery",
+      "Mill certificates complete; sections and thicknesses per design drawings"
+     ],
+     [
+      "Anchor bolt location and elevation",
+      "Location tolerance ≦ ±3 mm; projection length per drawings"
+     ],
+     [
+      "Column base plates and non-shrink grout",
+      "Base plate elevation tolerance ≦ ±3 mm; non-shrink grout fully packed without voids"
+     ],
+     [
+      "Column plumbness",
+      "≦ 1/500 of column height (per design drawings)"
+     ],
+     [
+      "High-strength bolt tightening",
+      "Specifications per drawings; tighten from the center outward; tension-control (TC) bolt splined ends sheared off"
+     ],
+     [
+      "Bolt tension spot check",
+      "Spot check passed and recorded"
+     ],
+     [
+      "Field welding",
+      "Welders certified and registered; filler metal, current and voltage per WPS\nElectrodes dried and kept in holding oven; weld faces clean, free of rust and oil\nNo welding in rain, humidity > 85% or wind > 2 m/s; preheat and interpass temperatures per WPS\nSlag removed from each pass; finished welds free of cracks, porosity, undercut, incomplete fusion and overlap"
+     ],
+     [
+      "Nondestructive testing of welds",
+      "Ultrasonic (UT) / magnetic particle (MT) testing at the specified percentage, passed\nThird-party inspector on site at the specified frequency"
+     ],
+     [
+      "Shear studs",
+      "Spacing and number per drawings; bend test passed"
+     ],
+     [
+      "Anti-corrosion coating",
+      "Film thickness checked with gauge, meets requirements; welds and damaged areas touched up"
+     ],
+     [
+      "Fall protection for work at height",
+      "Lifelines and safety nets installed; safety harnesses worn and used"
+     ],
+     [
+      "Lifting operations",
+      "Rigging inspected; personnel kept clear of the lifting radius; designated signal person"
+     ]
+    ]
+   }
+  },
+  "52": {
+   "category": "金屬工程",
+   "title": "彩色鋼板工程施工自主檢查表",
+   "sub": "彩色鋼板工程",
+   "items": [
+    [
+     "材料進場",
+     "厚度 ____ mmt、顏色符合核定樣品，無刮傷變形"
+    ],
+    [
+     "檁條間距及固定",
+     "間距依圖 @____，固定牢固、水平"
+    ],
+    [
+     "檁條防鏽",
+     "鍍鋅或防鏽塗裝完整"
+    ],
+    [
+     "鋼板搭接",
+     "順水方向搭接，側向搭接至少一個波峰，長度依圖"
+    ],
+    [
+     "固定螺絲",
+     "自攻螺絲加防水墊片，間距依圖，不可鎖過緊壓壞墊片"
+    ],
+    [
+     "屋頂坡度",
+     "依圖說，排水順暢不積水"
+    ],
+    [
+     "收邊及泛水板",
+     "屋脊、簷口、牆角收邊完整，防水膠填實"
+    ],
+    [
+     "天溝及落水頭",
+     "尺寸依圖，接縫不漏水，落水頭暢通"
+    ],
+    [
+     "灑水試驗",
+     "灑水後室內無滲漏"
+    ],
+    [
+     "外觀及清潔",
+     "平整無凹陷，鐵屑清除乾淨（鐵屑會生鏽）"
+    ],
+    [
+     "屋頂作業安全",
+     "設安全母索、安全網，易踏穿處鋪踏板"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công tôn màu",
+    "sub": "Công tác tôn màu",
+    "items": [
+     [
+      "Vật liệu nhập công trường",
+      "Độ dày ____ mm, màu đúng mẫu được duyệt, không trầy xước, không biến dạng"
+     ],
+     [
+      "Khoảng cách và cố định xà gồ",
+      "Khoảng cách theo bản vẽ @____, cố định chắc chắn, thẳng ngang"
+     ],
+     [
+      "Chống gỉ xà gồ",
+      "Mạ kẽm hoặc sơn chống gỉ đầy đủ"
+     ],
+     [
+      "Chồng mí tôn",
+      "Chồng mí theo chiều nước chảy, chồng ngang ít nhất một sóng, chiều dài theo bản vẽ"
+     ],
+     [
+      "Vít cố định",
+      "Vít tự khoan có long đền chống thấm, khoảng cách theo bản vẽ, không siết quá chặt làm hỏng long đền"
+     ],
+     [
+      "Độ dốc mái",
+      "Theo bản vẽ, thoát nước tốt, không đọng nước"
+     ],
+     [
+      "Diềm và tấm chắn nước",
+      "Nóc, mép mái, góc tường được bo diềm đầy đủ, keo chống thấm bơm kín"
+     ],
+     [
+      "Máng xối và phễu thu nước",
+      "Kích thước theo bản vẽ, mối nối không rò, phễu thu thông suốt"
+     ],
+     [
+      "Thử tưới nước",
+      "Sau khi tưới nước, bên trong không thấm dột"
+     ],
+     [
+      "Ngoại quan và vệ sinh",
+      "Phẳng, không móp, mạt sắt được dọn sạch (mạt sắt sẽ gây gỉ)"
+     ],
+     [
+      "An toàn làm việc trên mái",
+      "Có dây cứu sinh, lưới an toàn, chỗ dễ sụt lún có lót ván đi"
+     ]
+    ]
+   },
+   "hold": [
+    1,
+    8
+   ],
+   "safety": [
+    10
+   ],
+   "en": {
+    "title": "Color Steel Sheets — Self-Inspection",
+    "sub": "Color Steel Sheets",
+    "items": [
+     [
+      "Material delivery",
+      "Thickness ____ mm; color matches approved sample; no scratches or deformation"
+     ],
+     [
+      "Purlin spacing and fixing",
+      "Spacing per drawings @ ____; securely fixed and level"
+     ],
+     [
+      "Purlin corrosion protection",
+      "Galvanized or fully coated with anti-corrosion paint"
+     ],
+     [
+      "Sheet laps",
+      "End laps shingled in the direction of water flow; side laps at least one rib; length per drawings"
+     ],
+     [
+      "Fastening screws",
+      "Self-drilling screws with sealing washers, spacing per drawings; do not overtighten and crush washers"
+     ],
+     [
+      "Roof slope",
+      "Per drawings; drains freely without ponding"
+     ],
+     [
+      "Trims and flashings",
+      "Ridge, eave and wall junction trims complete; sealant fully applied"
+     ],
+     [
+      "Gutters and roof drains",
+      "Sizes per drawings; joints watertight; drains unobstructed"
+     ],
+     [
+      "Water spray test",
+      "No leaks inside after spraying"
+     ],
+     [
+      "Appearance and cleaning",
+      "Flat without dents; metal filings fully removed (they will rust)"
+     ],
+     [
+      "Roof work safety",
+      "Lifelines and safety nets installed; walk boards over fragile areas"
+     ]
+    ]
+   }
+  },
+  "53": {
+   "category": "裝修工程",
+   "title": "砌磚工程施工自主檢查表",
+   "sub": "砌磚工程",
+   "items": [
+    [
+     "紅磚進場",
+     "尺寸規格符合規定，無破損、裂紋"
+    ],
+    [
+     "紅磚澆水",
+     "砌前充分澆水濕潤（表面乾、內部濕）"
+    ],
+    [
+     "放樣墨線",
+     "牆位置、厚度（1/2B、1B）依圖"
+    ],
+    [
+     "水電配管",
+     "配管、開關盒位置確認後再砌，或依規定開槽"
+    ],
+    [
+     "砂漿配比",
+     "1:3 水泥砂漿，隨拌隨用"
+    ],
+    [
+     "灰縫",
+     "厚度約 1cm、飽滿；上下皮錯縫，不得通縫"
+    ],
+    [
+     "每日砌高",
+     "≦1.2m"
+    ],
+    [
+     "垂直度及平整度",
+     "吊線及靠尺檢查，誤差≦5mm"
+    ],
+    [
+     "拉結筋",
+     "與 RC 柱、牆接合處每 ____ 皮設拉結筋（依圖）"
+    ],
+    [
+     "門窗開口過梁",
+     "開口上方設過梁，兩端擱置長度依圖"
+    ],
+    [
+     "頂部塞縫",
+     "與梁底留縫，隔日以砂漿填塞密實"
+    ],
+    [
+     "清潔",
+     "牆面及地面殘餘砂漿清除"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công xây gạch",
+    "sub": "Công tác xây gạch",
+    "items": [
+     [
+      "Gạch nhập công trường",
+      "Kích thước đúng quy định, không vỡ, không nứt"
+     ],
+     [
+      "Tưới nước gạch",
+      "Tưới đủ nước trước khi xây (mặt ngoài khô, bên trong ẩm)"
+     ],
+     [
+      "Bật mực định vị",
+      "Vị trí, độ dày tường (1/2B, 1B) theo bản vẽ"
+     ],
+     [
+      "Ống điện nước",
+      "Xác nhận vị trí ống và hộp công tắc rồi mới xây, hoặc cắt rãnh theo quy định"
+     ],
+     [
+      "Cấp phối vữa",
+      "Vữa xi măng 1:3, trộn đến đâu dùng đến đó"
+     ],
+     [
+      "Mạch vữa",
+      "Dày khoảng 1cm, đầy vữa; các hàng so le, không trùng mạch"
+     ],
+     [
+      "Chiều cao xây mỗi ngày",
+      "≦ 1,2m"
+     ],
+     [
+      "Độ thẳng đứng và độ phẳng",
+      "Kiểm tra bằng dây dọi và thước, sai số ≦ 5mm"
+     ],
+     [
+      "Thép liên kết (râu thép)",
+      "Chỗ tiếp giáp cột, tường BTCT cứ ____ hàng gạch đặt thép liên kết (theo bản vẽ)"
+     ],
+     [
+      "Lanh tô ô cửa",
+      "Phía trên ô cửa có lanh tô, chiều dài gối hai đầu theo bản vẽ"
+     ],
+     [
+      "Chèn khe đỉnh tường",
+      "Chừa khe với đáy dầm, hôm sau chèn vữa đặc chắc"
+     ],
+     [
+      "Vệ sinh",
+      "Làm sạch vữa thừa trên tường và sàn"
+     ]
+    ]
+   },
+   "hold": [
+    3,
+    8,
+    9
+   ],
+   "en": {
+    "title": "Brickwork — Self-Inspection",
+    "sub": "Brickwork",
+    "items": [
+     [
+      "Red brick delivery",
+      "Size and specifications meet requirements; no breakage or cracks"
+     ],
+     [
+      "Wetting bricks",
+      "Thoroughly wetted before laying (surface dry, interior damp)"
+     ],
+     [
+      "Setting-out chalk lines",
+      "Wall location and thickness (half-brick, one-brick) per drawings"
+     ],
+     [
+      "MEP conduits",
+      "Lay bricks after conduit and switch box locations are confirmed, or chase as specified"
+     ],
+     [
+      "Mortar mix ratio",
+      "1:3 cement mortar, used immediately after mixing"
+     ],
+     [
+      "Mortar joints",
+      "About 1 cm thick and fully filled; joints staggered between courses, no continuous vertical joints"
+     ],
+     [
+      "Height laid per day",
+      "≦ 1.2 m"
+     ],
+     [
+      "Plumbness and flatness",
+      "Checked with plumb line and straightedge; deviation ≦ 5 mm"
+     ],
+     [
+      "Wall ties (tie bars)",
+      "Tie bars every ____ courses at junctions with RC columns and walls (per drawings)"
+     ],
+     [
+      "Lintels over door and window openings",
+      "Lintels above openings; bearing length at both ends per drawings"
+     ],
+     [
+      "Head joint packing",
+      "Leave a gap below the beam; pack tight with mortar the next day"
+     ],
+     [
+      "Cleaning",
+      "Remove residual mortar from walls and floor"
+     ]
+    ]
+   }
+  },
+  "54": {
+   "category": "裝修工程",
+   "title": "環氧樹脂地坪工程施工自主檢查表",
+   "sub": "環氧樹脂地坪工程",
+   "items": [
+    [
+     "材料進場",
+     "品牌、型號、色號符合核定，在有效期限內"
+    ],
+    [
+     "底材強度及含水率",
+     "混凝土養護≧28 天，含水率依材料規定（常見≦8%）"
+    ],
+    [
+     "底材處理",
+     "研磨去除浮漿、油污，裂縫及凹洞先修補"
+    ],
+    [
+     "清潔吸塵",
+     "粉塵完全清除"
+    ],
+    [
+     "底漆",
+     "均勻塗布、滲透，無漏塗"
+    ],
+    [
+     "中塗（批土）",
+     "填平，厚度依規定"
+    ],
+    [
+     "面漆",
+     "厚度 ____ mm，顏色均勻，無氣泡、針孔、流痕"
+    ],
+    [
+     "塗膜厚度抽測",
+     "符合規定並留紀錄"
+    ],
+    [
+     "施工環境",
+     "溫度 ____～____℃、相對濕度≦85%；通風良好、嚴禁煙火"
+    ],
+    [
+     "養護",
+     "養護期間（____ 天）禁止人車進入"
+    ],
+    [
+     "外觀及收邊",
+     "平整，伸縮縫及牆邊收邊完整"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công sàn epoxy",
+    "sub": "Công tác sàn epoxy",
+    "items": [
+     [
+      "Vật liệu nhập công trường",
+      "Nhãn hiệu, mã sản phẩm, mã màu đúng phê duyệt, còn hạn sử dụng"
+     ],
+     [
+      "Cường độ và độ ẩm nền",
+      "Bê tông bảo dưỡng ≧ 28 ngày, độ ẩm theo quy định vật liệu (thường ≦ 8%)"
+     ],
+     [
+      "Xử lý bề mặt nền",
+      "Mài bỏ lớp vữa nổi, dầu mỡ; vết nứt và lỗ lõm được vá trước"
+     ],
+     [
+      "Vệ sinh hút bụi",
+      "Làm sạch hoàn toàn bụi"
+     ],
+     [
+      "Sơn lót",
+      "Lăn đều, thấm tốt, không sót"
+     ],
+     [
+      "Lớp giữa (bả)",
+      "Bả phẳng, độ dày theo quy định"
+     ],
+     [
+      "Sơn phủ",
+      "Độ dày ____ mm, màu đều, không bọt khí, không lỗ kim, không chảy sơn"
+     ],
+     [
+      "Kiểm tra xác suất độ dày màng sơn",
+      "Đạt quy định và có lưu biên bản"
+     ],
+     [
+      "Môi trường thi công",
+      "Nhiệt độ ____～____℃, độ ẩm tương đối ≦ 85%; thông gió tốt, nghiêm cấm lửa"
+     ],
+     [
+      "Bảo dưỡng",
+      "Trong thời gian bảo dưỡng (____ ngày) cấm người và xe đi vào"
+     ],
+     [
+      "Ngoại quan và hoàn thiện mép",
+      "Phẳng, khe co giãn và mép tường hoàn thiện đầy đủ"
+     ]
+    ]
+   },
+   "hold": [
+    1,
+    3
+   ],
+   "safety": [
+    8
+   ],
+   "en": {
+    "title": "Epoxy Flooring — Self-Inspection",
+    "sub": "Epoxy Flooring",
+    "items": [
+     [
+      "Material delivery",
+      "Brand, model and color code as approved; within shelf life"
+     ],
+     [
+      "Substrate strength and moisture content",
+      "Concrete cured ≧ 28 days; moisture content per material requirements (typically ≦ 8%)"
+     ],
+     [
+      "Substrate preparation",
+      "Grind to remove laitance and oil; repair cracks and holes first"
+     ],
+     [
+      "Cleaning and vacuuming",
+      "Dust completely removed"
+     ],
+     [
+      "Primer",
+      "Applied evenly and penetrated; no missed areas"
+     ],
+     [
+      "Intermediate coat (filler/screed)",
+      "Leveled; thickness as specified"
+     ],
+     [
+      "Top coat",
+      "Thickness ____ mm; uniform color, no bubbles, pinholes or runs"
+     ],
+     [
+      "Coating thickness spot check",
+      "Meets requirements and recorded"
+     ],
+     [
+      "Working conditions",
+      "Temperature ____–____ °C, relative humidity ≦ 85%; well ventilated, no open flames or smoking"
+     ],
+     [
+      "Curing",
+      "No foot or vehicle traffic during curing (____ days)"
+     ],
+     [
+      "Appearance and edge finishing",
+      "Even; expansion joints and wall edges neatly finished"
+     ]
+    ]
+   }
+  },
+  "55": {
+   "category": "機電設備工程",
+   "title": "配電盤安裝工程施工自主檢查表",
+   "sub": "配電盤安裝工程",
+   "items": [
+    [
+     "設備進場",
+     "型式、規格、廠牌符合送審資料，附出廠試驗報告"
+    ],
+    [
+     "安裝位置及工作空間",
+     "位置依圖，盤前工作空間依用戶用電設備裝置規則"
+    ],
+    [
+     "固定",
+     "基座、膨脹螺栓固定牢固，水平垂直"
+    ],
+    [
+     "盤體外觀",
+     "無碰撞變形、塗裝完整，盤門開關順暢"
+    ],
+    [
+     "迴路標示",
+     "各迴路名稱標示清楚，與單線圖一致"
+    ],
+    [
+     "斷路器規格",
+     "額定電流、啟斷容量依單線圖"
+    ],
+    [
+     "接線",
+     "端子鎖緊、壓接端子規格正確，線色及相序正確"
+    ],
+    [
+     "接地",
+     "盤體及盤門接地線連接確實"
+    ],
+    [
+     "漏電斷路器",
+     "依規定設置，按測試鈕動作正常"
+    ],
+    [
+     "絕緣電阻測試",
+     "符合規定（紀錄見 45 號表）"
+    ],
+    [
+     "送電前檢查",
+     "盤內清潔，無遺留工具雜物，蓋板完整"
+    ],
+    [
+     "停送電作業",
+     "上鎖掛牌、驗電，由專人操作"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra lắp đặt tủ điện phân phối",
+    "sub": "Công tác lắp đặt tủ điện phân phối",
+    "items": [
+     [
+      "Thiết bị nhập công trường",
+      "Kiểu, quy cách, nhãn hiệu đúng hồ sơ trình duyệt, có báo cáo thử nghiệm xuất xưởng"
+     ],
+     [
+      "Vị trí lắp đặt và không gian thao tác",
+      "Vị trí theo bản vẽ, không gian trước tủ theo quy tắc lắp đặt thiết bị điện"
+     ],
+     [
+      "Cố định",
+      "Đế, bu lông nở cố định chắc chắn, thẳng ngang thẳng đứng"
+     ],
+     [
+      "Ngoại quan vỏ tủ",
+      "Không móp méo, sơn nguyên vẹn, cửa tủ đóng mở trơn tru"
+     ],
+     [
+      "Ghi nhãn mạch",
+      "Tên từng mạch ghi rõ, khớp với sơ đồ một sợi"
+     ],
+     [
+      "Quy cách aptomat (CB)",
+      "Dòng định mức, khả năng cắt theo sơ đồ một sợi"
+     ],
+     [
+      "Đấu dây",
+      "Siết chặt cầu đấu, đầu cốt đúng quy cách, màu dây và thứ tự pha đúng"
+     ],
+     [
+      "Tiếp địa",
+      "Dây tiếp địa vỏ tủ và cửa tủ được nối chắc chắn"
+     ],
+     [
+      "Aptomat chống dòng rò (ELCB)",
+      "Lắp theo quy định, nhấn nút thử hoạt động bình thường"
+     ],
+     [
+      "Đo điện trở cách điện",
+      "Đạt quy định (biên bản xem phiếu số 45)"
+     ],
+     [
+      "Kiểm tra trước khi cấp điện",
+      "Trong tủ sạch sẽ, không để quên dụng cụ, tấm che đầy đủ"
+     ],
+     [
+      "Thao tác cắt / cấp điện",
+      "Khóa và treo thẻ, thử điện, do người chuyên trách thao tác"
+     ]
+    ]
+   },
+   "hold": [
+    0,
+    9,
+    10
+   ],
+   "safety": [
+    11
+   ],
+   "en": {
+    "title": "Switchboard Installation — Self-Inspection",
+    "sub": "Switchboard Installation",
+    "items": [
+     [
+      "Equipment delivery",
+      "Type, rating and brand per submittals; factory test reports attached"
+     ],
+     [
+      "Location and working space",
+      "Location per drawings; working space in front per the Electrical Installation Code (Taiwan)"
+     ],
+     [
+      "Anchoring",
+      "Base and expansion anchors secure; level and plumb"
+     ],
+     [
+      "Enclosure appearance",
+      "No dents or deformation, coating intact; panel doors open and close smoothly"
+     ],
+     [
+      "Circuit labeling",
+      "Each circuit clearly labeled, consistent with the single-line diagram"
+     ],
+     [
+      "Circuit breaker ratings",
+      "Rated current and interrupting capacity per single-line diagram"
+     ],
+     [
+      "Wiring",
+      "Terminals tightened, crimp lugs of correct size; conductor colors and phase sequence correct"
+     ],
+     [
+      "Grounding",
+      "Enclosure and door grounding conductors properly connected"
+     ],
+     [
+      "Ground-fault circuit interrupters",
+      "Installed as required; trip correctly when test button is pressed"
+     ],
+     [
+      "Insulation resistance test",
+      "Meets requirements (records on checklist No. 45)"
+     ],
+     [
+      "Inspection before energizing",
+      "Inside of panel clean, no tools or debris left; covers complete"
+     ],
+     [
+      "De-energizing and energizing",
+      "Lockout/tagout and voltage testing; performed by a designated person"
+     ]
+    ]
+   }
+  },
+  "56": {
+   "category": "機電設備工程",
+   "title": "弱電系統工程施工自主檢查表",
+   "sub": "弱電系統工程",
+   "items": [
+    [
+     "材料進場",
+     "線材規格（如 Cat.6）、廠牌符合核定"
+    ],
+    [
+     "配管",
+     "管徑、彎曲半徑依規定，不與強電共管"
+    ],
+    [
+     "與強電間距",
+     "分開配設，平行間距≧30cm 或加隔板"
+    ],
+    [
+     "拉線",
+     "不超過拉力、不扭折，兩端預留長度足夠"
+    ],
+    [
+     "線路標示",
+     "兩端貼標籤編號，與系統圖一致"
+    ],
+    [
+     "出線盒位置",
+     "高度、位置依圖"
+    ],
+    [
+     "機櫃安裝",
+     "固定牢固，理線整齊，散熱良好"
+    ],
+    [
+     "接地",
+     "機櫃及設備接地確實"
+    ],
+    [
+     "網路線測試",
+     "測試儀檢測通過（接線圖、長度≦90m）並留紀錄"
+    ],
+    [
+     "電話系統",
+     "各分機撥打測試正常"
+    ],
+    [
+     "監視系統",
+     "畫面清晰、角度符合需求，錄影正常"
+    ],
+    [
+     "廣播及對講",
+     "各區音量正常，對講通話正常"
+    ]
+   ],
+   "vi": {
+    "title": "Phiếu tự kiểm tra thi công hệ thống điện nhẹ",
+    "sub": "Công tác hệ thống điện nhẹ",
+    "items": [
+     [
+      "Vật liệu nhập công trường",
+      "Quy cách dây (như Cat.6), nhãn hiệu đúng phê duyệt"
+     ],
+     [
+      "Đi ống",
+      "Đường kính ống, bán kính uốn theo quy định, không đi chung ống với điện động lực"
+     ],
+     [
+      "Khoảng cách với điện động lực",
+      "Đi riêng, song song cách ≧ 30cm hoặc có vách ngăn"
+     ],
+     [
+      "Kéo dây",
+      "Không kéo quá lực, không xoắn gập, hai đầu chừa đủ chiều dài"
+     ],
+     [
+      "Ghi nhãn dây",
+      "Hai đầu dán nhãn đánh số, khớp với sơ đồ hệ thống"
+     ],
+     [
+      "Vị trí hộp ổ cắm",
+      "Chiều cao, vị trí theo bản vẽ"
+     ],
+     [
+      "Lắp tủ rack",
+      "Cố định chắc chắn, đi dây gọn gàng, tản nhiệt tốt"
+     ],
+     [
+      "Tiếp địa",
+      "Tủ rack và thiết bị được tiếp địa chắc chắn"
+     ],
+     [
+      "Đo kiểm cáp mạng",
+      "Máy đo kiểm tra đạt (sơ đồ đấu dây, chiều dài ≦ 90m) và có lưu biên bản"
+     ],
+     [
+      "Hệ thống điện thoại",
+      "Gọi thử từng máy nhánh bình thường"
+     ],
+     [
+      "Hệ thống camera giám sát",
+      "Hình ảnh rõ nét, góc quay đúng yêu cầu, ghi hình bình thường"
+     ],
+     [
+      "Phát thanh và liên lạc nội bộ",
+      "Âm lượng từng khu bình thường, đàm thoại nội bộ bình thường"
+     ]
+    ]
+   },
+   "hold": [
+    1,
+    8
+   ],
+   "en": {
+    "title": "Low-Voltage Systems — Self-Inspection",
+    "sub": "Low-Voltage Systems",
+    "items": [
+     [
+      "Material delivery",
+      "Cable specifications (e.g. Cat 6) and brand as approved"
+     ],
+     [
+      "Conduits",
+      "Conduit size and bending radius per requirements; not shared with power cables"
+     ],
+     [
+      "Separation from power cables",
+      "Run separately, parallel spacing ≧ 30 cm or use a divider"
+     ],
+     [
+      "Cable pulling",
+      "Pulling tension not exceeded, no kinks; enough slack left at both ends"
+     ],
+     [
+      "Cable labeling",
+      "Numbered labels at both ends, consistent with the system diagram"
+     ],
+     [
+      "Outlet box locations",
+      "Height and location per drawings"
+     ],
+     [
+      "Rack (cabinet) installation",
+      "Securely fixed, cables neatly managed, good ventilation"
+     ],
+     [
+      "Grounding",
+      "Racks and equipment properly grounded"
+     ],
+     [
+      "Network cable testing",
+      "Passed cable tester (wire map, length ≦ 90 m) and recorded"
+     ],
+     [
+      "Telephone system",
+      "Test calls from each extension normal"
+     ],
+     [
+      "CCTV system",
+      "Clear images, camera angles as required, recording normal"
+     ],
+     [
+      "Public address and intercom",
+      "Volume normal in each zone; intercom calls normal"
+     ]
+    ]
+   }
+  },
+  "Q01": {
+   "category": "監造查驗",
+   "kind": "inspect",
+   "title": "柱鋼筋施工查驗紀錄表",
+   "sub": "柱鋼筋工程",
+   "items": [
+    [
+     "承包商品質文件",
+     "自主檢查表已填寫簽認；材料證明、試驗報告齊全"
+    ],
+    [
+     "柱斷面尺寸",
+     "依結構圖"
+    ],
+    [
+     "主筋號數、支數",
+     "依結構圖"
+    ],
+    [
+     "主筋搭（續）接位置",
+     "在柱中央 Hn/2 範圍內"
+    ],
+    [
+     "主筋搭接長度",
+     "≧設計搭接長度 Lst"
+    ],
+    [
+     "主筋彎折",
+     "斜率 1:6"
+    ],
+    [
+     "柱底及頂層末端錨定",
+     "彎鉤錨定長度≧Ldh"
+    ],
+    [
+     "續接器",
+     "組裝後目視 100%；扭力試驗每接合處至少 1 支或 5%\n無歪斜、螺牙外露≦1 牙；相鄰錯開≧75cm、同斷面≦1/2"
+    ],
+    [
+     "第一組箍筋位置",
+     "距樓版面 5cm 以內"
+    ],
+    [
+     "圍束區長度及箍筋間距",
+     "圍束區長度≧柱長邊、Hn/6、45cm 的最大值；間距依結構圖"
+    ],
+    [
+     "一般區箍筋間距",
+     "依結構圖"
+    ],
+    [
+     "箍筋彎鉤及配置",
+     "135° 標準彎鉤延伸≧6db 且≧7.5cm\n上下相鄰彎鉤位置錯開，彎鉤與主筋緊密相接"
+    ],
+    [
+     "繫筋",
+     "一端 135°、另一端 90° 標準彎鉤，延伸≧6db 且≧7.5cm；上下交錯"
+    ],
+    [
+     "綁紮方式",
+     "#20 鐵絲每目綁紮，無鬆動"
+    ],
+    [
+     "保護層及外觀",
+     "4cm（與土壤接觸 7.5cm）；主筋直立無彎曲傾倒"
+    ]
+   ],
+   "meas": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    14
+   ],
+   "hold": [
+    2,
+    4,
+    7,
+    9,
+    11,
+    14
+   ]
+  },
+  "Q02": {
+   "category": "監造查驗",
+   "kind": "inspect",
+   "title": "牆鋼筋施工查驗紀錄表",
+   "sub": "牆鋼筋工程",
+   "items": [
+    [
+     "承包商品質文件",
+     "自主檢查表已填寫簽認；材料證明、試驗報告齊全"
+    ],
+    [
+     "主筋號數、間距",
+     "垂直、水平號數及間距依結構圖"
+    ],
+    [
+     "雙層配置",
+     "雙層時橫向筋在內側"
+    ],
+    [
+     "搭接長度",
+     "≧設計搭接長度 Ldt"
+    ],
+    [
+     "伸入梁、柱長度",
+     "≧伸展長度 Ldt"
+    ],
+    [
+     "轉角錨定",
+     "採遠端錨定（Ldh＋12db 彎鉤）；轉角依圖加大一號補強筋"
+    ],
+    [
+     "第一支鋼筋位置",
+     "橫向距樓版或梁面 5cm 內；直向距柱邊或牆轉角 5cm 內"
+    ],
+    [
+     "固定寬止筋",
+     "依圖說間距設置"
+    ],
+    [
+     "保護層",
+     "2cm（與土壤接觸 7.5cm）；間隔器間距依規定"
+    ],
+    [
+     "開口補強",
+     "依標準圖說施作"
+    ],
+    [
+     "綁紮方式",
+     "間距 15cm 以下 #20 鐵絲隔目綁紮，無鬆動"
+    ]
+   ],
+   "meas": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    8
+   ],
+   "hold": [
+    1,
+    3,
+    8,
+    9
+   ]
+  },
+  "Q03": {
+   "category": "監造查驗",
+   "kind": "inspect",
+   "title": "梁鋼筋施工查驗紀錄表",
+   "sub": "梁鋼筋工程",
+   "items": [
+    [
+     "承包商品質文件",
+     "自主檢查表已填寫簽認；材料證明、試驗報告齊全"
+    ],
+    [
+     "梁斷面尺寸",
+     "依結構圖"
+    ],
+    [
+     "上層筋號數、支數",
+     "左、中、右依結構圖"
+    ],
+    [
+     "下層筋號數、支數",
+     "左、中、右依結構圖"
+    ],
+    [
+     "搭接位置",
+     "上層筋在跨度中央 1/3\n下層筋：大梁在柱邊 2 倍梁深以外、小梁在梁端 1/5 跨度內"
+    ],
+    [
+     "搭接長度",
+     "≧設計搭接長度"
+    ],
+    [
+     "主筋淨間距",
+     "≧1db 且≧2.5cm"
+    ],
+    [
+     "錨定長度及方式",
+     "標準彎鉤 12db，錨定≧Ldh 且伸入柱核心區至對面"
+    ],
+    [
+     "腰筋",
+     "號數依圖，伸展長度≧Ldt"
+    ],
+    [
+     "梁柱接頭箍筋",
+     "平均分配，間距≦10cm"
+    ],
+    [
+     "第一組箍筋位置",
+     "距柱邊 5cm 以內"
+    ],
+    [
+     "箍筋間距",
+     "兩端加密區、中央段依結構圖"
+    ],
+    [
+     "箍筋彎鉤",
+     "邊梁、中間梁 135° 彎鉤在外側並相互錯開；獨立梁兩側皆 135°"
+    ],
+    [
+     "綁紮方式",
+     "彎鉤與主筋緊密相接，每目綁紮，間距均勻"
+    ],
+    [
+     "大小梁接頭",
+     "大梁箍筋貫穿，依圖加密"
+    ],
+    [
+     "開口補強",
+     "依標準圖說施作"
+    ],
+    [
+     "保護層",
+     "4cm"
+    ]
+   ],
+   "meas": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    16
+   ],
+   "hold": [
+    2,
+    3,
+    5,
+    7,
+    9,
+    11,
+    16
+   ]
+  },
+  "Q04": {
+   "category": "監造查驗",
+   "kind": "inspect",
+   "title": "版鋼筋施工查驗紀錄表",
+   "sub": "版鋼筋工程",
+   "items": [
+    [
+     "承包商品質文件",
+     "自主檢查表已填寫簽認；材料證明、試驗報告齊全"
+    ],
+    [
+     "上層筋號數、間距",
+     "短向、長向依結構圖"
+    ],
+    [
+     "上層筋搭接",
+     "在版中央 1/2 範圍內；搭接長度≧Lst"
+    ],
+    [
+     "上層筋錨定",
+     "端部向下彎鉤錨定≧12db，伸入梁內≧Ldh"
+    ],
+    [
+     "下層筋號數、間距",
+     "短向、長向依結構圖"
+    ],
+    [
+     "下層筋搭接",
+     "在梁上方搭接；搭接長度≧Lst"
+    ],
+    [
+     "下層筋錨定",
+     "伸入梁內≧15cm 或錨定在梁第二層主筋下"
+    ],
+    [
+     "綁紮方式",
+     "間距 15cm 以下 #20 鐵絲隔點綁紮"
+    ],
+    [
+     "保護層",
+     "上、下層 2cm；墊塊、鐵馬間距依規定"
+    ],
+    [
+     "角隅、高差、懸臂補強",
+     "依標準圖說施作"
+    ],
+    [
+     "開口補強",
+     "依標準圖說施作"
+    ]
+   ],
+   "meas": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+   ],
+   "hold": [
+    1,
+    4,
+    8,
+    10
+   ]
+  },
+  "Q05": {
+   "category": "監造查驗",
+   "kind": "inspect",
+   "title": "混凝土澆置查驗紀錄表",
+   "sub": "混凝土工程",
+   "items": [
+    [
+     "承包商品質文件",
+     "自主檢查表已填寫簽認；配比報告已核備"
+    ],
+    [
+     "澆置前：澆置計畫",
+     "已送審核備"
+    ],
+    [
+     "澆置前：模板、鋼筋及埋設物",
+     "已檢驗合格"
+    ],
+    [
+     "澆置前：柱牆底部清潔口",
+     "木屑雜物清除後封模"
+    ],
+    [
+     "澆置前：接縫混凝土處理",
+     "已打毛、潔淨後潤濕"
+    ],
+    [
+     "澆置前：模板面清潔及灑水",
+     "已潔淨後潤濕"
+    ],
+    [
+     "澆置前：澆置區高程",
+     "已測量及標示"
+    ],
+    [
+     "澆置前：施工縫、伸縮縫",
+     "依圖說及規範設置"
+    ],
+    [
+     "澆置前：振動機及照明",
+     "已備妥"
+    ],
+    [
+     "澆置前：模板及水電人員",
+     "已到場"
+    ],
+    [
+     "澆置中：第一車通管砂漿",
+     "不得澆置於結構體，另外接取載走"
+    ],
+    [
+     "澆置中：試體取樣",
+     "每 100m³ 取 1 組且每天至少 1 組，每組 4 顆\n半數以上在輸送管末端取樣"
+    ],
+    [
+     "澆置中：氯離子含量",
+     "0.15 kg/m³ 以下"
+    ],
+    [
+     "澆置中：坍度",
+     "梁版 22±4cm、樓梯 15±4cm（依配比設計）"
+    ],
+    [
+     "澆置中：混凝土溫度",
+     "32°C 以下"
+    ],
+    [
+     "澆置中：防止加水",
+     "坍度或流動性異常時暫停澆置，管末取樣試驗；不合格退車並標註範圍"
+    ],
+    [
+     "澆置中：振動搗實",
+     "平均適度，不可碰觸鋼筋及模板"
+    ],
+    [
+     "澆置中：分區分層澆置",
+     "控制澆置時間間隔，避免冷縫"
+    ],
+    [
+     "澆置中：澆置中斷",
+     "澆置面整理平順；可能形成冷縫時依施工縫處理"
+    ],
+    [
+     "澆置中：鋼筋模板移位",
+     "移位或變形時暫停，校正加固後再澆置"
+    ],
+    [
+     "澆置中：預留鋼筋保護",
+     "沾附泥漿應即清洗"
+    ],
+    [
+     "澆置中：出廠至澆置完成",
+     "不超過 90 分鐘（預拌廠內試驗時間除外）"
+    ]
+   ],
+   "meas": [
+    11,
+    12,
+    13,
+    14,
+    21
+   ],
+   "hold": [
+    2,
+    11,
+    12,
+    13,
+    14,
+    21
+   ]
+  },
+  "Q06": {
+   "category": "監造查驗",
+   "kind": "inspect",
+   "title": "工地銲接查驗紀錄表",
+   "sub": "工地銲接工程",
+   "items": [
+    [
+     "承包商品質文件",
+     "銲接程序書已核准；自主檢查表已填寫簽認"
+    ],
+    [
+     "銲前：銲接人員",
+     "具合格證照且報備核准"
+    ],
+    [
+     "銲前：銲材",
+     "依銲接程序書規定"
+    ],
+    [
+     "銲前：背墊板及起弧導板",
+     "與母材密接固定"
+    ],
+    [
+     "銲前：開槽角度",
+     "誤差 -5°～+10°"
+    ],
+    [
+     "銲前：根部間隙（有背墊板）",
+     "誤差 -1.6～+6.4mm"
+    ],
+    [
+     "銲前：銲接面清潔",
+     "無鬆屑、渣、鏽及油脂"
+    ],
+    [
+     "銲前：銲條烘乾",
+     "依規定烘乾後置於保溫筒"
+    ],
+    [
+     "銲中：天候",
+     "下雨、相對濕度＞85% 或風速＞2m/s 不得銲接"
+    ],
+    [
+     "銲中：預熱及層間溫度",
+     "依銲接程序書（板厚、材質不同溫度不同）"
+    ],
+    [
+     "銲中：電流、電壓",
+     "符合銲接程序書"
+    ],
+    [
+     "銲中：根部及層間清潔",
+     "打底有缺陷時除渣剷修；每層清除銲渣、銲珠"
+    ],
+    [
+     "銲後：銲道尺寸",
+     "填角銲尺寸、最大凸度；對接銲道寬度、銲冠高度依規定"
+    ],
+    [
+     "銲後：表面凹凸",
+     "銲道長度 25mm 範圍內≦2.5mm"
+    ],
+    [
+     "銲後：外觀",
+     "無銲蝕、龜裂、融合不良、氣孔、重疊、銲池等缺陷"
+    ],
+    [
+     "銲後：非破壞檢測",
+     "第三方檢驗人員依規定頻率到場檢驗"
+    ]
+   ],
+   "meas": [
+    4,
+    5,
+    8,
+    9,
+    10,
+    12,
+    13
+   ],
+   "hold": [
+    1,
+    4,
+    5,
+    12,
+    14,
+    15
+   ]
+  }
+ },
+ "viCategories": {
+  "假設及基礎工程": "Công tác tạm & nền móng",
+  "模板工程": "Công tác cốp pha",
+  "鋼筋工程": "Công tác cốt thép",
+  "混凝土工程": "Công tác bê tông",
+  "裝修工程": "Công tác hoàn thiện",
+  "門窗及外牆工程": "Cửa & tường ngoài",
+  "防水工程": "Công tác chống thấm",
+  "金屬工程": "Công tác kim loại",
+  "機電設備工程": "Cơ điện & thiết bị",
+  "景觀工程": "Công tác cảnh quan",
+  "監造查驗": "Kiểm tra giám sát"
+ },
+ "migrations": [
+  {
+   "template": "23",
+   "fromItems": 6,
+   "map": [
+    0,
+    1,
+    2,
+    7,
+    4,
+    9
+   ],
+   "note": "2026-10-17 併入原 49 號鋼軌樁施工自主檢查表"
+  }
+ ],
+ "stdLegacy": [
+  {
+   "id": "2026-12-06",
+   "before": 1796560248,
+   "note": "依監造抽查表升級鋼筋、混凝土、銲接管理標準；之前已填的表保留舊標準 [中文, 越南文]",
+   "templates": {
+    "07": {
+     "0": [
+      "依結構圖彙整之料單",
+      "Theo bảng thống kê thép lập từ bản vẽ kết cấu"
+     ],
+     "1": [
+      "依結構圖彙整之料單",
+      "Theo bảng thống kê thép lập từ bản vẽ kết cấu"
+     ],
+     "2": [
+      "箍筋四向排紮、#22鐵絲每目綁紮",
+      "Thép đai bố trí theo 4 hướng, buộc từng mắt bằng dây thép #22"
+     ],
+     "3": [
+      "依結構圖彙整之料單\n90°+135°、交錯綁紮\n#22鐵絲每支綁紮",
+      "Theo bảng thống kê thép lập từ bản vẽ kết cấu\nMóc 90°+135°, buộc so le\nBuộc từng thanh bằng dây thép #22"
+     ],
+     "5": [
+      "柱 4cm，與土壤及水接觸 7.5cm\n保護層墊塊 @100cm(四向)",
+      "Cột 4cm, tiếp xúc với đất và nước 7,5cm\nCon kê lớp bảo vệ @100cm (4 hướng)"
+     ],
+     "6": [
+      "非圍束區內60cm以上",
+      "Ngoài vùng bó đai cột từ 60cm trở lên"
+     ],
+     "7": [
+      "#10：216N-m",
+      "#10: 216N-m"
+     ]
+    },
+    "08": {
+     "0": [
+      "直徑：#3\n水平間距：15、20cm\n垂直間距：15、20cm\n錨定：#3-11.4 cm",
+      "Đường kính: #3\nKhoảng cách ngang: 15, 20cm\nKhoảng cách dọc: 15, 20cm\nNeo: #3-11,4 cm"
+     ],
+     "1": [
+      "單層單向、#22鐵絲每目綁紮\n雙層雙向、#22鐵絲跳一目綁紮",
+      "1 lớp 1 phương: buộc từng mắt bằng dây thép #22\n2 lớp 2 phương: buộc cách 1 mắt bằng dây thép #22"
+     ],
+     "2": [
+      "柱、梁處錨定入柱、梁深度",
+      "Neo vào cột, dầm đủ chiều sâu"
+     ]
+    },
+    "09": {
+     "0": [
+      "",
+      ""
+     ],
+     "1": [
+      "",
+      ""
+     ],
+     "2": [
+      "#8上層202cm、下層155cm\n#10上層256cm、下層197cm",
+      "#8: lớp trên 202cm, lớp dưới 155cm\n#10: lớp trên 256cm, lớp dưới 197cm"
+     ],
+     "3": [
+      "",
+      ""
+     ]
+    },
+    "10": {
+     "0": [
+      "#4、#5、#6",
+      "#4, #5, #6"
+     ],
+     "1": [
+      "#4=15cm、#5=19cm、#6=23cm",
+      "#4=15cm, #5=19cm, #6=23cm"
+     ],
+     "2": [
+      "#4=38cm、#5=47cm、#6=57cm",
+      "#4=38cm, #5=47cm, #6=57cm"
+     ],
+     "3": [
+      "雙層雙向@10、20cm",
+      "2 lớp 2 phương @10, 20cm"
+     ],
+     "8": [
+      "長度及範圍1/5L，一半原間距",
+      "Chiều dài và phạm vi 1/5L, khoảng cách bằng một nửa khoảng cách ban đầu"
+     ]
+    },
+    "11": {
+     "0": [
+      "查驗完成",
+      "Đã nghiệm thu xong"
+     ],
+     "2": [
+      "標高器施作完成",
+      "Đã làm xong mốc cao độ"
+     ],
+     "3": [
+      "模板角材施作完成",
+      "Đã làm xong thanh gỗ cốp pha"
+     ],
+     "4": [
+      "封閉完成",
+      "Đã bịt xong"
+     ],
+     "5": [
+      "清潔無雜物",
+      "Sạch sẽ, không có vật lạ"
+     ]
+    },
+    "12": {
+     "0": [
+      "@100M3取一組3顆",
+      "Mỗi 100M3 lấy 1 tổ 3 viên"
+     ],
+     "1": [
+      "設計坍度 ____ cm（一般 12～22cm 視現場情況制定）\n容許差：5～10cm ±2.5、10cm以上 ±4cm",
+      "Độ sụt thiết kế ____ cm (thường 12–22cm, xác định theo tình hình hiện trường)\nDung sai: 5–10cm ±2,5, trên 10cm ±4cm"
+     ],
+     "3": [
+      "1.氣溫≧25°C 90分鐘以內\n2.氣溫≦25°C 120分鐘以內",
+      "1. Nhiệt độ ≧ 25°C: trong vòng 90 phút\n2. Nhiệt độ ≦ 25°C: trong vòng 120 phút"
+     ],
+     "4": [
+      "隔墊物、輸送臂直接澆置",
+      "Có vật kê lót, hoặc đổ trực tiếp bằng cần bơm"
+     ],
+     "5": [
+      "45分鐘內",
+      "Trong vòng 45 phút"
+     ],
+     "6": [
+      "是否爆模、漏漿",
+      "Có bung cốp pha, rò rỉ vữa không"
+     ],
+     "7": [
+      "間距不大於50cm，每5〜10秒",
+      "Khoảng cách không quá 50cm, mỗi điểm 5〜10 giây"
+     ],
+     "9": [
+      "控制水源",
+      "Kiểm soát nguồn nước"
+     ],
+     "10": [
+      "平整",
+      "Phẳng"
+     ],
+     "11": [
+      "灑水、蓋麻布",
+      "Tưới nước, phủ bao bố"
+     ]
+    },
+    "51": {
+     "6": [
+      "銲工具合格證；銲道無裂縫、氣孔、咬邊",
+      "Thợ hàn có chứng chỉ; đường hàn không nứt, không rỗ khí, không cháy cạnh"
+     ],
+     "7": [
+      "超音波（UT）／磁粒（MT）依規定比例檢驗合格",
+      "Siêu âm (UT) / từ tính (MT) kiểm tra theo tỷ lệ quy định, đạt yêu cầu"
+     ]
+    }
+   }
+  }
+ ],
+ "enCategories": {
+  "假設及基礎工程": "Temporary Works & Foundations",
+  "模板工程": "Formwork",
+  "鋼筋工程": "Reinforcement",
+  "混凝土工程": "Concrete",
+  "裝修工程": "Finishing",
+  "門窗及外牆工程": "Doors, Windows & Facade",
+  "防水工程": "Waterproofing",
+  "金屬工程": "Metal Works",
+  "機電設備工程": "MEP & Equipment",
+  "景觀工程": "Landscape",
+  "監造查驗": "Supervision Inspection"
+ }
+}

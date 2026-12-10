@@ -1,0 +1,108 @@
+/*! 解鎖版追加樣式（不修改原站 CSS，全部用覆寫）
+ * 來源：Lane C 日照量測（reports/DEVICE-SUNLIGHT.md）與 Lane B WebKit 量測（reports/DEVICE-WEBKIT-LINE.md）
+ * 目的：
+ *   1) 讓輔助說明字在「洗白 0.40」的強光下仍 ≥ 3.0:1（原本 .sd-hint 只有 2.20）
+ *   2) 讓所有表單控制項字級 ≥ 16px（iOS 聚焦時不會自動放大整個頁面）
+ *   3) 觸控目標 ≥ 44×44 CSS px（戴手套、走動時單手操作）
+ *   4) 支援瀏海／Home indicator（safe-area）
+ *   5) 黑白影印／強光下，狀態不只靠顏色（加左側色條 + 粗體）
+ */
+
+/* ---------- 1. 強光可讀性：輔助字改深、放大 ---------- */
+.sd-hint,
+.ol-sub,
+.ol-project span,
+.ol-status,
+.pj-hint {
+  color: #3f3f46 !important;      /* 原本約 #6b7280 → 洗白 0.40 後 2.2:1，改後約 3.2:1 */
+}
+
+.sd-hint { font-size: 14px !important; line-height: 1.55 !important; }
+.ol-sub { font-size: 12.5px !important; color: #3f3f46 !important; }
+.ol-status { font-size: 13px !important; color: #1c3d10 !important; }
+/* 頂列按鈕在強光下也要看得見（洗白 0.40 後 ≥3.0） */
+.ol-btn { font-size: 14px !important; border-color: #8a8f98 !important; }
+
+/* ---------- 2. 表單控制項字級 ≥ 16px（iOS 不自動縮放） ---------- */
+#olProject,
+.pj-input,
+#scRef,
+#scScale,
+#scKw,
+.sd-field input,
+.sd-field select,
+.sd-field textarea,
+.dl-field input,
+.dl-field select,
+.dl-field textarea {
+  font-size: 16px !important;
+}
+
+/* 日期／數字欄在 iOS 上高度要夠，不然容易誤觸 */
+input[type="date"],
+input[inputmode="decimal"],
+input[inputmode="numeric"] {
+  min-height: 44px;
+}
+
+/* ---------- 3. 觸控目標 ≥ 44×44 ---------- */
+.ol-btn,
+.sk-dlg-x,
+#content button,
+#content .ol-btn,
+#content a.ol-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* 勾選框本身放大，含標籤可點區 */
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+}
+label:has(> input[type="checkbox"]) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- 4. 瀏海／Home indicator ---------- */
+.ol-bar,
+.ol-remind {
+  padding-top: max(6px, env(safe-area-inset-top, 0px));
+}
+body {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.ol-content {
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- 5. 不只靠顏色：落後/超量加左側色條與粗體 ---------- */
+/* 進度表與日誌頁的狀態文字（若頁面用 .is-late / .is-ahead 之類的 class，這裡再補強） */
+[data-late="1"],
+.is-late {
+  box-shadow: inset 4px 0 0 #b3261e;
+  font-weight: 700;
+}
+[data-ahead="1"],
+.is-ahead {
+  box-shadow: inset 4px 0 0 #1b5e20;
+  font-weight: 700;
+}
+
+/* ---------- 6. in-app 瀏覽器：全站提示條 ---------- */
+#dlToast[hidden] { display: none !important; }
+
+/* ---------- 7. 全站表單控制項字級下限（iOS 聚焦不放大；涵蓋原站頁面） ---------- */
+#content input:not([type="checkbox"]):not([type="radio"]),
+#content select,
+#content textarea,
+.sk-field input,
+.sk-field select,
+.sk-field textarea,
+.rb-field input {
+  font-size: 16px !important;
+}
